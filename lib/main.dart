@@ -789,30 +789,189 @@ class _LessonDayTile extends StatelessWidget {
   }
 }
 
-class VocabularyListScreen extends StatelessWidget {
+class VocabularyListScreen extends StatefulWidget {
   final String category;
   final List<dynamic> items;
   final bool isVerb;
   const VocabularyListScreen({super.key, required this.category, required this.items, required this.isVerb});
   @override
+  State<VocabularyListScreen> createState() => _VocabularyListScreenState();
+}
+
+class _VocabularyListScreenState extends State<VocabularyListScreen> {
+  int index = 0;
+  bool reveal = false;
+  @override
   Widget build(BuildContext context) {
+    if (widget.items.isEmpty) return Scaffold(appBar: AppBar(title: Text(widget.category)), body: const Center(child: Text('واژه‌ای در این دسته نیست.')));
+    final item = widget.items[index];
+    final isVerb = widget.isVerb;
+    final examples = (item['examples'] as List?) ?? const [];
+    final example = examples.isNotEmpty && examples.first is Map ? examples.first : null;
+    final word = isVerb ? item['infinitive']?.toString() ?? '' : item['word']?.toString() ?? '';
+    final emoji = (item['emoji']?.toString().trim().isNotEmpty ?? false) ? item['emoji'].toString() : (isVerb ? '⚡' : '📘');
     return Directionality(textDirection: TextDirection.rtl, child: Scaffold(
-      appBar: AppBar(title: Text(category)),
-      body: ListView.separated(
-        padding: const EdgeInsets.all(14), itemCount: items.length, separatorBuilder: (_, __) => const SizedBox(height: 8),
-        itemBuilder: (context, index) {
-          final item = items[index];
-          final examples = (item['examples'] as List?) ?? const [];
-          final example = examples.isNotEmpty && examples.first is Map ? examples.first : null;
-          return Card(child: Padding(padding: const EdgeInsets.all(14), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Text(isVerb ? item['infinitive'].toString() : '${item['artikel'] ?? ''} ${item['word'] ?? ''}', textDirection: TextDirection.ltr, textAlign: TextAlign.center, style: TextStyle(fontSize: 21, fontWeight: FontWeight.w900, color: isVerb ? kBlue : artikelColor(item['artikel']?.toString() ?? ''))),
-            const SizedBox(height: 6), Text(item['meaning_fa']?.toString() ?? '', textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w700)),
-            if (!isVerb && (item['plural']?.toString() ?? '').isNotEmpty) ...[const SizedBox(height: 4), Text('جمع: ${item['plural']}', textDirection: TextDirection.ltr, textAlign: TextAlign.center, style: const TextStyle(color: Colors.black54))],
-            if (example != null) ...[const Divider(height: 18), Text(example['de']?.toString() ?? '', textDirection: TextDirection.ltr, textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w700)), const SizedBox(height: 4), Text(example['fa']?.toString() ?? '', textAlign: TextAlign.center, style: const TextStyle(color: Colors.black54, fontSize: 12))],
-          ])));
-        },
-      ),
+      appBar: AppBar(title: Text(widget.category), actions: [Padding(padding: const EdgeInsetsDirectional.only(end: 14), child: Center(child: Text('${index + 1}/${widget.items.length}', style: const TextStyle(fontWeight: FontWeight.w800))))]),
+      body: Padding(padding: const EdgeInsets.all(16), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(children: [Expanded(child: Text(isVerb ? 'فلش‌کارت افعال' : 'فلش‌کارت اسامی', style: const TextStyle(fontWeight: FontWeight.w800))), Text('برای دیدن پاسخ، نمایش پاسخ را بزن', style: TextStyle(fontSize: 11, color: Colors.blueGrey.shade500))]),
+        const SizedBox(height: 9), LinearProgressIndicator(value: (index + 1) / widget.items.length, minHeight: 7, borderRadius: BorderRadius.circular(8)),
+        const SizedBox(height: 16),
+        Expanded(child: Card(child: Padding(padding: const EdgeInsets.all(18), child: SingleChildScrollView(child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Text(emoji, textAlign: TextAlign.center, style: const TextStyle(fontSize: 58)),
+          const SizedBox(height: 14),
+          Text(isVerb ? word : '${item['artikel'] ?? ''} $word', textDirection: TextDirection.ltr, textAlign: TextAlign.center, style: TextStyle(fontSize: 31, fontWeight: FontWeight.w900, color: isVerb ? kBlue : artikelColor(item['artikel']?.toString() ?? ''))),
+          const SizedBox(height: 18),
+          if (!reveal) const Text('اول معنی را در ذهن خودت حدس بزن', textAlign: TextAlign.center, style: TextStyle(color: Colors.black54)) else ...[
+            Text(item['meaning_fa']?.toString() ?? 'معنی ثبت نشده', textAlign: TextAlign.center, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: kNavy)),
+            if (!isVerb) ...[
+              const SizedBox(height: 14), Text('آرتیکل: ${item['artikel'] ?? '—'}', textDirection: TextDirection.ltr, textAlign: TextAlign.center, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: artikelColor(item['artikel']?.toString() ?? ''))),
+              const SizedBox(height: 7), Text('جمع: ${item['plural'] ?? '—'}', textDirection: TextDirection.ltr, textAlign: TextAlign.center, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+            ] else ...[
+              const SizedBox(height: 14), Text('Partizip II: ${_partizipOnly(item['partizip2']?.toString() ?? '')}', textDirection: TextDirection.ltr, textAlign: TextAlign.center, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)),
+              if (item['praesens'] is Map) ...[
+                const SizedBox(height: 14), const Text('صرف زمان حال', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w900)),
+                const SizedBox(height: 7), _ConjugationTable(forms: Map<String,dynamic>.from(item['praesens'] as Map)),
+              ],
+            ],
+            if (example != null) ...[const Divider(height: 24), Text(example['de']?.toString() ?? '', textDirection: TextDirection.ltr, textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)), const SizedBox(height: 6), Text(example['fa']?.toString() ?? '', textAlign: TextAlign.center, style: const TextStyle(color: Colors.black54))],
+          ],
+        ])))),),
+        const SizedBox(height: 12),
+        if (!reveal) FilledButton.icon(onPressed: () => setState(() => reveal = true), icon: const Icon(Icons.visibility), label: const Text('نمایش پاسخ')) else OutlinedButton.icon(onPressed: () => setState(() => reveal = false), icon: const Icon(Icons.visibility_off), label: const Text('پنهان کردن پاسخ')),
+        const SizedBox(height: 8),
+        Row(children: [Expanded(child: OutlinedButton(onPressed: index == 0 ? null : () => setState(() { index--; reveal = false; }), child: const Text('کارت قبلی'))), const SizedBox(width: 9), Expanded(child: FilledButton(onPressed: index + 1 == widget.items.length ? null : () => setState(() { index++; reveal = false; }), child: const Text('کارت بعدی')))]),
+        const SizedBox(height: 10),
+        FilledButton.icon(onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => CategoryTypingQuizScreen(title: 'آزمون ${widget.category}', items: widget.items, isVerb: isVerb))), icon: const Icon(Icons.quiz_rounded), label: const Text('آزمون همین دسته')),
+      ])),
     ));
+  }
+}
+
+String _partizipOnly(String raw) {
+  var value = raw.trim();
+  value = value.replaceFirst(RegExp(r'^(hat|ist|haben|sein)\s+', caseSensitive: false), '');
+  value = value.replaceFirst(RegExp(r'^(mich|dich|sich|uns|euch)\s+', caseSensitive: false), '');
+  return value.trim();
+}
+
+class _ConjugationTable extends StatelessWidget {
+  final Map<String,dynamic> forms;
+  const _ConjugationTable({required this.forms});
+  static const pronouns = ['ich','du','er/sie/es'];
+  @override
+  Widget build(BuildContext context) => Wrap(alignment: WrapAlignment.center, spacing: 8, runSpacing: 8, children: [for (final p in pronouns) if ((forms[p]?.toString() ?? '').isNotEmpty) Container(padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7), decoration: BoxDecoration(color: kBlue.withOpacity(.07), borderRadius: BorderRadius.circular(10)), child: Text('$p  ${forms[p]}', textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)))]);
+}
+
+class _TypingQuestion {
+  final dynamic item;
+  final String kind;
+  final String prompt;
+  final List<String> accepted;
+  final List<String> options;
+  const _TypingQuestion(this.item, this.kind, this.prompt, this.accepted, {this.options = const []});
+  bool get isTyping => kind == 'plural' || kind == 'partizip';
+}
+
+String _normalizeTyped(String value) => value.toLowerCase().trim().replaceAll(RegExp(r'\s+'), ' ').replaceAll('‌', '').replaceAll('ي','ی').replaceAll('ك','ک').replaceAll(RegExp(r'[.!؟،,]'), '');
+
+class CategoryTypingQuizScreen extends StatefulWidget {
+  final String title;
+  final List<dynamic> items;
+  final bool isVerb;
+  const CategoryTypingQuizScreen({super.key, required this.title, required this.items, required this.isVerb});
+  @override
+  State<CategoryTypingQuizScreen> createState() => _CategoryTypingQuizScreenState();
+}
+
+class _CategoryTypingQuizScreenState extends State<CategoryTypingQuizScreen> {
+  final TextEditingController controller = TextEditingController();
+  final Random random = Random();
+  late List<_TypingQuestion> questions;
+  int current = 0, score = 0;
+  bool? lastCorrect;
+  String correctShown = '';
+  String? selectedOption;
+
+  List<String> _choices(String answer, Iterable<String> source) {
+    final wrong = source.map((e) => e.trim()).where((e) => e.isNotEmpty && _normalizeTyped(e) != _normalizeTyped(answer)).toSet().toList()..shuffle(random);
+    final result = <String>[answer, ...wrong.take(3)]..shuffle(random);
+    return result;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    questions = [];
+    for (final item in widget.items) {
+      if (widget.isVerb) {
+        final meaning = (item['meaning_fa']?.toString() ?? '').trim();
+        if (meaning.isNotEmpty) {
+          final accepted = meaning.split(RegExp(r'\s*/\s*|،')).map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
+          final answer = accepted.first;
+          final otherMeanings = widget.items.where((e) => e != item).map((e) => e['meaning_fa']?.toString() ?? '').expand((e) => e.split(RegExp(r'\s*/\s*|،')));
+          questions.add(_TypingQuestion(item, 'meaning', 'معنی فارسی فعل «${item['infinitive']}» کدام است؟', accepted, options: _choices(answer, otherMeanings)));
+        }
+        final p2 = _partizipOnly(item['partizip2']?.toString() ?? '');
+        if (p2.isNotEmpty) questions.add(_TypingQuestion(item, 'partizip', 'Partizip II فعل «${item['infinitive']}» را بنویس.', [p2]));
+      } else {
+        final article = item['artikel']?.toString() ?? '';
+        if (article.isNotEmpty) questions.add(_TypingQuestion(item, 'article', 'آرتیکل اسم «${item['word']}» کدام است؟', [article], options: _choices(article, const ['der','die','das'])));
+        final meaning = (item['meaning_fa']?.toString() ?? '').trim();
+        if (meaning.isNotEmpty) {
+          final accepted = meaning.split(RegExp(r'\s*/\s*|،')).map((e) => e.trim()).where((e) => e.isNotEmpty).toList();
+          final otherMeanings = widget.items.where((e) => e != item).map((e) => e['meaning_fa']?.toString() ?? '').expand((e) => e.split(RegExp(r'\s*/\s*|،')));
+          questions.add(_TypingQuestion(item, 'meaning', 'معنی فارسی اسم «${item['word']}» کدام است؟', accepted, options: _choices(accepted.first, otherMeanings)));
+        }
+        final plural = item['plural']?.toString() ?? '';
+        if (plural.isNotEmpty) questions.add(_TypingQuestion(item, 'plural', 'شکل جمع «${item['word']}» را همراه آرتیکل جمع بنویس.', [plural]));
+      }
+    }
+    questions.shuffle(random);
+  }
+
+  @override
+  void dispose() { controller.dispose(); super.dispose(); }
+
+  void _checkTyped() {
+    if (lastCorrect != null || controller.text.trim().isEmpty) return;
+    final q = questions[current];
+    final input = _normalizeTyped(controller.text);
+    final correct = q.accepted.any((a) => _normalizeTyped(a) == input);
+    setState(() { lastCorrect = correct; correctShown = q.accepted.join(' / '); if (correct) score++; });
+  }
+
+  void _choose(String option) {
+    if (lastCorrect != null) return;
+    final q = questions[current];
+    final correct = q.accepted.any((a) => _normalizeTyped(a) == _normalizeTyped(option));
+    setState(() { selectedOption = option; lastCorrect = correct; correctShown = q.accepted.join(' / '); if (correct) score++; });
+  }
+
+  void _next() {
+    if (current + 1 >= questions.length) { setState(() => current++); return; }
+    setState(() { current++; lastCorrect = null; correctShown = ''; selectedOption = null; controller.clear(); });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (questions.isEmpty) return Directionality(textDirection: TextDirection.rtl, child: Scaffold(appBar: AppBar(title: Text(widget.title)), body: const Center(child: Text('برای این دسته اطلاعات کافی جهت آزمون وجود ندارد.'))));
+    if (current >= questions.length) return Directionality(textDirection: TextDirection.rtl, child: Scaffold(appBar: AppBar(title: Text(widget.title)), body: Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [const Icon(Icons.emoji_events, size: 72, color: Color(0xFFE5A52E)), const SizedBox(height: 12), const Text('آزمون تمام شد', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900)), Text('امتیاز: $score از ${questions.length}', style: const TextStyle(fontSize: 19, color: kBlue)), const SizedBox(height: 18), FilledButton(onPressed: () => Navigator.pop(context), child: const Text('بازگشت به فلش‌کارت‌ها'))]))));
+    final q = questions[current];
+    final blanks = q.accepted.isEmpty ? 4 : q.accepted.first.replaceAll(' ', '').length.clamp(3, 24);
+    final typed = q.isTyping;
+    return Directionality(textDirection: TextDirection.rtl, child: Scaffold(appBar: AppBar(title: Text(widget.title)), body: Padding(padding: const EdgeInsets.all(18), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      Text('سؤال ${current + 1} از ${questions.length}  ·  امتیاز $score', style: const TextStyle(fontWeight: FontWeight.w800)), const SizedBox(height: 8), LinearProgressIndicator(value: (current + 1) / questions.length, minHeight: 7), const SizedBox(height: 28),
+      Card(child: Padding(padding: const EdgeInsets.all(22), child: Column(children: [Text(q.kind == 'article' ? 'آرتیکل' : q.kind == 'plural' ? 'شکل جمع' : q.kind == 'partizip' ? 'Partizip II' : 'معنی', style: const TextStyle(color: Colors.black54, fontWeight: FontWeight.w700)), const SizedBox(height: 18), Text(q.prompt, textAlign: TextAlign.center, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)), if (typed) ...[const SizedBox(height: 18), Text('تعداد حروف تقریبی: $blanks', style: const TextStyle(fontSize: 12, color: Colors.black45))]]))), const SizedBox(height: 18),
+      if (typed) ...[
+        Wrap(alignment: WrapAlignment.center, spacing: 4, runSpacing: 5, children: [for (var i = 0; i < blanks; i++) Container(width: 13, height: 25, alignment: Alignment.center, decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: kBlue, width: 1.5))), child: const Text(' '))]),
+        const SizedBox(height: 14),
+        TextField(controller: controller, enabled: lastCorrect == null, textDirection: TextDirection.ltr, textAlign: TextAlign.center, textCapitalization: TextCapitalization.none, decoration: InputDecoration(hintText: 'پاسخ را تایپ کن…', border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)), filled: true, fillColor: Colors.white)),
+      ] else ...[
+        for (final option in q.options) Padding(padding: const EdgeInsets.only(bottom: 9), child: OutlinedButton(onPressed: lastCorrect == null ? () => _choose(option) : null, style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 14), backgroundColor: lastCorrect != null && q.accepted.any((a) => _normalizeTyped(a) == _normalizeTyped(option)) ? kGreen.withOpacity(.12) : selectedOption == option && lastCorrect == false ? kRed.withOpacity(.10) : null), child: Text(option, textAlign: TextAlign.center, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700))))
+      ],
+      if (lastCorrect != null) ...[const SizedBox(height: 14), Container(padding: const EdgeInsets.all(12), decoration: BoxDecoration(color: lastCorrect! ? kGreen.withOpacity(.10) : kRed.withOpacity(.08), borderRadius: BorderRadius.circular(12)), child: Text(lastCorrect! ? 'درست است! 👏' : 'پاسخ درست: $correctShown', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w800, color: lastCorrect! ? kGreen : kRed)))], const Spacer(),
+      if (lastCorrect == null && typed) FilledButton(onPressed: _checkTyped, child: const Text('بررسی پاسخ')) else if (lastCorrect != null) FilledButton(onPressed: _next, child: Text(current + 1 == questions.length ? 'نتیجه آزمون' : 'سؤال بعدی')),
+    ]))));
   }
 }
 
@@ -1137,6 +1296,8 @@ class _LearningLessonScreenState extends State<LearningLessonScreen> {
           const Spacer(),
           Card(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 26), child: Column(children: [
             Text(isVerb ? 'فعل' : 'اسم', style: const TextStyle(color: Colors.black45, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 8),
+            Text((item['emoji']?.toString().trim().isNotEmpty ?? false) ? item['emoji'].toString() : (isVerb ? '⚡' : '📘'), style: const TextStyle(fontSize: 48)),
             const SizedBox(height: 10),
             Text(isVerb ? word : '${item['artikel'] ?? ''} $word', textDirection: TextDirection.ltr, textAlign: TextAlign.center, style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900, color: isVerb ? kBlue : artikelColor(item['artikel']?.toString() ?? ''))),
             const SizedBox(height: 14),
