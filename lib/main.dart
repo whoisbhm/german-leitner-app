@@ -218,6 +218,9 @@ class _HomeScreenState extends State<HomeScreen> {
   List<dynamic> verbs = [];
   List<dynamic> nouns = [];
   Map<String, SrsCard> srsCards = {};
+  int unlockedLesson = 1;
+  Map<int, int> lessonPassCounts = {};
+  Map<int, String> lessonLastPassDates = {};
   bool loading = true;
   String? loadError;
 
@@ -240,6 +243,27 @@ class _HomeScreenState extends State<HomeScreen> {
       final allItems = [...loadedVerbs, ...loadedNouns];
       final prefs = await SharedPreferences.getInstance();
       final savedSrs = prefs.getString('srs_cards_v2');
+      final savedUnlockedLesson = prefs.getInt('unlocked_lesson_v1') ?? 1;
+      final Map<int, int> savedLessonPassCounts = {};
+      final Map<int, String> savedLessonLastPassDates = {};
+      try {
+        final rawPasses = jsonDecode(prefs.getString('lesson_pass_counts_v1') ?? '{}');
+        if (rawPasses is Map) {
+          rawPasses.forEach((key, value) {
+            final day = int.tryParse(key.toString());
+            if (day != null && value is num) savedLessonPassCounts[day] = value.toInt();
+          });
+        }
+      } catch (_) {}
+      try {
+        final rawDates = jsonDecode(prefs.getString('lesson_last_pass_dates_v1') ?? '{}');
+        if (rawDates is Map) {
+          rawDates.forEach((key, value) {
+            final day = int.tryParse(key.toString());
+            if (day != null && value is String) savedLessonLastPassDates[day] = value;
+          });
+        }
+      } catch (_) {}
       final Map<String, SrsCard> parsedCards = {};
 
       if (savedSrs != null && savedSrs.isNotEmpty) {
@@ -317,6 +341,9 @@ class _HomeScreenState extends State<HomeScreen> {
         verbs = loadedVerbs;
         nouns = loadedNouns;
         srsCards = parsedCards;
+        unlockedLesson = max(1, savedUnlockedLesson).toInt();
+        lessonPassCounts = savedLessonPassCounts;
+        lessonLastPassDates = savedLessonLastPassDates;
         loading = false;
         loadError = null;
       });
@@ -435,6 +462,78 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  List<LessonPlan> get _lessonPlans => createLessonPlans(nouns, verbs);
+
+  Future<int> _saveLessonProgress(int day, bool passed) async {
+    final currentCount = lessonPassCounts[day] ?? 0;
+    if (!passed) return currentCount;
+    final today = DateTime.now().toIso8601String().substring(0, 10);
+    if (lessonLastPassDates[day] == today) return currentCount;
+    final nextCounts = Map<int, int>.from(lessonPassCounts);
+    final nextDates = Map<int, String>.from(lessonLastPassDates);
+    nextCounts[day] = currentCount + 1;
+    nextDates[day] = today;
+    final nextUnlocked = nextCounts[day]! >= 3
+        ? max(unlockedLesson, day + 1).toInt()
+        : unlockedLesson;
+    if (!mounted) return nextCounts[day]!;
+    setState(() {
+      lessonPassCounts = nextCounts;
+      lessonLastPassDates = nextDates;
+      unlockedLesson = nextUnlocked;
+    });
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('lesson_pass_counts_v1', jsonEncode(
+        nextCounts.map((key, value) => MapEntry(key.toString(), value)),
+      ));
+      await prefs.setString('lesson_last_pass_dates_v1', jsonEncode(
+        nextDates.map((key, value) => MapEntry(key.toString(), value)),
+      ));
+      await prefs.setInt('unlocked_lesson_v1', nextUnlocked);
+    } catch (_) {}
+    return nextCounts[day]!;
+  }
+
+  void _openLesson(int day) {
+    final plans = _lessonPlans;
+    if (plans.isEmpty || day < 1 || day > unlockedLesson) return;
+    final targetDay = min(day, plans.length).toInt();
+    final plan = plans[targetDay - 1];
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => LearningLessonScreen(
+          plan: plan,
+          allNouns: nouns,
+          allVerbs: verbs,
+          successfulSessions: lessonPassCounts[day] ?? 0,
+          onSessionComplete: (passed) => _saveLessonProgress(day, passed),
+        ),
+      ),
+    ).then((_) { if (mounted) setState(() {}); });
+  }
+
+  void _openMastery() {
+    final plans = _lessonPlans.take(unlockedLesson).toList();
+    final learnedNouns = plans.expand((e) => e.nouns).toList();
+    final learnedVerbs = plans.expand((e) => e.verbs).toList();
+    if (learnedNouns.isEmpty && learnedVerbs.isEmpty) return;
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => LearningLessonScreen(
+          plan: LessonPlan(day: 0, title: 'چقدر بلدی؟', nouns: learnedNouns, verbs: learnedVerbs),
+          allNouns: learnedNouns,
+          allVerbs: learnedVerbs,
+          successfulSessions: 0,
+          masteryMode: true,
+          onSessionComplete: (_) async => 0,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     if (loading) {
@@ -507,54 +606,61 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             _WelcomePanel(
               dueCount: totalDue,
-              totalCount: total,
-              masteredCount: srsCards.values.where((card) => card.graduated).length,
-              onTap: () => _openCategory(
-                'مرور همه واژگان',
-                [...verbs, ...nouns],
-                false,
-              ),
+              currentDay: min(unlockedLesson, max(1, _lessonPlans.length)).toInt(),
+              totalCount: _lessonPlans.length,
+              masteredCount: lessonPassCounts.values.where((count) => count >= 3).length,
+              onTap: () => _openLesson(unlockedLesson),
             ),
             const SizedBox(height: 18),
             Row(
               children: [
-                Expanded(
-                  child: _MiniStat(
-                    icon: Icons.bolt_rounded,
-                    label: 'افعال',
-                    value: '${verbs.length}',
-                    color: kBlue,
-                  ),
-                ),
+                Expanded(child: _MiniStat(icon: Icons.bolt_rounded, label: 'افعال', value: '${verbs.length}', color: kBlue)),
                 const SizedBox(width: 10),
-                Expanded(
-                  child: _MiniStat(
-                    icon: Icons.menu_book_rounded,
-                    label: 'اسامی و کلمات',
-                    value: '${nouns.length}',
-                    color: kGreen,
-                  ),
-                ),
+                Expanded(child: _MiniStat(icon: Icons.menu_book_rounded, label: 'اسامی', value: '${nouns.length}', color: kGreen)),
                 const SizedBox(width: 10),
-                Expanded(
-                  child: _MiniStat(
-                    icon: Icons.pending_actions_rounded,
-                    label: 'مرور امروز',
-                    value: '$totalDue',
-                    color: kOrange,
-                  ),
-                ),
+                Expanded(child: _MiniStat(icon: Icons.calendar_today_rounded, label: 'روز باز', value: '$unlockedLesson', color: kOrange)),
               ],
             ),
             const SizedBox(height: 24),
             const _SectionHeading(
-              title: 'یادگیری واژگان',
-              subtitle: 'مرور فاصله‌دار؛ روزانه ۸ فعل و ۱۵ اسم جدید',
+              title: 'مسیر یادگیری روزانه',
+              subtitle: 'اول آموزش واژه‌ها، بعد تمرین‌های مرحله‌ای؛ برای باز شدن روز بعد سه جلسه موفق در سه روز جداگانه لازم است.',
+            ),
+            const SizedBox(height: 12),
+            for (final plan in _lessonPlans)
+              _LessonDayTile(
+                plan: plan,
+                unlocked: plan.day <= unlockedLesson,
+                successfulSessions: lessonPassCounts[plan.day] ?? 0,
+                onTap: () => _openLesson(plan.day),
+              ),
+            const SizedBox(height: 18),
+            Card(
+              child: InkWell(
+                borderRadius: BorderRadius.circular(20),
+                onTap: _openMastery,
+                child: Padding(
+                  padding: const EdgeInsets.all(18),
+                  child: Row(
+                    children: [
+                      Container(width: 48, height: 48, decoration: BoxDecoration(color: kOrange.withOpacity(.12), borderRadius: BorderRadius.circular(15)), child: const Icon(Icons.emoji_events_rounded, color: kOrange, size: 28)),
+                      const SizedBox(width: 13),
+                      const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('چقدر بلدی؟', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w900)), SizedBox(height: 4), Text('آزمون تصادفی از تمام واژه‌ها و مباحث روزهای بازشده', style: TextStyle(fontSize: 12, color: Colors.black54))])),
+                      const Icon(Icons.arrow_back_ios_new_rounded, size: 17),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 24),
+            const _SectionHeading(
+              title: 'دسته‌بندی موضوعی واژگان',
+              subtitle: 'برای مرور آزاد، واژه‌ها را بر اساس موضوع ببین.',
             ),
             const SizedBox(height: 12),
             _MainCategoryCard(
               title: 'افعال آلمانی',
-              subtitle: 'صرف، Partizip II و مثال‌های کاربردی',
+              subtitle: 'افعال بر اساس موضوع و کاربرد',
               count: '${verbs.length} فعل',
               due: dueVerbs,
               icon: Icons.bolt_rounded,
@@ -564,120 +670,12 @@ class _HomeScreenState extends State<HomeScreen> {
             const SizedBox(height: 12),
             _MainCategoryCard(
               title: 'اسامی و کلمات',
-              subtitle: 'آرتیکل، جمع و معنی فارسی',
+              subtitle: 'آرتیکل، جمع، معنی و مثال',
               count: '${nouns.length} کلمه',
               due: dueNouns,
               icon: Icons.auto_stories_rounded,
               color: kGreen,
               onTap: () => _openCategory('دسته‌بندی کلمات', nouns, false),
-            ),
-            const SizedBox(height: 24),
-            const _SectionHeading(
-              title: 'تمرین و آزمون',
-              subtitle: 'دانسته‌هایت را با آزمون‌های کوتاه بسنج',
-            ),
-            const SizedBox(height: 12),
-            GridView.count(
-              crossAxisCount: 2,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              crossAxisSpacing: 12,
-              mainAxisSpacing: 12,
-              childAspectRatio: 1.18,
-              children: [
-                _QuizTile(
-                  title: 'آزمون آرتیکل',
-                  subtitle: 'der / die / das',
-                  icon: Icons.palette_outlined,
-                  color: kRed,
-                  onTap: () => _openQuiz(
-                    'آزمون انتخاب آرتیکل',
-                    nouns.where((e) =>
-                        (e['artikel'] as String? ?? '').isNotEmpty).toList(),
-                    QuizMode.nounArtikel,
-                  ),
-                ),
-                _QuizTile(
-                  title: 'آزمون جمع',
-                  subtitle: 'Plural Form',
-                  icon: Icons.format_list_numbered_rounded,
-                  color: const Color(0xFF8255B5),
-                  onTap: () => _openQuiz(
-                    'آزمون شکل جمع اسامی',
-                    nouns.where((e) =>
-                        (e['plural'] as String? ?? '').isNotEmpty).toList(),
-                    QuizMode.nounPlural,
-                  ),
-                ),
-                _QuizTile(
-                  title: 'معنی اسم',
-                  subtitle: 'آلمانی به فارسی',
-                  icon: Icons.translate_rounded,
-                  color: const Color(0xFF6D7FB8),
-                  onTap: () => _openQuiz(
-                    'آزمون معنی اسامی',
-                    nouns.where((e) =>
-                        (e['meaning_fa'] as String? ?? '').isNotEmpty).toList(),
-                    QuizMode.nounDeToFa,
-                  ),
-                ),
-                _QuizTile(
-                  title: 'معنی فعل',
-                  subtitle: 'آلمانی به فارسی',
-                  icon: Icons.translate_rounded,
-                  color: const Color(0xFF078A96),
-                  onTap: () => _openQuiz(
-                    'آزمون ترجمه افعال',
-                    verbs,
-                    QuizMode.verbDeToFa,
-                  ),
-                ),
-                _QuizTile(
-                  title: 'انتخاب فعل',
-                  subtitle: 'فارسی به آلمانی',
-                  icon: Icons.psychology_alt_outlined,
-                  color: kOrange,
-                  onTap: () => _openQuiz(
-                    'پیدا کردن فعل درست',
-                    verbs,
-                    QuizMode.verbFaToDe,
-                  ),
-                ),
-                _QuizTile(
-                  title: 'صرف افعال بی‌قاعده',
-                  subtitle: 'Präsens: ich تا sie/Sie',
-                  icon: Icons.sync_alt_rounded,
-                  color: const Color(0xFF3C8D72),
-                  onTap: () => _openQuiz(
-                    'آزمون صرف افعال بی‌قاعده',
-                    verbs.where((e) => e['praesens'] is Map).toList(),
-                    QuizMode.verbConjugation,
-                  ),
-                ),
-                _QuizTile(
-                  title: 'داتیو یا آکوزاتیو؟',
-                  subtitle: 'حالت مفعول فعل',
-                  icon: Icons.rule_rounded,
-                  color: const Color(0xFF9A6AC4),
-                  onTap: () => _openQuiz(
-                    'آزمون داتیو و آکوزاتیو',
-                    verbs.where((e) => ['Dativ','Akkusativ','Dativ + Akkusativ'].contains(e['object_case'])).toList(),
-                    QuizMode.verbObjectCase,
-                  ),
-                ),
-                _QuizTile(
-                  title: 'آزمون Partizip II',
-                  subtitle: 'شکل سوم فعل',
-                  icon: Icons.history_edu_rounded,
-                  color: const Color(0xFF5968A8),
-                  onTap: () => _openQuiz(
-                    'آزمون Partizip II',
-                    verbs.where((e) =>
-                        (e['partizip2'] as String? ?? '').isNotEmpty).toList(),
-                    QuizMode.verbPartizip,
-                  ),
-                ),
-              ],
             ),
             const SizedBox(height: 18),
             const Center(
@@ -696,14 +694,406 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
+
+class LessonPlan {
+  final int day;
+  final String title;
+  final List<dynamic> nouns;
+  final List<dynamic> verbs;
+  const LessonPlan({required this.day, required this.title, required this.nouns, required this.verbs});
+}
+
+List<dynamic> _orderedByTopics(List<dynamic> source, List<String> preferred) {
+  final rank = <String, int>{for (var i = 0; i < preferred.length; i++) preferred[i]: i};
+  final result = List<dynamic>.from(source);
+  result.sort((a, b) {
+    final ca = a['category']?.toString() ?? '';
+    final cb = b['category']?.toString() ?? '';
+    final ra = rank[ca] ?? 999;
+    final rb = rank[cb] ?? 999;
+    if (ra != rb) return ra.compareTo(rb);
+    if (ra == 999 && ca != cb) return ca.compareTo(cb);
+    return (a['word'] ?? a['infinitive'] ?? '').toString().compareTo((b['word'] ?? b['infinitive'] ?? '').toString());
+  });
+  return result;
+}
+
+List<LessonPlan> createLessonPlans(List<dynamic> nouns, List<dynamic> verbs) {
+  const nounTopics = [
+    'اطلاعات شخصی','خانواده','شغل','تحصیل','دفتر کار و تحصیل','خانه و اتاق‌ها',
+    'وسایل منزل و شخصی','غذا و نوشیدنی','پول و کسب‌وکار','زمان و تقویم','مکان‌ها و شهر',
+    'حمل و نقل','لباس و پوشاک','بدن و سلامتی','آب و هوا و طبیعت','وسایل منزل و شخصی',
+  ];
+  const verbTopics = [
+    'احوال پرسی','روابط','گفت و گو','کار و تحصیل','کار و تحصیل','سکونت',
+    'کارهای خانه','غذا و خرید','غذا و خرید','قرار گذاشتن','رفت و آمد','رفت و آمد',
+    'پوشاک','سلامتی','آب و هوا','سرگرمی','ارتباط و ارسال','مشکلات','افعال کمکی و وجهی',
+    'کارهای روزمره و ابزار','سلامتی و عادت‌ها',
+  ];
+  final orderedNouns = _orderedByTopics(nouns, nounTopics);
+  final orderedVerbs = _orderedByTopics(verbs, verbTopics);
+  const titles = [
+    'معرفی خود و احوال‌پرسی','خانواده و روابط','شغل و محیط کار','تحصیل و کلاس','محل کار و درس',
+    'خانه و محل زندگی','وسایل و کارهای روزمره','غذا و نوشیدنی','خرید و پول','زمان و قرارها',
+    'شهر و مکان‌ها','رفت‌وآمد و حمل‌ونقل','لباس و پوشاک','بدن و سلامتی','آب‌وهوا و طبیعت',
+    'سرگرمی و اوقات فراغت','ارتباط و پیام‌ها','مشکلات روزمره','افعال پرکاربرد','کارهای روزانه',
+    'عادت‌ها و سلامتی','مرور و تکمیل واژگان',
+  ];
+  final count = max((orderedNouns.length / 15).ceil(), (orderedVerbs.length / 8).ceil()).toInt();
+  return List.generate(count, (i) {
+    final ns = orderedNouns.skip(i * 15).take(15).toList();
+    final vs = orderedVerbs.skip(i * 8).take(8).toList();
+    return LessonPlan(day: i + 1, title: titles[min(i, titles.length - 1)], nouns: ns, verbs: vs);
+  });
+}
+
+class _LessonDayTile extends StatelessWidget {
+  final LessonPlan plan;
+  final bool unlocked;
+  final int successfulSessions;
+  final VoidCallback onTap;
+  const _LessonDayTile({required this.plan, required this.unlocked, required this.successfulSessions, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final done = successfulSessions >= 3;
+    final color = done ? kGreen : unlocked ? kBlue : Colors.blueGrey;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 9),
+      child: Card(
+        child: InkWell(
+          onTap: unlocked ? onTap : null,
+          borderRadius: BorderRadius.circular(18),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+            child: Row(children: [
+              Container(width: 42, height: 42, decoration: BoxDecoration(color: color.withOpacity(.10), borderRadius: BorderRadius.circular(13)), child: Icon(done ? Icons.check_circle_rounded : unlocked ? Icons.play_circle_fill_rounded : Icons.lock_rounded, color: color)),
+              const SizedBox(width: 12),
+              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('روز ${plan.day} · ${plan.title}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
+                const SizedBox(height: 4),
+                Text('${plan.nouns.length} اسم  ·  ${plan.verbs.length} فعل', style: const TextStyle(fontSize: 11, color: Colors.black54)),
+              ])),
+              if (unlocked) Text(done ? 'تکمیل' : '$successfulSessions/3', style: TextStyle(color: color, fontWeight: FontWeight.w800, fontSize: 12)) else const Text('قفل', style: TextStyle(color: Colors.black38, fontSize: 11)),
+            ]),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class VocabularyListScreen extends StatelessWidget {
+  final String category;
+  final List<dynamic> items;
+  final bool isVerb;
+  const VocabularyListScreen({super.key, required this.category, required this.items, required this.isVerb});
+  @override
+  Widget build(BuildContext context) {
+    return Directionality(textDirection: TextDirection.rtl, child: Scaffold(
+      appBar: AppBar(title: Text(category)),
+      body: ListView.separated(
+        padding: const EdgeInsets.all(14), itemCount: items.length, separatorBuilder: (_, __) => const SizedBox(height: 8),
+        itemBuilder: (context, index) {
+          final item = items[index];
+          final examples = (item['examples'] as List?) ?? const [];
+          final example = examples.isNotEmpty && examples.first is Map ? examples.first : null;
+          return Card(child: Padding(padding: const EdgeInsets.all(14), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Text(isVerb ? item['infinitive'].toString() : '${item['artikel'] ?? ''} ${item['word'] ?? ''}', textDirection: TextDirection.ltr, textAlign: TextAlign.center, style: TextStyle(fontSize: 21, fontWeight: FontWeight.w900, color: isVerb ? kBlue : artikelColor(item['artikel']?.toString() ?? ''))),
+            const SizedBox(height: 6), Text(item['meaning_fa']?.toString() ?? '', textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w700)),
+            if (!isVerb && (item['plural']?.toString() ?? '').isNotEmpty) ...[const SizedBox(height: 4), Text('جمع: ${item['plural']}', textDirection: TextDirection.ltr, textAlign: TextAlign.center, style: const TextStyle(color: Colors.black54))],
+            if (example != null) ...[const Divider(height: 18), Text(example['de']?.toString() ?? '', textDirection: TextDirection.ltr, textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w700)), const SizedBox(height: 4), Text(example['fa']?.toString() ?? '', textAlign: TextAlign.center, style: const TextStyle(color: Colors.black54, fontSize: 12))],
+          ])));
+        },
+      ),
+    ));
+  }
+}
+
+enum LessonQuestionType { article, plural, nounMeaning, verbMeaning, verbToGerman }
+
+class LessonQuestion {
+  final String prompt;
+  final String instruction;
+  final String answer;
+  final List<String> options;
+  final LessonQuestionType type;
+  const LessonQuestion({required this.prompt, required this.instruction, required this.answer, required this.options, required this.type});
+}
+
+List<String> _distinctOptions(String answer, Iterable<String> candidates, Random random) {
+  final wrong = candidates.where((e) => e.trim().isNotEmpty && e != answer).toSet().toList()..shuffle(random);
+  final result = <String>[answer, ...wrong.take(3)];
+  result.shuffle(random);
+  return result;
+}
+
+List<String> _pluralOptions(dynamic item, List<dynamic> allNouns, Random random) {
+  final answer = item['plural']?.toString() ?? '';
+  final word = item['word']?.toString() ?? '';
+  final pool = <String>[];
+  for (final other in allNouns) {
+    if (other['category'] == item['category'] && other['id'] != item['id']) {
+      final value = other['plural']?.toString() ?? '';
+      if (value.isNotEmpty) pool.add(value);
+    }
+  }
+  pool.addAll([
+    'die $word', 'die ${word}e', 'die ${word}er', 'die ${word}r',
+    'die ${word}s', 'die ${word}en', 'die ${word}n',
+  ]);
+  return _distinctOptions(answer, pool, random);
+}
+
+LessonQuestion _makeLessonQuestion(dynamic item, LessonQuestionType type, List<dynamic> allNouns, List<dynamic> allVerbs, Random random) {
+  final isVerb = item is Map && item.containsKey('infinitive');
+  String answer = '';
+  String prompt = '';
+  String instruction = '';
+  Iterable<String> candidates = const [];
+  if (type == LessonQuestionType.article) {
+    answer = item['artikel']?.toString() ?? '';
+    prompt = item['word']?.toString() ?? '';
+    instruction = 'آرتیکل درست این اسم کدام است؟';
+    candidates = const ['der', 'die', 'das'];
+  } else if (type == LessonQuestionType.plural) {
+    answer = item['plural']?.toString() ?? '';
+    prompt = item['word']?.toString() ?? '';
+    instruction = 'شکل جمع درست این اسم را انتخاب کن.';
+  } else if (type == LessonQuestionType.nounMeaning || type == LessonQuestionType.verbMeaning) {
+    answer = item['meaning_fa']?.toString() ?? '';
+    prompt = isVerb ? item['infinitive']?.toString() ?? '' : item['word']?.toString() ?? '';
+    instruction = 'معنی فارسی این واژه چیست؟';
+    final source = isVerb ? allVerbs : allNouns;
+    final sameTopic = source.where((e) => e['category'] == item['category']).map((e) => e['meaning_fa']?.toString() ?? '');
+    candidates = [...sameTopic, ...source.map((e) => e['meaning_fa']?.toString() ?? '')];
+  } else {
+    answer = item['infinitive']?.toString() ?? '';
+    prompt = item['meaning_fa']?.toString() ?? '';
+    instruction = 'کدام فعل آلمانی با این معنی مطابقت دارد؟';
+    final sameTopic = allVerbs.where((e) => e['category'] == item['category']).map((e) => e['infinitive']?.toString() ?? '');
+    candidates = [...sameTopic, ...allVerbs.map((e) => e['infinitive']?.toString() ?? '')];
+  }
+  final options = type == LessonQuestionType.plural
+      ? _pluralOptions(item, allNouns, random)
+      : _distinctOptions(answer, candidates, random);
+  return LessonQuestion(prompt: prompt, instruction: instruction, answer: answer, options: options, type: type);
+}
+
+class LearningLessonScreen extends StatefulWidget {
+  final LessonPlan plan;
+  final List<dynamic> allNouns;
+  final List<dynamic> allVerbs;
+  final int successfulSessions;
+  final bool masteryMode;
+  final Future<int> Function(bool passed) onSessionComplete;
+  const LearningLessonScreen({super.key, required this.plan, required this.allNouns, required this.allVerbs, required this.successfulSessions, required this.onSessionComplete, this.masteryMode = false});
+  @override
+  State<LearningLessonScreen> createState() => _LearningLessonScreenState();
+}
+
+class _LearningLessonScreenState extends State<LearningLessonScreen> {
+  final Random random = Random();
+  String phase = 'learn';
+  int learnIndex = 0;
+  int questionIndex = 0;
+  int score = 0;
+  String? selected;
+  List<LessonQuestion> questions = [];
+  bool savingResult = false;
+  bool successfulToday = false;
+  late int completedPasses;
+
+  List<dynamic> get _lessonItems {
+    final result = <dynamic>[];
+    final count = max(widget.plan.nouns.length, widget.plan.verbs.length).toInt();
+    for (var i = 0; i < count; i++) {
+      if (i < widget.plan.nouns.length) result.add(widget.plan.nouns[i]);
+      if (i < widget.plan.verbs.length) result.add(widget.plan.verbs[i]);
+    }
+    return result;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    completedPasses = widget.successfulSessions;
+    if (widget.masteryMode) {
+      phase = 'quiz';
+      _prepareQuestions();
+    }
+  }
+
+  void _prepareQuestions() {
+    final built = <LessonQuestion>[];
+    if (widget.masteryMode) {
+      final pool = <LessonQuestion>[];
+      for (final noun in widget.plan.nouns) {
+        pool.add(_makeLessonQuestion(noun, LessonQuestionType.nounMeaning, widget.allNouns, widget.allVerbs, random));
+        if ((noun['artikel']?.toString() ?? '').isNotEmpty) pool.add(_makeLessonQuestion(noun, LessonQuestionType.article, widget.allNouns, widget.allVerbs, random));
+        if ((noun['plural']?.toString() ?? '').isNotEmpty) pool.add(_makeLessonQuestion(noun, LessonQuestionType.plural, widget.allNouns, widget.allVerbs, random));
+      }
+      for (final verb in widget.plan.verbs) {
+        pool.add(_makeLessonQuestion(verb, LessonQuestionType.verbMeaning, widget.allNouns, widget.allVerbs, random));
+        pool.add(_makeLessonQuestion(verb, LessonQuestionType.verbToGerman, widget.allNouns, widget.allVerbs, random));
+      }
+      pool.shuffle(random);
+      built.addAll(pool.take(min(30, pool.length).toInt()));
+    } else {
+      final easy = <LessonQuestion>[];
+      final medium = <LessonQuestion>[];
+      final hard = <LessonQuestion>[];
+      for (var i = 0; i < widget.plan.nouns.length; i++) {
+        final noun = widget.plan.nouns[i];
+        easy.add(_makeLessonQuestion(noun, LessonQuestionType.nounMeaning, widget.allNouns, widget.allVerbs, random));
+        final usePlural = widget.successfulSessions == 1 || (widget.successfulSessions >= 2 && i.isOdd);
+        final type = usePlural ? LessonQuestionType.plural : LessonQuestionType.article;
+        if (type == LessonQuestionType.article || (noun['plural']?.toString() ?? '').isNotEmpty) {
+          medium.add(_makeLessonQuestion(noun, type, widget.allNouns, widget.allVerbs, random));
+        }
+      }
+      for (final verb in widget.plan.verbs) {
+        easy.add(_makeLessonQuestion(verb, LessonQuestionType.verbMeaning, widget.allNouns, widget.allVerbs, random));
+        hard.add(_makeLessonQuestion(verb, LessonQuestionType.verbToGerman, widget.allNouns, widget.allVerbs, random));
+      }
+      easy.shuffle(random);
+      medium.shuffle(random);
+      hard.shuffle(random);
+      built.addAll(easy);
+      built.addAll(medium);
+      built.addAll(hard);
+    }
+    questions = built;
+  }
+
+  void _startPractice() {
+    setState(() { phase = 'quiz'; _prepareQuestions(); questionIndex = 0; score = 0; selected = null; });
+  }
+
+  void _nextQuestion() {
+    if (questionIndex + 1 >= questions.length) {
+      _finishSession();
+      return;
+    }
+    setState(() { questionIndex++; selected = null; });
+  }
+
+  Future<void> _finishSession() async {
+    final passed = questions.isNotEmpty && score / questions.length >= .80;
+    if (!widget.masteryMode) {
+      setState(() { phase = 'result'; savingResult = true; });
+      final updatedCount = await widget.onSessionComplete(passed);
+      if (!mounted) return;
+      setState(() { completedPasses = updatedCount; successfulToday = successfulToday || passed; savingResult = false; });
+    } else {
+      setState(() { phase = 'result'; savingResult = false; });
+    }
+  }
+
+  Color _optionColor(String option, int index, LessonQuestion q) {
+    if (q.type == LessonQuestionType.plural) return const Color(0xFFB88716);
+    if (q.type == LessonQuestionType.article) {
+      if (option == 'der') return const Color(0xFF2875D0);
+      if (option == 'die') return const Color(0xFFD64C59);
+      if (option == 'das') return const Color(0xFF26966A);
+    }
+    const palette = [Color(0xFF2875D0), Color(0xFFD64C59), Color(0xFF26966A), Color(0xFFB88716)];
+    return palette[index % palette.length];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (phase == 'learn') {
+      final items = _lessonItems;
+      final item = items[learnIndex];
+      final isVerb = item is Map && item.containsKey('infinitive');
+      final examples = (item['examples'] as List?) ?? const [];
+      final example = examples.isNotEmpty && examples.first is Map ? examples.first : null;
+      final word = isVerb ? item['infinitive']?.toString() ?? '' : item['word']?.toString() ?? '';
+      return Directionality(textDirection: TextDirection.rtl, child: Scaffold(
+        appBar: AppBar(title: Text('روز ${widget.plan.day} · ${widget.plan.title}')),
+        body: Padding(padding: const EdgeInsets.all(18), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          Text('آموزش واژه ${learnIndex + 1} از ${items.length}', style: const TextStyle(color: Colors.black54, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 9), LinearProgressIndicator(value: (learnIndex + 1) / items.length, minHeight: 7, borderRadius: BorderRadius.circular(9)),
+          const Spacer(),
+          Card(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 26), child: Column(children: [
+            Text(isVerb ? 'فعل' : 'اسم', style: const TextStyle(color: Colors.black45, fontWeight: FontWeight.w700)),
+            const SizedBox(height: 10),
+            Text(isVerb ? word : '${item['artikel'] ?? ''} $word', textDirection: TextDirection.ltr, textAlign: TextAlign.center, style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900, color: isVerb ? kBlue : artikelColor(item['artikel']?.toString() ?? ''))),
+            const SizedBox(height: 14),
+            Text(item['meaning_fa']?.toString() ?? '', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800, color: kNavy), textAlign: TextAlign.center),
+            if (!isVerb && (item['plural']?.toString() ?? '').isNotEmpty) ...[const SizedBox(height: 10), Text('جمع: ${item['plural']}', textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 16, color: Colors.black54))],
+            if (example != null) ...[const Divider(height: 28), Text(example['de']?.toString() ?? '', textDirection: TextDirection.ltr, textAlign: TextAlign.center, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800)), const SizedBox(height: 7), Text(example['fa']?.toString() ?? '', textAlign: TextAlign.center, style: const TextStyle(color: Colors.black54))],
+            const SizedBox(height: 10), Text('موضوع: ${item['category'] ?? ''}', style: const TextStyle(fontSize: 11, color: Colors.black38)),
+          ]))),
+          const Spacer(),
+          FilledButton(onPressed: () { if (learnIndex + 1 < items.length) { setState(() => learnIndex++); } else { _startPractice(); } }, child: Text(learnIndex + 1 < items.length ? 'واژه بعدی' : 'یادگیری تمام شد؛ شروع تمرین')),
+        ])),
+      ));
+    }
+
+    if (phase == 'result') {
+      final passed = questions.isNotEmpty && score / questions.length >= .80;
+      final nextCount = completedPasses;
+      return Directionality(textDirection: TextDirection.rtl, child: Scaffold(
+        appBar: AppBar(title: Text(widget.masteryMode ? 'نتیجه آزمون' : 'نتیجه روز ${widget.plan.day}')),
+        body: Center(child: Padding(padding: const EdgeInsets.all(24), child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Icon(passed ? Icons.emoji_events_rounded : Icons.replay_circle_filled_rounded, size: 78, color: passed ? const Color(0xFFE5A52E) : kOrange),
+          const SizedBox(height: 14), Text(passed ? 'آفرین! خیلی خوب بود 👏' : 'نیاز به تمرین بیشتر داری', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900)),
+          const SizedBox(height: 9), Text('امتیاز: $score از ${questions.length}', style: const TextStyle(fontSize: 18, color: kBlue, fontWeight: FontWeight.w800)),
+          if (!widget.masteryMode) ...[const SizedBox(height: 10), Text('جلسه‌های موفق این روز: ${min(nextCount, 3)} از ۳', style: const TextStyle(fontWeight: FontWeight.w800)), const SizedBox(height: 5), Text(nextCount >= 3 ? 'روز بعد باز شد؛ هر وقت خواستی می‌توانی این روز را تکرار کنی.' : successfulToday && nextCount < 3 ? 'امروز یک جلسه موفق ثبت شده؛ برای ثبت پیشرفت بعدی، فردا هم همین درس را تمرین کن.' : 'برای باز شدن روز بعد، ${3 - min(nextCount, 3)} جلسه موفق دیگر در روزهای جداگانه لازم است.', textAlign: TextAlign.center, style: const TextStyle(color: Colors.black54))],
+          const SizedBox(height: 24),
+          if (!widget.masteryMode) FilledButton(onPressed: () { setState(() { phase = 'learn'; learnIndex = 0; questionIndex = 0; score = 0; selected = null; }); }, child: const Text('تکرار همین روز')),
+          const SizedBox(height: 8), OutlinedButton(onPressed: () => Navigator.pop(context), child: const Text('بازگشت')),
+        ]))),
+      ));
+    }
+
+    if (questions.isEmpty) return const Scaffold(body: Center(child: Text('تمرینی برای این بخش پیدا نشد.')));
+    final q = questions[questionIndex];
+    final answered = selected != null;
+    final articleQuestion = q.type == LessonQuestionType.article;
+    return Directionality(textDirection: TextDirection.rtl, child: Scaffold(
+      appBar: AppBar(title: Text(widget.masteryMode ? 'چقدر بلدی؟' : 'تمرین روز ${widget.plan.day}')),
+      body: Padding(padding: const EdgeInsets.fromLTRB(18, 12, 18, 18), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Text('سؤال ${questionIndex + 1} از ${questions.length}', style: const TextStyle(fontWeight: FontWeight.w700)), Text('$score درست', style: const TextStyle(color: kGreen, fontWeight: FontWeight.w800))]),
+        const SizedBox(height: 8), LinearProgressIndicator(value: (questionIndex + (answered ? 1 : 0)) / questions.length, minHeight: 7, borderRadius: BorderRadius.circular(9)),
+        const Spacer(),
+        Card(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 26), child: Column(children: [
+          Text(q.instruction, textAlign: TextAlign.center, style: const TextStyle(color: Colors.black54, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 17), Text(q.prompt, textDirection: q.type == LessonQuestionType.verbToGerman ? TextDirection.rtl : TextDirection.ltr, textAlign: TextAlign.center, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: kNavy)),
+        ]))),
+        const SizedBox(height: 16),
+        for (var i = 0; i < q.options.length; i++)
+          Padding(padding: const EdgeInsets.only(bottom: 9), child: InkWell(
+            onTap: answered ? null : () => setState(() { selected = q.options[i]; if (selected == q.answer) score++; }),
+            borderRadius: BorderRadius.circular(15),
+            child: Container(padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14), constraints: const BoxConstraints(minHeight: 54), decoration: BoxDecoration(
+              color: answered && q.options[i] == q.answer ? kGreen.withOpacity(.12) : answered && q.options[i] == selected ? kRed.withOpacity(.10) : _optionColor(q.options[i], i, q).withOpacity(articleQuestion ? .13 : .07),
+              borderRadius: BorderRadius.circular(15),
+              border: Border.all(color: answered && q.options[i] == q.answer ? kGreen : answered && q.options[i] == selected ? kRed : _optionColor(q.options[i], i, q).withOpacity(.48), width: 1.2),
+            ), child: Text(q.options[i], textDirection: (articleQuestion || q.type == LessonQuestionType.plural || q.type == LessonQuestionType.verbToGerman) ? TextDirection.ltr : TextDirection.rtl, textAlign: TextAlign.center, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: answered && q.options[i] == q.answer ? kGreen : _optionColor(q.options[i], i, q)))),
+          )),
+        if (answered) ...[
+          const SizedBox(height: 5), Text(selected == q.answer ? 'درست بود! 👏' : 'پاسخ درست: ${q.answer}', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w900, color: selected == q.answer ? kGreen : kRed)),
+          const SizedBox(height: 10), FilledButton(onPressed: _nextQuestion, child: Text(questionIndex + 1 == questions.length ? 'دیدن نتیجه' : 'سؤال بعدی')),
+        ],
+        const Spacer(),
+      ])),
+    ));
+  }
+}
+
 class _WelcomePanel extends StatelessWidget {
   final int dueCount;
+  final int currentDay;
   final int totalCount;
   final int masteredCount;
   final VoidCallback onTap;
 
   const _WelcomePanel({
     required this.dueCount,
+    required this.currentDay,
     required this.totalCount,
     required this.masteredCount,
     required this.onTap,
@@ -750,7 +1140,7 @@ class _WelcomePanel extends StatelessWidget {
           ),
           const SizedBox(height: 8),
           Text(
-            '$dueCount واژه برای مرور امروز آماده است',
+            'آماده‌ای؟ روز $currentDay از مسیر یادگیری را ادامه بده؛ آموزش و تمرین کنار هم.',
             style: const TextStyle(color: Colors.white70, fontSize: 14),
           ),
           const SizedBox(height: 18),
@@ -772,7 +1162,7 @@ class _WelcomePanel extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               Text(
-                '$masteredCount از $totalCount تثبیت‌شده',
+                '$masteredCount از $totalCount روز تکمیل‌شده',
                 style: const TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
@@ -1097,12 +1487,10 @@ class CategoryScreen extends StatelessWidget {
                       onTap: () => Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => FlashcardScreen(
+                          builder: (_) => VocabularyListScreen(
                             category: category,
                             items: categoryItems,
                             isVerb: isVerb,
-                            srsCards: srsCards,
-                            onReview: onReview,
                           ),
                         ),
                       ),
