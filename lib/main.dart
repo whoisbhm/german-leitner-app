@@ -104,7 +104,7 @@ Color artikelColor(String artikel) {
 const List<int> kLearningGapsDays = [0, 1, 1, 2, 3, 3, 4, 4, 2];
 const List<int> kMaintenanceGapsDays = [30, 60, 120, 180];
 const int kAgainDelayMinutes = 10;
-const int kDailyNewVerbLimit = 10;
+const int kDailyNewVerbLimit = 8;
 const int kDailyNewNounLimit = 15;
 
 class SrsCard {
@@ -176,6 +176,13 @@ String _itemId(dynamic item) => (item as Map<String, dynamic>)['id'].toString();
 int _localDayStartMs([DateTime? value]) {
   final date = value ?? DateTime.now();
   return DateTime(date.year, date.month, date.day).millisecondsSinceEpoch;
+}
+
+int _dueAtAfterCalendarDays(DateTime now, int days) {
+  if (days <= 0) return now.millisecondsSinceEpoch;
+  return DateTime(now.year, now.month, now.day)
+      .add(Duration(days: days))
+      .millisecondsSinceEpoch;
 }
 
 int _newWordsStartedToday(Map<String, SrsCard> cards, {required bool verbs}) {
@@ -340,13 +347,13 @@ class _HomeScreenState extends State<HomeScreen> {
       case ReviewRating.hard:
         card.hardCount++;
         if (card.graduated) {
-          card.dueAtMs = now + const Duration(days: 7).inMilliseconds;
+          card.dueAtMs = _dueAtAfterCalendarDays(DateTime.now(), 7);
         } else {
           final nextStage = min(card.stage + 1, kLearningGapsDays.length - 1).toInt();
+          card.stage = nextStage;
           final normalGap = kLearningGapsDays[nextStage];
           final shorterGap = max(1, (normalGap / 2).ceil()).toInt();
-          card.dueAtMs = now +
-              Duration(days: shorterGap).inMilliseconds;
+          card.dueAtMs = _dueAtAfterCalendarDays(DateTime.now(), shorterGap);
         }
         break;
       case ReviewRating.good:
@@ -354,18 +361,17 @@ class _HomeScreenState extends State<HomeScreen> {
         if (card.graduated) {
           card.maintenanceStep =
               min(card.maintenanceStep + 1, kMaintenanceGapsDays.length - 1).toInt();
-          card.dueAtMs = now +
-              Duration(days: kMaintenanceGapsDays[card.maintenanceStep])
-                  .inMilliseconds;
+          card.dueAtMs = _dueAtAfterCalendarDays(
+            DateTime.now(), kMaintenanceGapsDays[card.maintenanceStep]);
         } else if (card.stage < kLearningGapsDays.length - 1) {
           card.stage++;
           final gap = kLearningGapsDays[card.stage];
-          card.dueAtMs = now + Duration(days: gap).inMilliseconds;
+          card.dueAtMs = _dueAtAfterCalendarDays(DateTime.now(), gap);
         } else {
           card.graduated = true;
           card.maintenanceStep = 0;
-          card.dueAtMs =
-              now + Duration(days: kMaintenanceGapsDays[0]).inMilliseconds;
+          card.dueAtMs = _dueAtAfterCalendarDays(
+              DateTime.now(), kMaintenanceGapsDays[0]);
         }
         break;
     }
@@ -543,7 +549,7 @@ class _HomeScreenState extends State<HomeScreen> {
             const SizedBox(height: 24),
             const _SectionHeading(
               title: 'یادگیری واژگان',
-              subtitle: 'مرور فاصله‌دار؛ روزانه ۵ فعل و ۵ اسم جدید',
+              subtitle: 'مرور فاصله‌دار؛ روزانه ۸ فعل و ۱۵ اسم جدید',
             ),
             const SizedBox(height: 12),
             _MainCategoryCard(
@@ -635,6 +641,28 @@ class _HomeScreenState extends State<HomeScreen> {
                     'پیدا کردن فعل درست',
                     verbs,
                     QuizMode.verbFaToDe,
+                  ),
+                ),
+                _QuizTile(
+                  title: 'صرف افعال بی‌قاعده',
+                  subtitle: 'Präsens: ich تا sie/Sie',
+                  icon: Icons.sync_alt_rounded,
+                  color: const Color(0xFF3C8D72),
+                  onTap: () => _openQuiz(
+                    'آزمون صرف افعال بی‌قاعده',
+                    verbs.where((e) => e['praesens'] is Map).toList(),
+                    QuizMode.verbConjugation,
+                  ),
+                ),
+                _QuizTile(
+                  title: 'داتیو یا آکوزاتیو؟',
+                  subtitle: 'حالت مفعول فعل',
+                  icon: Icons.rule_rounded,
+                  color: const Color(0xFF9A6AC4),
+                  onTap: () => _openQuiz(
+                    'آزمون داتیو و آکوزاتیو',
+                    verbs.where((e) => ['Dativ','Akkusativ','Dativ + Akkusativ'].contains(e['object_case'])).toList(),
+                    QuizMode.verbObjectCase,
                   ),
                 ),
                 _QuizTile(
@@ -1573,6 +1601,42 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
                   ),
             ],
           ],
+          if (!isVerb && examples.isNotEmpty) ...[
+            const SizedBox(height: 18),
+            const Text('جمله نمونه', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+            const SizedBox(height: 9),
+            for (final example in examples)
+              if (example is Map)
+                Container(
+                  margin: const EdgeInsets.only(bottom: 10),
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(color: const Color(0xFFF5F7FA), borderRadius: BorderRadius.circular(13)),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    Text(example['de']?.toString() ?? '', textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                    const SizedBox(height: 5),
+                    Text(example['fa']?.toString() ?? '', style: const TextStyle(fontSize: 13, color: Colors.black87)),
+                  ]),
+                ),
+          ],
+          if (isVerb && (item['praesens'] is Map)) ...[
+            const SizedBox(height: 14),
+            const Text('صرف زمان حال (Präsens)', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+            const SizedBox(height: 8),
+            for (final pronoun in ['ich','du','er/sie/es','wir','ihr','sie/Sie'])
+              Padding(padding: const EdgeInsets.symmetric(vertical: 2), child: Text('$pronoun  —  ${item['praesens'][pronoun]}', textDirection: TextDirection.ltr, textAlign: TextAlign.center)),
+          ],
+          if (isVerb && (item['object_case_fa'] as String? ?? '').isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Container(padding: const EdgeInsets.all(11), decoration: BoxDecoration(color: kOrange.withOpacity(0.08), borderRadius: BorderRadius.circular(12)), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Text('حالت دستوری: ${item['object_case']}', textDirection: TextDirection.ltr, style: const TextStyle(fontWeight: FontWeight.w800)),
+              Text(item['object_case_fa'].toString()),
+              if (item['case_example'] is Map) ...[
+                const SizedBox(height: 5),
+                Text(item['case_example']['de'].toString(), textDirection: TextDirection.ltr, style: const TextStyle(fontWeight: FontWeight.w700)),
+                Text(item['case_example']['fa'].toString()),
+              ],
+            ])),
+          ],
         ],
       ),
     );
@@ -1672,7 +1736,7 @@ class _EmptyState extends StatelessWidget {
   }
 }
 
-enum QuizMode { nounArtikel, nounPlural, nounDeToFa, verbDeToFa, verbFaToDe, verbPartizip }
+enum QuizMode { nounArtikel, nounPlural, nounDeToFa, verbDeToFa, verbFaToDe, verbPartizip, verbConjugation, verbObjectCase }
 
 class QuizScreen extends StatefulWidget {
   final String title;
@@ -1698,6 +1762,8 @@ class _QuizScreenState extends State<QuizScreen> {
   String? selectedOption;
   List<String> options = [];
   String correctAnswer = '';
+  String currentPronoun = 'ich';
+  static const List<String> pronounsForQuiz = ['ich','du','er/sie/es','wir','ihr','sie/Sie'];
 
   @override
   void initState() {
@@ -1747,9 +1813,18 @@ class _QuizScreenState extends State<QuizScreen> {
         break;
       case QuizMode.verbPartizip:
         answer = item['partizip2']?.toString() ?? '';
-        candidates = widget.items
-            .map((e) => e['partizip2']?.toString() ?? '')
-            .where((value) => value.isNotEmpty && value != answer);
+        candidates = widget.items.map((e) => e['partizip2']?.toString() ?? '').where((value) => value.isNotEmpty && value != answer);
+        break;
+      case QuizMode.verbConjugation:
+        final conjugation = Map<String, dynamic>.from(item['praesens'] as Map);
+        final pronoun = pronounsForQuiz[random.nextInt(pronounsForQuiz.length)];
+        currentPronoun = pronoun;
+        answer = conjugation[pronoun]?.toString() ?? '';
+        candidates = widget.items.expand((e) => (e['praesens'] as Map).values.map((v) => v.toString())).where((value) => value.isNotEmpty && value != answer);
+        break;
+      case QuizMode.verbObjectCase:
+        answer = item['object_case']?.toString() ?? '';
+        candidates = const ['Dativ','Akkusativ','Dativ + Akkusativ'].where((value) => value != answer);
         break;
     }
 
@@ -1827,9 +1902,10 @@ class _QuizScreenState extends State<QuizScreen> {
     final questionText = switch (widget.mode) {
       QuizMode.nounArtikel || QuizMode.nounPlural || QuizMode.nounDeToFa =>
         item['word']?.toString() ?? '',
-      QuizMode.verbDeToFa || QuizMode.verbPartizip =>
-        item['infinitive']?.toString() ?? '',
+      QuizMode.verbDeToFa || QuizMode.verbPartizip => item['infinitive']?.toString() ?? '',
       QuizMode.verbFaToDe => item['meaning_fa']?.toString() ?? '',
+      QuizMode.verbConjugation => '${item['infinitive']}  +  $currentPronoun',
+      QuizMode.verbObjectCase => item['infinitive']?.toString() ?? '',
     };
     final germanPrompt = widget.mode != QuizMode.verbFaToDe;
 
@@ -1883,13 +1959,18 @@ class _QuizScreenState extends State<QuizScreen> {
                       const SizedBox(height: 12),
                       Text(
                         questionText,
-                        textDirection: germanPrompt
-                            ? TextDirection.ltr
-                            : TextDirection.rtl,
+                        textDirection: germanPrompt ? TextDirection.ltr : TextDirection.rtl,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(
-                            fontSize: 27, fontWeight: FontWeight.w800),
+                        style: const TextStyle(fontSize: 27, fontWeight: FontWeight.w800),
                       ),
+                      if (widget.mode == QuizMode.verbConjugation) ...[
+                        const SizedBox(height: 8),
+                        const Text('شکل درست فعل را برای این ضمیر انتخاب کن.', style: TextStyle(fontSize: 13, color: Colors.black54)),
+                      ],
+                      if (widget.mode == QuizMode.verbObjectCase) ...[
+                        const SizedBox(height: 8),
+                        const Text('این فعل معمولاً چه حالتی برای مفعول می‌گیرد؟', style: TextStyle(fontSize: 13, color: Colors.black54)),
+                      ],
                     ],
                   ),
                 ),
@@ -1904,13 +1985,25 @@ class _QuizScreenState extends State<QuizScreen> {
                     selected: selectedOption == options[i],
                     correct: options[i] == correctAnswer,
                     answered: selectedOption != null,
-                    textDirection: widget.mode == QuizMode.verbDeToFa ||
-                            widget.mode == QuizMode.nounDeToFa
-                        ? TextDirection.rtl
-                        : TextDirection.ltr,
+                    textDirection: widget.mode == QuizMode.verbDeToFa || widget.mode == QuizMode.nounDeToFa ? TextDirection.rtl : TextDirection.ltr,
                     onTap: () => _pick(options[i]),
                   ),
                 ),
+              if (selectedOption != null) ...[
+                const SizedBox(height: 4),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: selectedOption == correctAnswer ? kGreen.withOpacity(0.10) : kRed.withOpacity(0.08),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Text(
+                    selectedOption == correctAnswer ? 'آفرین! پاسخ درست بود 👏' : 'پاسخ درست: $correctAnswer',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontWeight: FontWeight.w800, color: selectedOption == correctAnswer ? kGreen : kRed),
+                  ),
+                ),
+              ],
               const Spacer(),
               if (selectedOption != null)
                 FilledButton(
