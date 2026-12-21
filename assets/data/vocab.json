@@ -1,0 +1,86 @@
+{
+  "verbs": [
+    {
+      "id": "v1",
+      "category": "احوال پرسی",
+      "infinitive": "begrüßen",
+      "meaning_fa": "سلام کردن / خوش‌آمد گفتن",
+      "partizip2": "hat begrüßt",
+      "examples": [
+        { "de": "Ich begrüße meinen Lehrer.", "fa": "من به معلمم سلام می‌کنم." },
+        { "de": "Sie begrüßt die Gäste.", "fa": "او به مهمان‌ها خوش‌آمد می‌گوید." }
+      ]
+    },
+    {
+      "id": "v2",
+      "category": "کارهای خانه",
+      "infinitive": "machen",
+      "meaning_fa": "انجام دادن / درست کردن",
+      "partizip2": "hat gemacht",
+      "examples": [
+        { "de": "Ich mache meine Hausaufgaben.", "fa": "من تکالیفم را انجام می‌دهم." },
+        { "de": "Was machst du heute?", "fa": "امروز چه کار می‌کنی؟" }
+      ]
+    },
+    {
+      "id": "v3",
+      "category": "گفت و گو",
+      "infinitive": "sprechen",
+      "meaning_fa": "صحبت کردن",
+      "partizip2": "hat gesprochen",
+      "examples": [
+        { "de": "Ich spreche Deutsch und Persisch.", "fa": "من آلمانی و فارسی صحبت می‌کنم." },
+        { "de": "Wir sprechen über das Wetter.", "fa": "ما درباره آب‌وهوا صحبت می‌کنیم." }
+      ]
+    },
+    {
+      "id": "v4",
+      "category": "کار و تحصیل",
+      "infinitive": "lernen",
+      "meaning_fa": "یاد گرفتن",
+      "partizip2": "hat gelernt",
+      "examples": [
+        { "de": "Ich lerne jeden Tag eine Stunde Deutsch.", "fa": "من هر روز یک ساعت آلمانی یاد می‌گیرم." },
+        { "de": "Er lernt für die Prüfung.", "fa": "او برای امتحان درس می‌خواند." }
+      ]
+    }
+  ],
+  "nouns": [
+    {
+      "id": "n1",
+      "category": "اطلاعات شخصی",
+      "artikel": "der",
+      "word": "Name",
+      "plural": "die Namen",
+      "meaning_fa": "نام",
+      "image_url": ""
+    },
+    {
+      "id": "n2",
+      "category": "اطلاعات شخصی",
+      "artikel": "die",
+      "word": "Adresse",
+      "plural": "die Adressen",
+      "meaning_fa": "آدرس",
+      "image_url": ""
+    },
+    {
+      "id": "n3",
+      "category": "شغل",
+      "artikel": "der",
+      "word": "Beruf",
+      "plural": "die Berufe",
+      "meaning_fa": "شغل",
+      "image_url": ""
+    },
+    {
+      "id": "n4",
+      "category": "خانواده",
+      "artikel": "die",
+      "word": "Familie",
+      "plural": "die Familien",
+      "meaning_fa": "خانواده",
+      "image_url": ""
+    }
+  ]
+}
