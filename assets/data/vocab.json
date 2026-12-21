@@ -17,7 +17,9 @@
           "de": "Sie begrüßt die Gäste.",
           "fa": "او به مهمان‌ها خوش‌آمد می‌گوید."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v2",
@@ -36,7 +38,9 @@
           "de": "Er heißt Ali.",
           "fa": "اسم او علی است."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v3",
@@ -55,7 +59,9 @@
           "de": "Er hat sich im Kurs vorgestellt.",
           "fa": "او خودش را در کلاس معرفی کرد."
         }
-      ]
+      ],
+      "object_case": "Reflexiv (Akkusativ)",
+      "object_case_fa": "فعل انعکاسی؛ ضمیر بازتابی در این کاربرد آکوزاتیو است"
     },
     {
       "id": "v4",
@@ -74,7 +80,9 @@
           "de": "Ich kenne ihn schon lange.",
           "fa": "من او را مدت‌هاست می‌شناسم."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v5",
@@ -91,9 +99,11 @@
         },
         {
           "de": "Wir haben sie in Berlin kennengelernt.",
-          "fa": "ما او را در برلین شناختیم."
+          "fa": "ما در برلین با او آشنا شدیم."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v6",
@@ -112,7 +122,13 @@
           "de": "Sie dankt dem Kollegen.",
           "fa": "او از همکارش تشکر می‌کند."
         }
-      ]
+      ],
+      "object_case": "Dativ",
+      "object_case_fa": "مفعول داتیو",
+      "case_example": {
+        "de": "Ich danke dir.",
+        "fa": "من از تو تشکر می‌کنم."
+      }
     },
     {
       "id": "v7",
@@ -131,7 +147,9 @@
           "de": "Wir haben uns herzlich bedankt.",
           "fa": "ما صمیمانه تشکر کردیم."
         }
-      ]
+      ],
+      "object_case": "Reflexiv (Akkusativ)",
+      "object_case_fa": "فعل انعکاسی؛ ضمیر بازتابی در این کاربرد آکوزاتیو است"
     },
     {
       "id": "v8",
@@ -150,7 +168,9 @@
           "de": "Er hat sich sofort entschuldigt.",
           "fa": "او فوراً عذرخواهی کرد."
         }
-      ]
+      ],
+      "object_case": "Reflexiv (Akkusativ)",
+      "object_case_fa": "فعل انعکاسی؛ ضمیر بازتابی در این کاربرد آکوزاتیو است"
     },
     {
       "id": "v9",
@@ -166,10 +186,12 @@
           "fa": "ما با دوستان خداحافظی می‌کنیم."
         },
         {
-          "de": "Sie ist schnell verabschiedet worden.",
+          "de": "Sie hat sich schnell verabschiedet.",
           "fa": "او سریع خداحافظی کرد."
         }
-      ]
+      ],
+      "object_case": "Reflexiv (Akkusativ)",
+      "object_case_fa": "فعل انعکاسی؛ ضمیر بازتابی در این کاربرد آکوزاتیو است"
     },
     {
       "id": "v10",
@@ -188,7 +210,9 @@
           "de": "Alle gratulieren dem Team.",
           "fa": "همه به تیم تبریک می‌گویند."
         }
-      ]
+      ],
+      "object_case": "Dativ",
+      "object_case_fa": "مفعول داتیو"
     },
     {
       "id": "v11",
@@ -207,7 +231,9 @@
           "de": "Sie wünscht uns eine gute Reise.",
           "fa": "او برای ما سفری خوش آرزو می‌کند."
         }
-      ]
+      ],
+      "object_case": "Dativ + Akkusativ",
+      "object_case_fa": "شخص: داتیو؛ چیز: آکوزاتیو"
     },
     {
       "id": "v12",
@@ -226,7 +252,13 @@
           "de": "Der Schüler hat den Lehrer gefragt.",
           "fa": "دانش‌آموز از معلم پرسید."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو",
+      "case_example": {
+        "de": "Ich frage den Lehrer.",
+        "fa": "من از معلم سؤال می‌کنم."
+      }
     },
     {
       "id": "v13",
@@ -245,7 +277,13 @@
           "de": "Er hat auf die E-Mail geantwortet.",
           "fa": "او به ایمیل جواب داد."
         }
-      ]
+      ],
+      "object_case": "Dativ",
+      "object_case_fa": "مفعول داتیو",
+      "case_example": {
+        "de": "Er antwortet dem Lehrer.",
+        "fa": "او به معلم پاسخ می‌دهد."
+      }
     },
     {
       "id": "v14",
@@ -264,7 +302,18 @@
           "de": "Wir sprechen über das Thema.",
           "fa": "ما درباره این موضوع صحبت می‌کنیم."
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "spreche",
+        "du": "sprichst",
+        "er/sie/es": "spricht",
+        "wir": "sprechen",
+        "ihr": "sprecht",
+        "sie/Sie": "sprechen"
+      },
+      "irregular_present": true,
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v15",
@@ -283,7 +332,9 @@
           "de": "Sie hat eine lustige Geschichte erzählt.",
           "fa": "او یک داستان بامزه تعریف کرد."
         }
-      ]
+      ],
+      "object_case": "Dativ + Akkusativ",
+      "object_case_fa": "شخص: داتیو؛ چیز: آکوزاتیو"
     },
     {
       "id": "v16",
@@ -302,7 +353,9 @@
           "de": "Das habe ich nicht gemeint.",
           "fa": "منظورم این نبود."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v17",
@@ -321,7 +374,9 @@
           "de": "Was denkst du über den Film?",
           "fa": "درباره فیلم چه فکری می‌کنی؟"
         }
-      ]
+      ],
+      "object_case": "Präposition + Akkusativ",
+      "object_case_fa": "an + Akkusativ"
     },
     {
       "id": "v18",
@@ -340,7 +395,9 @@
           "de": "Glaubst du ihm?",
           "fa": "حرفش را باور می‌کنی؟"
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v19",
@@ -359,7 +416,18 @@
           "de": "Weißt du, wo der Bahnhof ist?",
           "fa": "می‌دانی ایستگاه قطار کجاست؟"
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "weiß",
+        "du": "weißt",
+        "er/sie/es": "weiß",
+        "wir": "wissen",
+        "ihr": "wisst",
+        "sie/Sie": "wissen"
+      },
+      "irregular_present": true,
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v20",
@@ -378,7 +446,9 @@
           "de": "Hast du die Frage verstanden?",
           "fa": "سوال را متوجه شدی؟"
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v21",
@@ -386,7 +456,7 @@
       "infinitive": "vergessen",
       "meaning_fa": "فراموش کردن",
       "partizip2": "hat vergessen",
-      "emoji": "忘",
+      "emoji": "🧠",
       "image_url": "",
       "examples": [
         {
@@ -397,7 +467,18 @@
           "de": "Vergiss den Termin nicht!",
           "fa": "قرار را فراموش نکن!"
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "vergesse",
+        "du": "vergisst",
+        "er/sie/es": "vergisst",
+        "wir": "vergessen",
+        "ihr": "vergesst",
+        "sie/Sie": "vergessen"
+      },
+      "irregular_present": true,
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v22",
@@ -416,7 +497,9 @@
           "de": "Hast du das gehört?",
           "fa": "آن را شنیدی؟"
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v23",
@@ -435,7 +518,18 @@
           "de": "Wir haben den Film gesehen.",
           "fa": "ما فیلم را دیدیم."
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "sehe",
+        "du": "siehst",
+        "er/sie/es": "sieht",
+        "wir": "sehen",
+        "ihr": "seht",
+        "sie/Sie": "sehen"
+      },
+      "irregular_present": true,
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v24",
@@ -454,7 +548,9 @@
           "de": "Er hat den Weg genau beschrieben.",
           "fa": "او مسیر را دقیق توصیف کرد."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v25",
@@ -473,7 +569,9 @@
           "de": "Sie hat uns den Weg gezeigt.",
           "fa": "او مسیر را به ما نشان داد."
         }
-      ]
+      ],
+      "object_case": "Dativ + Akkusativ",
+      "object_case_fa": "شخص: داتیو؛ چیز: آکوزاتیو"
     },
     {
       "id": "v26",
@@ -492,7 +590,9 @@
           "de": "Du kannst beide Wörter vergleichen.",
           "fa": "می‌توانی هر دو کلمه را مقایسه کنی."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v27",
@@ -511,7 +611,9 @@
           "de": "Er hat das Wort richtig buchstabiert.",
           "fa": "او کلمه را درست هجی کرد."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v28",
@@ -530,7 +632,18 @@
           "de": "Hast du die Nachricht gelesen?",
           "fa": "پیام را خواندی؟"
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "lese",
+        "du": "liest",
+        "er/sie/es": "liest",
+        "wir": "lesen",
+        "ihr": "lest",
+        "sie/Sie": "lesen"
+      },
+      "irregular_present": true,
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v29",
@@ -549,7 +662,9 @@
           "de": "Sie hat einen kurzen Text geschrieben.",
           "fa": "او یک متن کوتاه نوشت."
         }
-      ]
+      ],
+      "object_case": "Dativ + Akkusativ",
+      "object_case_fa": "شخص: داتیو؛ چیز: آکوزاتیو"
     },
     {
       "id": "v30",
@@ -568,7 +683,9 @@
           "de": "Er hat noch nicht zurückgeschrieben.",
           "fa": "او هنوز جواب نداده است."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v31",
@@ -587,7 +704,9 @@
           "de": "Hast du die Nummer notiert?",
           "fa": "شماره را یادداشت کردی؟"
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v32",
@@ -606,7 +725,9 @@
           "de": "Wir wiederholen die Verben.",
           "fa": "ما افعال را تکرار می‌کنیم."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v33",
@@ -625,7 +746,9 @@
           "de": "Sie hat die Party organisiert.",
           "fa": "او مهمانی را سازمان‌دهی کرد."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v34",
@@ -644,7 +767,9 @@
           "de": "Das haben wir so vereinbart.",
           "fa": "ما این‌طور توافق کردیم."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v35",
@@ -663,7 +788,18 @@
           "de": "Er hat einen neuen Plan vorgeschlagen.",
           "fa": "او برنامه جدیدی پیشنهاد داد."
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "schlage vor",
+        "du": "schlägst vor",
+        "er/sie/es": "schlägt vor",
+        "wir": "schlagen vor",
+        "ihr": "schlagt vor",
+        "sie/Sie": "schlagen vor"
+      },
+      "irregular_present": true,
+      "object_case": "Dativ + Akkusativ",
+      "object_case_fa": "شخص: داتیو؛ چیز: آکوزاتیو"
     },
     {
       "id": "v36",
@@ -682,7 +818,9 @@
           "de": "Wir haben uns um 18 Uhr verabredet.",
           "fa": "ما ساعت ۱۸ قرار گذاشتیم."
         }
-      ]
+      ],
+      "object_case": "Reflexiv (Akkusativ)",
+      "object_case_fa": "فعل انعکاسی؛ ضمیر بازتابی در این کاربرد آکوزاتیو است"
     },
     {
       "id": "v37",
@@ -701,7 +839,18 @@
           "de": "Wann hast du angefangen?",
           "fa": "کی شروع کردی؟"
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "fange an",
+        "du": "fängst an",
+        "er/sie/es": "fängt an",
+        "wir": "fangen an",
+        "ihr": "fangt an",
+        "sie/Sie": "fangen an"
+      },
+      "irregular_present": true,
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v38",
@@ -720,7 +869,9 @@
           "de": "Der Film hat pünktlich begonnen.",
           "fa": "فیلم سر وقت شروع شد."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v39",
@@ -739,7 +890,9 @@
           "de": "Er hat das Treffen abgesagt.",
           "fa": "او جلسه را لغو کرد."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v40",
@@ -758,7 +911,9 @@
           "de": "Der Flug wurde verschoben.",
           "fa": "پرواز عقب افتاد."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v41",
@@ -777,7 +932,9 @@
           "de": "Die Firma wurde 2010 gegründet.",
           "fa": "شرکت در سال ۲۰۱۰ تأسیس شد."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v42",
@@ -796,7 +953,9 @@
           "de": "Er hat alles versucht.",
           "fa": "او همه‌چیز را امتحان کرد."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v43",
@@ -815,7 +974,9 @@
           "de": "Ich habe es geschafft.",
           "fa": "من موفق شدم."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v44",
@@ -834,7 +995,9 @@
           "de": "Wo hat das Treffen stattgefunden?",
           "fa": "جلسه کجا برگزار شد؟"
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v45",
@@ -853,7 +1016,13 @@
           "de": "Wir haben lange gewartet.",
           "fa": "ما مدت زیادی منتظر ماندیم."
         }
-      ]
+      ],
+      "object_case": "Präposition + Akkusativ",
+      "object_case_fa": "auf + Akkusativ",
+      "case_example": {
+        "de": "Wir warten auf den Bus.",
+        "fa": "ما منتظر اتوبوس هستیم."
+      }
     },
     {
       "id": "v46",
@@ -872,7 +1041,9 @@
           "de": "Sie hat heute viel gearbeitet.",
           "fa": "او امروز زیاد کار کرد."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v47",
@@ -891,7 +1062,9 @@
           "de": "Wie viel hast du verdient?",
           "fa": "چقدر پول درآوردی؟"
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v48",
@@ -910,7 +1083,9 @@
           "de": "Hast du morgen frei?",
           "fa": "فردا مرخصی یا تعطیلی داری؟"
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v49",
@@ -929,7 +1104,9 @@
           "de": "Er hat schnell gelernt.",
           "fa": "او سریع یاد گرفت."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v50",
@@ -948,11 +1125,13 @@
           "de": "Wo hast du studiert?",
           "fa": "کجا درس خواندی؟"
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v51",
-      "category": "کار و تحصیل",
+      "category": "افعال کمکی و وجهی",
       "infinitive": "wollen",
       "meaning_fa": "خواستن / قصد داشتن",
       "partizip2": "hat gewollt",
@@ -967,30 +1146,52 @@
           "de": "Was willst du trinken?",
           "fa": "چه چیزی می‌خواهی بنوشی؟"
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "will",
+        "du": "willst",
+        "er/sie/es": "will",
+        "wir": "wollen",
+        "ihr": "wollt",
+        "sie/Sie": "wollen"
+      },
+      "irregular_present": true,
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v52",
       "category": "کار و تحصیل",
-      "infinitive": "möchten",
-      "meaning_fa": "مایل بودن (خواست محترمانه)",
+      "infinitive": "mögen",
+      "meaning_fa": "دوست داشتن؛ شکل محترمانه خواستن: möchte",
       "partizip2": "hat gemocht",
       "emoji": "☕",
       "image_url": "",
       "examples": [
         {
-          "de": "Ich möchte einen Kaffee.",
-          "fa": "یک قهوه می‌خواهم."
+          "de": "Ich mag Kaffee.",
+          "fa": "من قهوه دوست دارم."
         },
         {
-          "de": "Möchtest du mitkommen?",
-          "fa": "دوست داری همراه بیایی؟"
+          "de": "Ich möchte einen Kaffee.",
+          "fa": "من یک قهوه می‌خواهم. (درخواست محترمانه؛ Konjunktiv II)"
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "mag",
+        "du": "magst",
+        "er/sie/es": "mag",
+        "wir": "mögen",
+        "ihr": "mögt",
+        "sie/Sie": "mögen"
+      },
+      "irregular_present": true,
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v53",
-      "category": "کار و تحصیل",
+      "category": "افعال کمکی و وجهی",
       "infinitive": "können",
       "meaning_fa": "توانستن",
       "partizip2": "hat gekonnt",
@@ -1005,11 +1206,22 @@
           "de": "Kannst du mir helfen?",
           "fa": "می‌توانی به من کمک کنی؟"
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "kann",
+        "du": "kannst",
+        "er/sie/es": "kann",
+        "wir": "können",
+        "ihr": "könnt",
+        "sie/Sie": "können"
+      },
+      "irregular_present": true,
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v54",
-      "category": "کار و تحصیل",
+      "category": "افعال کمکی و وجهی",
       "infinitive": "dürfen",
       "meaning_fa": "اجازه داشتن / مجاز بودن",
       "partizip2": "hat gedurft",
@@ -1024,11 +1236,22 @@
           "de": "Hier darf man nicht rauchen.",
           "fa": "اینجا سیگار کشیدن ممنوع است."
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "darf",
+        "du": "darfst",
+        "er/sie/es": "darf",
+        "wir": "dürfen",
+        "ihr": "dürft",
+        "sie/Sie": "dürfen"
+      },
+      "irregular_present": true,
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v55",
-      "category": "کار و تحصیل",
+      "category": "افعال کمکی و وجهی",
       "infinitive": "müssen",
       "meaning_fa": "مجبور بودن / باید",
       "partizip2": "hat gemusst",
@@ -1043,11 +1266,22 @@
           "de": "Wir müssen früh aufstehen.",
           "fa": "ما باید زود بیدار شویم."
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "muss",
+        "du": "musst",
+        "er/sie/es": "muss",
+        "wir": "müssen",
+        "ihr": "müsst",
+        "sie/Sie": "müssen"
+      },
+      "irregular_present": true,
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v56",
-      "category": "کار و تحصیل",
+      "category": "افعال کمکی و وجهی",
       "infinitive": "sollen",
       "meaning_fa": "باید / قرار بودن (توصیه یا وظیفه)",
       "partizip2": "hat gesollt",
@@ -1062,7 +1296,18 @@
           "de": "Ich soll den Arzt anrufen.",
           "fa": "قرار است به پزشک زنگ بزنم."
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "soll",
+        "du": "sollst",
+        "er/sie/es": "soll",
+        "wir": "sollen",
+        "ihr": "sollt",
+        "sie/Sie": "sollen"
+      },
+      "irregular_present": true,
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v57",
@@ -1081,7 +1326,9 @@
           "de": "Ist Fotos machen erlaubt?",
           "fa": "عکس گرفتن مجاز است؟"
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v58",
@@ -1100,11 +1347,13 @@
           "de": "Sie hat es verboten.",
           "fa": "او آن را ممنوع کرد."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v59",
-      "category": "کار و تحصیل",
+      "category": "افعال کمکی و وجهی",
       "infinitive": "sein",
       "meaning_fa": "بودن",
       "partizip2": "ist gewesen",
@@ -1119,11 +1368,22 @@
           "de": "Er ist gestern krank gewesen.",
           "fa": "او دیروز مریض بود."
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "bin",
+        "du": "bist",
+        "er/sie/es": "ist",
+        "wir": "sind",
+        "ihr": "seid",
+        "sie/Sie": "sind"
+      },
+      "irregular_present": true,
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v60",
-      "category": "کار و تحصیل",
+      "category": "افعال کمکی و وجهی",
       "infinitive": "haben",
       "meaning_fa": "داشتن",
       "partizip2": "hat gehabt",
@@ -1138,11 +1398,22 @@
           "de": "Wir haben keine Zeit.",
           "fa": "ما وقت نداریم."
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "habe",
+        "du": "hast",
+        "er/sie/es": "hat",
+        "wir": "haben",
+        "ihr": "habt",
+        "sie/Sie": "haben"
+      },
+      "irregular_present": true,
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v61",
-      "category": "کار و تحصیل",
+      "category": "افعال کمکی و وجهی",
       "infinitive": "werden",
       "meaning_fa": "شدن",
       "partizip2": "ist geworden",
@@ -1157,7 +1428,18 @@
           "de": "Er ist Ingenieur geworden.",
           "fa": "او مهندس شد."
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "werde",
+        "du": "wirst",
+        "er/sie/es": "wird",
+        "wir": "werden",
+        "ihr": "werdet",
+        "sie/Sie": "werden"
+      },
+      "irregular_present": true,
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v62",
@@ -1176,7 +1458,18 @@
           "de": "Wir haben uns im Café getroffen.",
           "fa": "ما همدیگر را در کافه دیدیم."
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "treffe",
+        "du": "triffst",
+        "er/sie/es": "trifft",
+        "wir": "treffen",
+        "ihr": "trefft",
+        "sie/Sie": "treffen"
+      },
+      "irregular_present": true,
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v63",
@@ -1195,7 +1488,13 @@
           "de": "Er hat das Museum besucht.",
           "fa": "او از موزه بازدید کرد."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو",
+      "case_example": {
+        "de": "Wir besuchen unsere Freunde.",
+        "fa": "ما به دیدن دوستانمان می‌رویم."
+      }
     },
     {
       "id": "v64",
@@ -1214,7 +1513,9 @@
           "de": "Wann habt ihr geheiratet?",
           "fa": "کی ازدواج کردید؟"
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v65",
@@ -1233,7 +1534,9 @@
           "de": "Er liebt Musik.",
           "fa": "او عاشق موسیقی است."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v66",
@@ -1252,7 +1555,18 @@
           "de": "Magst du Kaffee?",
           "fa": "قهوه دوست داری؟"
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "mag",
+        "du": "magst",
+        "er/sie/es": "mag",
+        "wir": "mögen",
+        "ihr": "mögt",
+        "sie/Sie": "mögen"
+      },
+      "irregular_present": true,
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v67",
@@ -1271,7 +1585,9 @@
           "de": "Sie hasst kalten Regen.",
           "fa": "او از باران سرد متنفر است."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v68",
@@ -1290,7 +1606,22 @@
           "de": "Wie hat dir die Stadt gefallen?",
           "fa": "شهر از نظرت چطور بود؟"
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "gefalle",
+        "du": "gefällst",
+        "er/sie/es": "gefällt",
+        "wir": "gefallen",
+        "ihr": "gefallt",
+        "sie/Sie": "gefallen"
+      },
+      "irregular_present": true,
+      "object_case": "Dativ",
+      "object_case_fa": "مفعول داتیو",
+      "case_example": {
+        "de": "Das Buch gefällt mir.",
+        "fa": "من از این کتاب خوشم می‌آید."
+      }
     },
     {
       "id": "v69",
@@ -1309,7 +1640,9 @@
           "de": "Wem gehört diese Tasche?",
           "fa": "این کیف مال کیست؟"
         }
-      ]
+      ],
+      "object_case": "Dativ",
+      "object_case_fa": "مفعول داتیو"
     },
     {
       "id": "v70",
@@ -1328,7 +1661,18 @@
           "de": "Er ist nach München gefahren.",
           "fa": "او به مونیخ رفت."
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "fahre",
+        "du": "fährst",
+        "er/sie/es": "fährt",
+        "wir": "fahren",
+        "ihr": "fahrt",
+        "sie/Sie": "fahren"
+      },
+      "irregular_present": true,
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v71",
@@ -1347,7 +1691,18 @@
           "de": "Der Bus ist schon abgefahren.",
           "fa": "اتوبوس قبلاً حرکت کرده است."
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "fahre ab",
+        "du": "fährst ab",
+        "er/sie/es": "fährt ab",
+        "wir": "fahren ab",
+        "ihr": "fahrt ab",
+        "sie/Sie": "fahren ab"
+      },
+      "irregular_present": true,
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v72",
@@ -1366,7 +1721,9 @@
           "de": "Sie ist zum ersten Mal geflogen.",
           "fa": "او برای اولین بار پرواز کرد."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v73",
@@ -1385,7 +1742,9 @@
           "de": "Wir sind pünktlich abgeflogen.",
           "fa": "ما سر وقت پرواز کردیم."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v74",
@@ -1404,7 +1763,9 @@
           "de": "Sie sind viel gereist.",
           "fa": "آن‌ها زیاد سفر کرده‌اند."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v75",
@@ -1423,7 +1784,9 @@
           "de": "Er ist zu spät gekommen.",
           "fa": "او دیر آمد."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v76",
@@ -1442,7 +1805,9 @@
           "de": "Sind Sie gut angekommen?",
           "fa": "خوب رسیدید؟"
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v77",
@@ -1461,7 +1826,9 @@
           "de": "Wann ist er zurückgekommen?",
           "fa": "او کی برگشت؟"
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v78",
@@ -1480,7 +1847,9 @@
           "de": "Er ist falsch abgebogen.",
           "fa": "او اشتباه پیچید."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v79",
@@ -1499,7 +1868,9 @@
           "de": "Sie hat das Paket abgeholt.",
           "fa": "او بسته را تحویل گرفت."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v80",
@@ -1518,7 +1889,9 @@
           "de": "Er ist nach Hause gegangen.",
           "fa": "او به خانه رفت."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v81",
@@ -1537,7 +1910,18 @@
           "de": "Wir sind schnell gelaufen.",
           "fa": "ما سریع دویدیم."
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "laufe",
+        "du": "läufst",
+        "er/sie/es": "läuft",
+        "wir": "laufen",
+        "ihr": "lauft",
+        "sie/Sie": "laufen"
+      },
+      "irregular_present": true,
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v82",
@@ -1556,7 +1940,9 @@
           "de": "Sie ist am Fluss spazieren gegangen.",
           "fa": "او کنار رودخانه قدم زد."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v83",
@@ -1575,7 +1961,9 @@
           "de": "Er ist in den Bergen gewandert.",
           "fa": "او در کوه‌ها پیاده‌روی کرد."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v84",
@@ -1594,7 +1982,9 @@
           "de": "Er ist ins Wasser gesprungen.",
           "fa": "او داخل آب پرید."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v85",
@@ -1613,7 +2003,9 @@
           "de": "Wir sind auf den Berg gestiegen.",
           "fa": "ما از کوه بالا رفتیم."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v86",
@@ -1632,7 +2024,9 @@
           "de": "Ich bin in die U-Bahn eingestiegen.",
           "fa": "من سوار مترو شدم."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v87",
@@ -1651,7 +2045,9 @@
           "de": "Ich bin in den Bus umgestiegen.",
           "fa": "من خطم را به اتوبوس عوض کردم."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v88",
@@ -1670,7 +2066,9 @@
           "de": "Er hat das Auto vor dem Haus geparkt.",
           "fa": "او ماشین را جلوی خانه پارک کرد."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v89",
@@ -1689,7 +2087,9 @@
           "de": "Wo hast du früher gewohnt?",
           "fa": "قبلاً کجا ساکن بودی؟"
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v90",
@@ -1708,7 +2108,9 @@
           "de": "Er hat lange im Ausland gelebt.",
           "fa": "او مدت طولانی خارج از کشور زندگی کرد."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v91",
@@ -1727,7 +2129,9 @@
           "de": "Hast du ein Auto gemietet?",
           "fa": "ماشین اجاره کردی؟"
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v92",
@@ -1746,7 +2150,9 @@
           "de": "Wie lange bist du geblieben?",
           "fa": "چقدر ماندی؟"
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v93",
@@ -1765,7 +2171,9 @@
           "de": "Er hat im Bett gelegen.",
           "fa": "او در تخت دراز کشیده بود."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v94",
@@ -1784,7 +2192,9 @@
           "de": "Sie hat vorne gesessen.",
           "fa": "او جلو نشسته بود."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v95",
@@ -1803,7 +2213,9 @@
           "de": "Ich habe lange gestanden.",
           "fa": "مدت زیادی ایستادم."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v96",
@@ -1822,7 +2234,9 @@
           "de": "Sie hat zwei Kleider anprobiert.",
           "fa": "او دو لباس پرو کرد."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v97",
@@ -1841,7 +2255,18 @@
           "de": "Ich habe die Tasche getragen.",
           "fa": "من کیف را حمل کردم."
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "trage",
+        "du": "trägst",
+        "er/sie/es": "trägt",
+        "wir": "tragen",
+        "ihr": "tragt",
+        "sie/Sie": "tragen"
+      },
+      "irregular_present": true,
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v98",
@@ -1860,7 +2285,9 @@
           "de": "Sie hat ihre Schuhe angezogen.",
           "fa": "او کفش‌هایش را پوشید."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v99",
@@ -1879,14 +2306,16 @@
           "de": "Er hat die Schuhe ausgezogen.",
           "fa": "او کفش‌ها را درآورد."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v100",
       "category": "پوشاک",
       "infinitive": "umziehen",
       "meaning_fa": "لباس عوض کردن / اسباب‌کشی کردن",
-      "partizip2": "hat umgezogen",
+      "partizip2": "hat sich umgezogen / ist umgezogen",
       "emoji": "📦",
       "image_url": "",
       "examples": [
@@ -1898,7 +2327,9 @@
           "de": "Wir sind letztes Jahr umgezogen.",
           "fa": "ما سال گذشته اسباب‌کشی کردیم."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v101",
@@ -1917,7 +2348,9 @@
           "de": "Das Kleid wurde selbst genäht.",
           "fa": "لباس خودش دوخته شده است."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v102",
@@ -1936,7 +2369,9 @@
           "de": "Der Termin hat gepasst.",
           "fa": "وقت مناسب بود."
         }
-      ]
+      ],
+      "object_case": "Dativ",
+      "object_case_fa": "مفعول داتیو"
     },
     {
       "id": "v103",
@@ -1955,11 +2390,22 @@
           "de": "Das Haus sieht schön aus.",
           "fa": "خانه قشنگ به نظر می‌رسد."
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "sehe aus",
+        "du": "siehst aus",
+        "er/sie/es": "sieht aus",
+        "wir": "sehen aus",
+        "ihr": "seht aus",
+        "sie/Sie": "sehen aus"
+      },
+      "irregular_present": true,
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v104",
-      "category": "پوشاک",
+      "category": "کارهای روزمره و ابزار",
       "infinitive": "benutzen",
       "meaning_fa": "استفاده کردن / به‌کار بردن",
       "partizip2": "hat benutzt",
@@ -1974,11 +2420,13 @@
           "de": "Hast du den Aufzug benutzt?",
           "fa": "از آسانسور استفاده کردی؟"
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v105",
-      "category": "پوشاک",
+      "category": "کارهای روزمره و ابزار",
       "infinitive": "nutzen",
       "meaning_fa": "بهره‌برداری / استفاده کردن",
       "partizip2": "hat genutzt",
@@ -1993,7 +2441,9 @@
           "de": "Das hat mir sehr genutzt.",
           "fa": "این خیلی به دردم خورد."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v106",
@@ -2012,7 +2462,9 @@
           "de": "Der Laden hat geöffnet.",
           "fa": "مغازه باز شده است."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v107",
@@ -2031,7 +2483,9 @@
           "de": "Er hat das Buch aufgemacht.",
           "fa": "او کتاب را باز کرد."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v108",
@@ -2043,14 +2497,16 @@
       "image_url": "",
       "examples": [
         {
-          "de": "Mach das Licht zu.",
-          "fa": "چراغ را خاموش کن / ببند."
+          "de": "Mach das Licht aus!",
+          "fa": "چراغ را خاموش کن!"
         },
         {
           "de": "Sie hat das Fenster zugemacht.",
           "fa": "او پنجره را بست."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v109",
@@ -2069,7 +2525,9 @@
           "de": "Hast du die Tür geschlossen?",
           "fa": "در را بستی؟"
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v110",
@@ -2088,7 +2546,9 @@
           "de": "Wir haben die Küche aufgeräumt.",
           "fa": "ما آشپزخانه را مرتب کردیم."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v111",
@@ -2107,7 +2567,9 @@
           "de": "Er hat die Zähne geputzt.",
           "fa": "او دندان‌هایش را مسواک زد."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v112",
@@ -2126,7 +2588,9 @@
           "de": "Sie hat das Auto gewaschen.",
           "fa": "او ماشین را شست."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v113",
@@ -2145,7 +2609,9 @@
           "de": "Ich habe schon abgewaschen.",
           "fa": "من قبلاً ظرف‌ها را شستم."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v114",
@@ -2164,7 +2630,18 @@
           "de": "Er hat den Zettel geworfen.",
           "fa": "او برگه را انداخت."
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "werfe",
+        "du": "wirfst",
+        "er/sie/es": "wirft",
+        "wir": "werfen",
+        "ihr": "werft",
+        "sie/Sie": "werfen"
+      },
+      "irregular_present": true,
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v115",
@@ -2183,7 +2660,9 @@
           "de": "Sie hat den alten Müll weggeworfen.",
           "fa": "او زباله قدیمی را دور انداخت."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v116",
@@ -2202,7 +2681,9 @@
           "de": "Hast du den Sack rausgebracht?",
           "fa": "کیسه را بیرون بردی؟"
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v117",
@@ -2221,7 +2702,18 @@
           "de": "Bist du schon aufgestanden?",
           "fa": "بلند شدی؟"
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "stehe auf",
+        "du": "stehst auf",
+        "er/sie/es": "steht auf",
+        "wir": "stehen auf",
+        "ihr": "steht auf",
+        "sie/Sie": "stehen auf"
+      },
+      "irregular_present": true,
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v118",
@@ -2240,7 +2732,9 @@
           "de": "Er hat kurz geduscht.",
           "fa": "او کوتاه دوش گرفت."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v119",
@@ -2259,7 +2753,18 @@
           "de": "Hast du gut geschlafen?",
           "fa": "خوب خوابیدی؟"
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "schlafe",
+        "du": "schläfst",
+        "er/sie/es": "schläft",
+        "wir": "schlafen",
+        "ihr": "schlaft",
+        "sie/Sie": "schlafen"
+      },
+      "irregular_present": true,
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v120",
@@ -2278,11 +2783,13 @@
           "de": "Sie hat zu lange ferngesehen.",
           "fa": "او خیلی زیاد تلویزیون دید."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v121",
-      "category": "کارهای خانه",
+      "category": "سلامتی و عادت‌ها",
       "infinitive": "rauchen",
       "meaning_fa": "سیگار کشیدن",
       "partizip2": "hat geraucht",
@@ -2297,7 +2804,9 @@
           "de": "Hier wurde früher geraucht.",
           "fa": "قبلاً اینجا سیگار کشیده می‌شد."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v122",
@@ -2316,7 +2825,18 @@
           "de": "Wir haben Brot gebacken.",
           "fa": "ما نان پختیم."
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "backe",
+        "du": "bäckst",
+        "er/sie/es": "bäckt",
+        "wir": "backen",
+        "ihr": "backt",
+        "sie/Sie": "backen"
+      },
+      "irregular_present": true,
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v123",
@@ -2335,7 +2855,9 @@
           "de": "Wer hat das Essen gekocht?",
           "fa": "غذا را کی پخته است؟"
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v124",
@@ -2354,7 +2876,9 @@
           "de": "Er hat Fleisch gegrillt.",
           "fa": "او گوشت کباب کرد."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v125",
@@ -2373,7 +2897,18 @@
           "de": "Wir haben schon gegessen.",
           "fa": "ما قبلاً غذا خوردیم."
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "esse",
+        "du": "isst",
+        "er/sie/es": "isst",
+        "wir": "essen",
+        "ihr": "esst",
+        "sie/Sie": "essen"
+      },
+      "irregular_present": true,
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v126",
@@ -2392,7 +2927,9 @@
           "de": "Hast du Tee getrunken?",
           "fa": "چای نوشیدی؟"
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v127",
@@ -2411,7 +2948,9 @@
           "de": "Hat es dir geschmeckt?",
           "fa": "خوشت آمد / مزه‌اش خوب بود؟"
         }
-      ]
+      ],
+      "object_case": "Dativ",
+      "object_case_fa": "مفعول داتیو"
     },
     {
       "id": "v128",
@@ -2430,7 +2969,9 @@
           "de": "Hast du schon eingekauft?",
           "fa": "خرید کردی؟"
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v129",
@@ -2449,7 +2990,9 @@
           "de": "Wo hast du das gekauft?",
           "fa": "این را از کجا خریدی؟"
         }
-      ]
+      ],
+      "object_case": "Dativ + Akkusativ",
+      "object_case_fa": "شخص: داتیو؛ چیز: آکوزاتیو"
     },
     {
       "id": "v130",
@@ -2468,7 +3011,9 @@
           "de": "Ich habe online bestellt.",
           "fa": "آنلاین سفارش دادم."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v131",
@@ -2487,7 +3032,9 @@
           "de": "Das Haus wurde verkauft.",
           "fa": "خانه فروخته شد."
         }
-      ]
+      ],
+      "object_case": "Dativ + Akkusativ",
+      "object_case_fa": "شخص: داتیو؛ چیز: آکوزاتیو"
     },
     {
       "id": "v132",
@@ -2506,7 +3053,22 @@
           "de": "Hast du den Regenschirm genommen?",
           "fa": "چتر را برداشتی؟"
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "nehme",
+        "du": "nimmst",
+        "er/sie/es": "nimmt",
+        "wir": "nehmen",
+        "ihr": "nehmt",
+        "sie/Sie": "nehmen"
+      },
+      "irregular_present": true,
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو",
+      "case_example": {
+        "de": "Er nimmt den Bus.",
+        "fa": "او اتوبوس را سوار می‌شود."
+      }
     },
     {
       "id": "v133",
@@ -2525,7 +3087,9 @@
           "de": "Die Jacke hat 80 Euro gekostet.",
           "fa": "کاپشن ۸۰ یورو شد."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v134",
@@ -2544,7 +3108,9 @@
           "de": "Er hat die Rechnung bezahlt.",
           "fa": "او صورتحساب را پرداخت کرد."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v135",
@@ -2563,7 +3129,18 @@
           "de": "Sie hat mich gut beraten.",
           "fa": "او خوب راهنمایی‌ام کرد."
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "berate",
+        "du": "berätst",
+        "er/sie/es": "berät",
+        "wir": "beraten",
+        "ihr": "beratet",
+        "sie/Sie": "beraten"
+      },
+      "irregular_present": true,
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v136",
@@ -2582,7 +3159,18 @@
           "de": "Kannst du das Wort raten?",
           "fa": "می‌توانی کلمه را حدس بزنی؟"
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "rate",
+        "du": "rätst",
+        "er/sie/es": "rät",
+        "wir": "raten",
+        "ihr": "ratet",
+        "sie/Sie": "raten"
+      },
+      "irregular_present": true,
+      "object_case": "Dativ",
+      "object_case_fa": "مفعول داتیو"
     },
     {
       "id": "v137",
@@ -2601,7 +3189,22 @@
           "de": "Er hat mir beim Umzug geholfen.",
           "fa": "او در اسباب‌کشی به من کمک کرد."
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "helfe",
+        "du": "hilfst",
+        "er/sie/es": "hilft",
+        "wir": "helfen",
+        "ihr": "helft",
+        "sie/Sie": "helfen"
+      },
+      "irregular_present": true,
+      "object_case": "Dativ",
+      "object_case_fa": "مفعول داتیو",
+      "case_example": {
+        "de": "Kannst du mir helfen?",
+        "fa": "می‌توانی به من کمک کنی؟"
+      }
     },
     {
       "id": "v138",
@@ -2620,7 +3223,9 @@
           "de": "Brauchst du Hilfe?",
           "fa": "کمک نیاز داری؟"
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v139",
@@ -2639,7 +3244,9 @@
           "de": "Was hast du getan?",
           "fa": "چه کار کردی؟"
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v140",
@@ -2658,7 +3265,9 @@
           "de": "Sie hat Creme aufgetragen.",
           "fa": "او کرم زد."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v141",
@@ -2677,7 +3286,9 @@
           "de": "Wir haben den ganzen Tag gefaulenzt.",
           "fa": "ما کل روز را تنبلی کردیم."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v142",
@@ -2696,7 +3307,9 @@
           "de": "Sie haben lange gefeiert.",
           "fa": "آن‌ها تا دیروقت جشن گرفتند."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v143",
@@ -2715,7 +3328,9 @@
           "de": "Er hat das Schloss fotografiert.",
           "fa": "او از قلعه عکس گرفت."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v144",
@@ -2734,7 +3349,9 @@
           "de": "Sie hat ein schönes Bild gemalt.",
           "fa": "او یک تابلو زیبا کشید."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v145",
@@ -2753,7 +3370,9 @@
           "de": "Wir haben zusammen gesungen.",
           "fa": "ما با هم آواز خواندیم."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v146",
@@ -2772,7 +3391,9 @@
           "de": "Er hat Gitarre gespielt.",
           "fa": "او گیتار زد."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v147",
@@ -2791,7 +3412,9 @@
           "de": "Sie hat im Urlaub gesurft.",
           "fa": "او در تعطیلات موج‌سواری کرد."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v148",
@@ -2810,7 +3433,9 @@
           "de": "Wir haben viele Infos gesammelt.",
           "fa": "ما اطلاعات زیادی جمع کردیم."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v149",
@@ -2829,7 +3454,9 @@
           "de": "Sie ist weit geschwommen.",
           "fa": "او مسافت زیادی شنا کرد."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v150",
@@ -2848,7 +3475,9 @@
           "de": "Sie hat die ganze Nacht getanzt.",
           "fa": "او تمام شب رقصید."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v151",
@@ -2867,7 +3496,9 @@
           "de": "Er hat den Preis gewonnen.",
           "fa": "او جایزه را برد."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v152",
@@ -2886,7 +3517,9 @@
           "de": "Alle haben mitgemacht.",
           "fa": "همه همراهی کردند."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v153",
@@ -2905,7 +3538,9 @@
           "de": "Wir haben lange telefoniert.",
           "fa": "ما زیاد تلفنی حرف زدیم."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v154",
@@ -2924,7 +3559,9 @@
           "de": "Er hat Hilfe angeboten.",
           "fa": "او پیشنهاد کمک داد."
         }
-      ]
+      ],
+      "object_case": "Dativ + Akkusativ",
+      "object_case_fa": "شخص: داتیو؛ چیز: آکوزاتیو"
     },
     {
       "id": "v155",
@@ -2943,7 +3580,22 @@
           "de": "Sie hat mir ihre Nummer gegeben.",
           "fa": "او شماره‌اش را به من داد."
         }
-      ]
+      ],
+      "praesens": {
+        "ich": "gebe",
+        "du": "gibst",
+        "er/sie/es": "gibt",
+        "wir": "geben",
+        "ihr": "gebt",
+        "sie/Sie": "geben"
+      },
+      "irregular_present": true,
+      "object_case": "Dativ + Akkusativ",
+      "object_case_fa": "شخص: داتیو؛ چیز: آکوزاتیو",
+      "case_example": {
+        "de": "Ich gebe dir das Buch.",
+        "fa": "من کتاب را به تو می‌دهم."
+      }
     },
     {
       "id": "v156",
@@ -2962,7 +3614,9 @@
           "de": "Hast du das Geschenk bekommen?",
           "fa": "هدیه را گرفتی؟"
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v157",
@@ -2981,7 +3635,13 @@
           "de": "Er hat Blumen gebracht.",
           "fa": "او گل آورد."
         }
-      ]
+      ],
+      "object_case": "Dativ + Akkusativ",
+      "object_case_fa": "شخص: داتیو؛ چیز: آکوزاتیو",
+      "case_example": {
+        "de": "Sie bringt dem Kind einen Apfel.",
+        "fa": "او برای کودک یک سیب می‌آورد."
+      }
     },
     {
       "id": "v158",
@@ -3000,7 +3660,9 @@
           "de": "Wir haben Snacks mitgenommen.",
           "fa": "ما تنقلات با خود بردیم."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v159",
@@ -3019,7 +3681,13 @@
           "de": "Sie hat eine E-Mail geschickt.",
           "fa": "او یک ایمیل فرستاد."
         }
-      ]
+      ],
+      "object_case": "Dativ + Akkusativ",
+      "object_case_fa": "شخص: داتیو؛ چیز: آکوزاتیو",
+      "case_example": {
+        "de": "Ich schicke meiner Mutter eine Nachricht.",
+        "fa": "برای مادرم یک پیام می‌فرستم."
+      }
     },
     {
       "id": "v160",
@@ -3038,7 +3706,9 @@
           "de": "Hast du den Job gesucht?",
           "fa": "دنبال این شغل بودی؟"
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v161",
@@ -3057,7 +3727,9 @@
           "de": "Hast du das Handy gefunden?",
           "fa": "گوشی را پیدا کردی؟"
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v162",
@@ -3076,7 +3748,9 @@
           "de": "Der Plan hat funktioniert.",
           "fa": "نقشه جواب داد."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v163",
@@ -3095,7 +3769,9 @@
           "de": "Wer hat den Drucker repariert?",
           "fa": "پرینتر را کی تعمیر کرد؟"
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v164",
@@ -3114,7 +3790,9 @@
           "de": "Das passiert oft.",
           "fa": "این زیاد اتفاق می‌افتد."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v165",
@@ -3133,7 +3811,9 @@
           "de": "Der Schlüssel hat festgesteckt.",
           "fa": "کلید گیر کرده بود."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v166",
@@ -3152,7 +3832,9 @@
           "de": "Der Lärm hat mich gestört.",
           "fa": "سروصدا اذیتم کرد."
         }
-      ]
+      ],
+      "object_case": "Akkusativ",
+      "object_case_fa": "مفعول آکوزاتیو"
     },
     {
       "id": "v167",
@@ -3171,7 +3853,9 @@
           "de": "Gestern hat es stark geblitzt.",
           "fa": "دیروز شدیداً برق زد."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v168",
@@ -3190,7 +3874,9 @@
           "de": "Es hat die ganze Nacht gedonnert.",
           "fa": "تمام شب رعد و برق زد."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v169",
@@ -3209,7 +3895,9 @@
           "de": "Im Frühling hat es gehagelt.",
           "fa": "در بهار تگرگ بارید."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v170",
@@ -3228,7 +3916,9 @@
           "de": "Gestern hat es geregnet.",
           "fa": "دیروز باران بارید."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     },
     {
       "id": "v171",
@@ -3247,7 +3937,9 @@
           "de": "Es hat viel geschneit.",
           "fa": "زیاد برف بارید."
         }
-      ]
+      ],
+      "object_case": "Kein direktes Objekt",
+      "object_case_fa": "معمولاً مفعول مستقیم ندارد"
     }
   ],
   "nouns": [
@@ -3259,7 +3951,13 @@
       "plural": "die Namen",
       "meaning_fa": "نام",
       "emoji": "🪪",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Name.",
+          "fa": "اینجا نام است."
+        }
+      ]
     },
     {
       "id": "n2",
@@ -3269,7 +3967,13 @@
       "plural": "die Vornamen",
       "meaning_fa": "نام کوچک",
       "emoji": "🪪",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Vorname.",
+          "fa": "این نام کوچک است."
+        }
+      ]
     },
     {
       "id": "n3",
@@ -3279,7 +3983,13 @@
       "plural": "die Familiennamen",
       "meaning_fa": "نام خانوادگی",
       "emoji": "🪪",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Familienname ist hier.",
+          "fa": "نام خانوادگی اینجاست."
+        }
+      ]
     },
     {
       "id": "n4",
@@ -3289,7 +3999,13 @@
       "plural": "die Adressen",
       "meaning_fa": "آدرس",
       "emoji": "📍",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Adresse.",
+          "fa": "اینجا آدرس است."
+        }
+      ]
     },
     {
       "id": "n5",
@@ -3299,7 +4015,13 @@
       "plural": "die E-Mail-Adressen",
       "meaning_fa": "نشانی ایمیل",
       "emoji": "📧",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die E-Mail-Adresse.",
+          "fa": "این نشانی ایمیل است."
+        }
+      ]
     },
     {
       "id": "n6",
@@ -3309,7 +4031,13 @@
       "plural": "die Telefonnummern",
       "meaning_fa": "شماره تلفن",
       "emoji": "📞",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Telefonnummer ist hier.",
+          "fa": "شماره تلفن اینجاست."
+        }
+      ]
     },
     {
       "id": "n7",
@@ -3319,7 +4047,13 @@
       "plural": "die Länder",
       "meaning_fa": "کشور",
       "emoji": "🌍",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Land.",
+          "fa": "اینجا کشور است."
+        }
+      ]
     },
     {
       "id": "n8",
@@ -3329,7 +4063,13 @@
       "plural": "die Städte",
       "meaning_fa": "شهر",
       "emoji": "🏙️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Stadt.",
+          "fa": "این شهر است."
+        }
+      ]
     },
     {
       "id": "n9",
@@ -3339,7 +4079,13 @@
       "plural": "die Sprachen",
       "meaning_fa": "زبان",
       "emoji": "🗣️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Sprache ist hier.",
+          "fa": "زبان اینجاست."
+        }
+      ]
     },
     {
       "id": "n10",
@@ -3349,7 +4095,13 @@
       "plural": "die Wohnorte",
       "meaning_fa": "محل سکونت",
       "emoji": "🏠",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Wohnort.",
+          "fa": "اینجا محل سکونت است."
+        }
+      ]
     },
     {
       "id": "n11",
@@ -3359,7 +4111,13 @@
       "plural": "",
       "meaning_fa": "اصالت",
       "emoji": "🗺️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Herkunft.",
+          "fa": "این اصالت است."
+        }
+      ]
     },
     {
       "id": "n12",
@@ -3369,7 +4127,13 @@
       "plural": "die Kurse",
       "meaning_fa": "کلاس / دوره",
       "emoji": "📚",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Kurs ist hier.",
+          "fa": "کلاس / دوره اینجاست."
+        }
+      ]
     },
     {
       "id": "n13",
@@ -3379,7 +4143,13 @@
       "plural": "die Alphabete",
       "meaning_fa": "الفبا",
       "emoji": "🔤",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Alphabet.",
+          "fa": "اینجا الفبا است."
+        }
+      ]
     },
     {
       "id": "n14",
@@ -3389,7 +4159,13 @@
       "plural": "die Buchstaben",
       "meaning_fa": "حرف الفبا",
       "emoji": "🅰️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Buchstabe.",
+          "fa": "این حرف الفبا است."
+        }
+      ]
     },
     {
       "id": "n15",
@@ -3399,7 +4175,13 @@
       "plural": "die Zahlen",
       "meaning_fa": "عدد",
       "emoji": "🔢",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Zahl ist hier.",
+          "fa": "عدد اینجاست."
+        }
+      ]
     },
     {
       "id": "n16",
@@ -3409,7 +4191,13 @@
       "plural": "die Millionen",
       "meaning_fa": "میلیون",
       "emoji": "💯",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Million.",
+          "fa": "اینجا میلیون است."
+        }
+      ]
     },
     {
       "id": "n17",
@@ -3419,7 +4207,13 @@
       "plural": "die Fragen",
       "meaning_fa": "سوال",
       "emoji": "❓",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Frage.",
+          "fa": "این سوال است."
+        }
+      ]
     },
     {
       "id": "n18",
@@ -3429,7 +4223,13 @@
       "plural": "die Antworten",
       "meaning_fa": "پاسخ",
       "emoji": "💬",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Antwort ist hier.",
+          "fa": "پاسخ اینجاست."
+        }
+      ]
     },
     {
       "id": "n19",
@@ -3439,7 +4239,13 @@
       "plural": "die Begrüßungen",
       "meaning_fa": "احوالپرسی",
       "emoji": "👋",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Begrüßung.",
+          "fa": "اینجا احوالپرسی است."
+        }
+      ]
     },
     {
       "id": "n20",
@@ -3449,7 +4255,13 @@
       "plural": "die Vorstellungen",
       "meaning_fa": "معرفی",
       "emoji": "🤝",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Vorstellung.",
+          "fa": "این معرفی است."
+        }
+      ]
     },
     {
       "id": "n21",
@@ -3459,7 +4271,13 @@
       "plural": "die Grüße",
       "meaning_fa": "درود / سلام",
       "emoji": "🙌",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Gruß ist hier.",
+          "fa": "درود / سلام اینجاست."
+        }
+      ]
     },
     {
       "id": "n22",
@@ -3469,7 +4287,13 @@
       "plural": "die Abschiede",
       "meaning_fa": "خداحافظی",
       "emoji": "🙋",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Abschied.",
+          "fa": "اینجا خداحافظی است."
+        }
+      ]
     },
     {
       "id": "n23",
@@ -3479,7 +4303,13 @@
       "plural": "die Profile",
       "meaning_fa": "پروفایل",
       "emoji": "👤",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist das Profil.",
+          "fa": "این پروفایل است."
+        }
+      ]
     },
     {
       "id": "n24",
@@ -3489,7 +4319,13 @@
       "plural": "die Informationen",
       "meaning_fa": "اطلاعات",
       "emoji": "ℹ️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Information ist hier.",
+          "fa": "اطلاعات اینجاست."
+        }
+      ]
     },
     {
       "id": "n25",
@@ -3499,7 +4335,13 @@
       "plural": "die Kontinente",
       "meaning_fa": "قاره",
       "emoji": "🌐",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Kontinent.",
+          "fa": "اینجا قاره است."
+        }
+      ]
     },
     {
       "id": "n26",
@@ -3509,7 +4351,13 @@
       "plural": "die Familienstände",
       "meaning_fa": "وضعیت تاهل",
       "emoji": "💍",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Familienstand.",
+          "fa": "این وضعیت تاهل است."
+        }
+      ]
     },
     {
       "id": "n27",
@@ -3519,7 +4367,13 @@
       "plural": "die Berufe",
       "meaning_fa": "شغل",
       "emoji": "💼",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Beruf ist hier.",
+          "fa": "شغل اینجاست."
+        }
+      ]
     },
     {
       "id": "n28",
@@ -3529,7 +4383,13 @@
       "plural": "die Jobs",
       "meaning_fa": "شغل / کار",
       "emoji": "🧑‍💻",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Job.",
+          "fa": "اینجا شغل / کار است."
+        }
+      ]
     },
     {
       "id": "n29",
@@ -3539,7 +4399,13 @@
       "plural": "die Arbeiten",
       "meaning_fa": "کار",
       "emoji": "🛠️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Arbeit.",
+          "fa": "این کار است."
+        }
+      ]
     },
     {
       "id": "n30",
@@ -3549,7 +4415,13 @@
       "plural": "die Stellen",
       "meaning_fa": "موقعیت شغلی",
       "emoji": "📌",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Stelle ist hier.",
+          "fa": "موقعیت شغلی اینجاست."
+        }
+      ]
     },
     {
       "id": "n31",
@@ -3559,7 +4431,13 @@
       "plural": "die Firmen",
       "meaning_fa": "شرکت",
       "emoji": "🏢",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Firma.",
+          "fa": "اینجا شرکت است."
+        }
+      ]
     },
     {
       "id": "n32",
@@ -3569,7 +4447,13 @@
       "plural": "die Büros",
       "meaning_fa": "دفتر کار",
       "emoji": "🖥️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist das Büro.",
+          "fa": "این دفتر کار است."
+        }
+      ]
     },
     {
       "id": "n33",
@@ -3579,7 +4463,13 @@
       "plural": "die Ausbildungen",
       "meaning_fa": "دوره آموزش حرفه‌ای",
       "emoji": "🎓",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Ausbildung ist hier.",
+          "fa": "دوره آموزش حرفه‌ای اینجاست."
+        }
+      ]
     },
     {
       "id": "n34",
@@ -3589,7 +4479,13 @@
       "plural": "die Praktika",
       "meaning_fa": "دوره کارآموزی",
       "emoji": "📋",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Praktikum.",
+          "fa": "اینجا دوره کارآموزی است."
+        }
+      ]
     },
     {
       "id": "n35",
@@ -3599,7 +4495,13 @@
       "plural": "die Halbtagsstellen",
       "meaning_fa": "شغل نیمه‌وقت",
       "emoji": "⏰",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Halbtagsstelle.",
+          "fa": "این شغل نیمه‌وقت است."
+        }
+      ]
     },
     {
       "id": "n36",
@@ -3609,7 +4511,13 @@
       "plural": "die Ingenieure",
       "meaning_fa": "مهندس مرد",
       "emoji": "👷",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Ingenieur ist hier.",
+          "fa": "مهندس مرد اینجاست."
+        }
+      ]
     },
     {
       "id": "n37",
@@ -3619,7 +4527,13 @@
       "plural": "die Kfz-Mechatroniker",
       "meaning_fa": "تکنسین مکانیک خودرو",
       "emoji": "🔧",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Kfz-Mechatroniker.",
+          "fa": "اینجا تکنسین مکانیک خودرو است."
+        }
+      ]
     },
     {
       "id": "n38",
@@ -3629,7 +4543,13 @@
       "plural": "die Studenten",
       "meaning_fa": "دانشجوی مرد",
       "emoji": "👨‍🎓",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Student.",
+          "fa": "این دانشجوی مرد است."
+        }
+      ]
     },
     {
       "id": "n39",
@@ -3639,7 +4559,13 @@
       "plural": "die Studentinnen",
       "meaning_fa": "دانشجوی زن",
       "emoji": "👩‍🎓",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Studentin ist hier.",
+          "fa": "دانشجوی زن اینجاست."
+        }
+      ]
     },
     {
       "id": "n40",
@@ -3649,7 +4575,13 @@
       "plural": "die Schüler",
       "meaning_fa": "دانش‌آموز پسر",
       "emoji": "🧑‍🎓",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Schüler.",
+          "fa": "اینجا دانش‌آموز پسر است."
+        }
+      ]
     },
     {
       "id": "n41",
@@ -3659,7 +4591,13 @@
       "plural": "die Lehrer",
       "meaning_fa": "معلم مرد",
       "emoji": "👨‍🏫",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Lehrer.",
+          "fa": "این معلم مرد است."
+        }
+      ]
     },
     {
       "id": "n42",
@@ -3669,7 +4607,13 @@
       "plural": "die Lehrerinnen",
       "meaning_fa": "معلم زن",
       "emoji": "👩‍🏫",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Lehrerin ist hier.",
+          "fa": "معلم زن اینجاست."
+        }
+      ]
     },
     {
       "id": "n43",
@@ -3679,7 +4623,13 @@
       "plural": "die Friseure",
       "meaning_fa": "آرایشگر مرد",
       "emoji": "💇‍♂️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Friseur.",
+          "fa": "اینجا آرایشگر مرد است."
+        }
+      ]
     },
     {
       "id": "n44",
@@ -3689,17 +4639,29 @@
       "plural": "die Friseurinnen",
       "meaning_fa": "آرایشگر زن",
       "emoji": "💇‍♀️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Friseurin.",
+          "fa": "این آرایشگر زن است."
+        }
+      ]
     },
     {
       "id": "n45",
       "category": "شغل",
       "artikel": "die",
       "word": "Journalistin",
-      "plural": "die Journalistin",
+      "plural": "die Journalistinnen",
       "meaning_fa": "روزنامه‌نگار زن",
       "emoji": "📰",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Journalistin ist hier.",
+          "fa": "روزنامه‌نگار زن اینجاست."
+        }
+      ]
     },
     {
       "id": "n46",
@@ -3709,7 +4671,13 @@
       "plural": "die Architekten",
       "meaning_fa": "معمار مرد",
       "emoji": "📐",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Architekt.",
+          "fa": "اینجا معمار مرد است."
+        }
+      ]
     },
     {
       "id": "n47",
@@ -3719,7 +4687,13 @@
       "plural": "die Architektinnen",
       "meaning_fa": "معمار زن",
       "emoji": "📐",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Architektin.",
+          "fa": "این معمار زن است."
+        }
+      ]
     },
     {
       "id": "n48",
@@ -3729,7 +4703,13 @@
       "plural": "die Ärzte",
       "meaning_fa": "پزشک مرد",
       "emoji": "👨‍⚕️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Arzt ist hier.",
+          "fa": "پزشک مرد اینجاست."
+        }
+      ]
     },
     {
       "id": "n49",
@@ -3739,7 +4719,13 @@
       "plural": "die Ärztinnen",
       "meaning_fa": "پزشک زن",
       "emoji": "👩‍⚕️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Ärztin.",
+          "fa": "اینجا پزشک زن است."
+        }
+      ]
     },
     {
       "id": "n50",
@@ -3749,7 +4735,13 @@
       "plural": "die Verkäufer",
       "meaning_fa": "فروشنده مرد",
       "emoji": "🛒",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Verkäufer.",
+          "fa": "این فروشنده مرد است."
+        }
+      ]
     },
     {
       "id": "n51",
@@ -3759,7 +4751,13 @@
       "plural": "die Verkäuferinnen",
       "meaning_fa": "فروشنده زن",
       "emoji": "🛒",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Verkäuferin ist hier.",
+          "fa": "فروشنده زن اینجاست."
+        }
+      ]
     },
     {
       "id": "n52",
@@ -3769,7 +4767,13 @@
       "plural": "die Kellner",
       "meaning_fa": "گارسون مرد",
       "emoji": "🍽️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Kellner.",
+          "fa": "اینجا گارسون مرد است."
+        }
+      ]
     },
     {
       "id": "n53",
@@ -3779,7 +4783,13 @@
       "plural": "die Kellnerinnen",
       "meaning_fa": "گارسون زن",
       "emoji": "🍽️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Kellnerin.",
+          "fa": "این گارسون زن است."
+        }
+      ]
     },
     {
       "id": "n54",
@@ -3789,7 +4799,13 @@
       "plural": "die Paketzusteller",
       "meaning_fa": "مأمور تحویل بسته",
       "emoji": "📦",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Paketzusteller ist hier.",
+          "fa": "مأمور تحویل بسته اینجاست."
+        }
+      ]
     },
     {
       "id": "n55",
@@ -3799,7 +4815,13 @@
       "plural": "die Krankenpfleger",
       "meaning_fa": "پرستار مرد",
       "emoji": "🏥",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Krankenpfleger.",
+          "fa": "اینجا پرستار مرد است."
+        }
+      ]
     },
     {
       "id": "n56",
@@ -3809,7 +4831,13 @@
       "plural": "die Köche",
       "meaning_fa": "آشپز مرد",
       "emoji": "👨‍🍳",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Koch.",
+          "fa": "این آشپز مرد است."
+        }
+      ]
     },
     {
       "id": "n57",
@@ -3819,7 +4847,13 @@
       "plural": "die Chefs",
       "meaning_fa": "رئیس مرد",
       "emoji": "👔",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Chef ist hier.",
+          "fa": "رئیس مرد اینجاست."
+        }
+      ]
     },
     {
       "id": "n58",
@@ -3829,7 +4863,13 @@
       "plural": "die Chefinnen",
       "meaning_fa": "رئیس زن",
       "emoji": "👩‍💼",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Chefin.",
+          "fa": "اینجا رئیس زن است."
+        }
+      ]
     },
     {
       "id": "n59",
@@ -3839,7 +4879,13 @@
       "plural": "die Kollegen",
       "meaning_fa": "همکار مرد",
       "emoji": "🤝",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Kollege.",
+          "fa": "این همکار مرد است."
+        }
+      ]
     },
     {
       "id": "n60",
@@ -3849,7 +4895,13 @@
       "plural": "die Kolleginnen",
       "meaning_fa": "همکار زن",
       "emoji": "🤝",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Kollegin ist hier.",
+          "fa": "همکار زن اینجاست."
+        }
+      ]
     },
     {
       "id": "n61",
@@ -3859,7 +4911,13 @@
       "plural": "die Rentner",
       "meaning_fa": "بازنشسته مرد",
       "emoji": "👴",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Rentner.",
+          "fa": "اینجا بازنشسته مرد است."
+        }
+      ]
     },
     {
       "id": "n62",
@@ -3869,7 +4927,13 @@
       "plural": "die Rentnerinnen",
       "meaning_fa": "بازنشسته زن",
       "emoji": "👵",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Rentnerin.",
+          "fa": "این بازنشسته زن است."
+        }
+      ]
     },
     {
       "id": "n63",
@@ -3879,7 +4943,13 @@
       "plural": "die Astronauten",
       "meaning_fa": "فضانورد مرد",
       "emoji": "👨‍🚀",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Astronaut ist hier.",
+          "fa": "فضانورد مرد اینجاست."
+        }
+      ]
     },
     {
       "id": "n64",
@@ -3889,7 +4959,13 @@
       "plural": "die Astronautinnen",
       "meaning_fa": "فضانورد زن",
       "emoji": "👩‍🚀",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Astronautin.",
+          "fa": "اینجا فضانورد زن است."
+        }
+      ]
     },
     {
       "id": "n65",
@@ -3899,7 +4975,13 @@
       "plural": "die Schauspielerinnen",
       "meaning_fa": "بازیگر زن",
       "emoji": "🎭",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Schauspielerin.",
+          "fa": "این بازیگر زن است."
+        }
+      ]
     },
     {
       "id": "n66",
@@ -3909,7 +4991,13 @@
       "plural": "die Profi-Fußballerinnen",
       "meaning_fa": "فوتبالیست حرفه‌ای زن",
       "emoji": "⚽",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Profi-Fußballerin ist hier.",
+          "fa": "فوتبالیست حرفه‌ای زن اینجاست."
+        }
+      ]
     },
     {
       "id": "n67",
@@ -3919,7 +5007,13 @@
       "plural": "die Polizisten",
       "meaning_fa": "پلیس مرد",
       "emoji": "👮‍♂️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Polizist.",
+          "fa": "اینجا پلیس مرد است."
+        }
+      ]
     },
     {
       "id": "n68",
@@ -3929,17 +5023,29 @@
       "plural": "die Polizistinnen",
       "meaning_fa": "پلیس زن",
       "emoji": "👮‍♀️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Polizistin.",
+          "fa": "این پلیس زن است."
+        }
+      ]
     },
     {
       "id": "n69",
-      "category": "تحصیل",
+      "category": "پول و کسب‌وکار",
       "artikel": "das",
       "word": "Start-up",
       "plural": "die Start-ups",
       "meaning_fa": "شرکت نوپا",
       "emoji": "🚀",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das Start-up ist hier.",
+          "fa": "شرکت نوپا اینجاست."
+        }
+      ]
     },
     {
       "id": "n70",
@@ -3949,7 +5055,13 @@
       "plural": "die Speditionsfirmen",
       "meaning_fa": "شرکت حمل و نقل",
       "emoji": "🚚",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Speditionsfirma.",
+          "fa": "اینجا شرکت حمل و نقل است."
+        }
+      ]
     },
     {
       "id": "n71",
@@ -3959,7 +5071,13 @@
       "plural": "die Modefirmen",
       "meaning_fa": "شرکت مد",
       "emoji": "👗",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Modefirma.",
+          "fa": "این شرکت مد است."
+        }
+      ]
     },
     {
       "id": "n72",
@@ -3969,7 +5087,13 @@
       "plural": "die Teams",
       "meaning_fa": "تیم",
       "emoji": "👥",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das Team ist hier.",
+          "fa": "تیم اینجاست."
+        }
+      ]
     },
     {
       "id": "n73",
@@ -3979,7 +5103,13 @@
       "plural": "die Studienplätze",
       "meaning_fa": "جایگاه تحصیل",
       "emoji": "🏫",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Studienplatz.",
+          "fa": "اینجا جایگاه تحصیل است."
+        }
+      ]
     },
     {
       "id": "n74",
@@ -3989,7 +5119,13 @@
       "plural": "die Schulabschlüsse",
       "meaning_fa": "مدرک پایان مدرسه",
       "emoji": "📜",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Schulabschluss.",
+          "fa": "این مدرک پایان مدرسه است."
+        }
+      ]
     },
     {
       "id": "n75",
@@ -3999,7 +5135,13 @@
       "plural": "die Studien",
       "meaning_fa": "تحصیل دانشگاهی",
       "emoji": "🎓",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das Studium ist hier.",
+          "fa": "تحصیل دانشگاهی اینجاست."
+        }
+      ]
     },
     {
       "id": "n76",
@@ -4009,7 +5151,13 @@
       "plural": "die Bachelors",
       "meaning_fa": "مدرک کارشناسی",
       "emoji": "🎖️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Bachelor.",
+          "fa": "اینجا مدرک کارشناسی است."
+        }
+      ]
     },
     {
       "id": "n77",
@@ -4019,7 +5167,13 @@
       "plural": "",
       "meaning_fa": "پزشکی",
       "emoji": "🩺",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Medizin.",
+          "fa": "این پزشکی است."
+        }
+      ]
     },
     {
       "id": "n78",
@@ -4029,7 +5183,13 @@
       "plural": "",
       "meaning_fa": "بازاریابی",
       "emoji": "📈",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das Marketing ist hier.",
+          "fa": "بازاریابی اینجاست."
+        }
+      ]
     },
     {
       "id": "n79",
@@ -4039,27 +5199,45 @@
       "plural": "die Semester",
       "meaning_fa": "نیم‌سال تحصیلی",
       "emoji": "📅",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Semester.",
+          "fa": "اینجا نیم‌سال تحصیلی است."
+        }
+      ]
     },
     {
       "id": "n80",
-      "category": "تحصیل",
+      "category": "پول و کسب‌وکار",
       "artikel": "das",
       "word": "Geld",
       "plural": "",
       "meaning_fa": "پول",
       "emoji": "💶",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist das Geld.",
+          "fa": "این پول است."
+        }
+      ]
     },
     {
       "id": "n81",
-      "category": "تحصیل",
+      "category": "پول و کسب‌وکار",
       "artikel": "der",
       "word": "Erfolg",
       "plural": "die Erfolge",
       "meaning_fa": "موفقیت",
       "emoji": "🏆",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Erfolg ist hier.",
+          "fa": "موفقیت اینجاست."
+        }
+      ]
     },
     {
       "id": "n82",
@@ -4069,7 +5247,13 @@
       "plural": "die Familien",
       "meaning_fa": "خانواده",
       "emoji": "👨‍👩‍👧‍👦",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Familie.",
+          "fa": "اینجا خانواده است."
+        }
+      ]
     },
     {
       "id": "n83",
@@ -4079,7 +5263,13 @@
       "plural": "die Väter",
       "meaning_fa": "پدر",
       "emoji": "👨",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Vater.",
+          "fa": "این پدر است."
+        }
+      ]
     },
     {
       "id": "n84",
@@ -4089,7 +5279,13 @@
       "plural": "die Mütter",
       "meaning_fa": "مادر",
       "emoji": "👩",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Mutter ist hier.",
+          "fa": "مادر اینجاست."
+        }
+      ]
     },
     {
       "id": "n85",
@@ -4099,7 +5295,13 @@
       "plural": "",
       "meaning_fa": "والدین",
       "emoji": "👪",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das sind die Eltern.",
+          "fa": "این‌ها والدین هستند."
+        }
+      ]
     },
     {
       "id": "n86",
@@ -4109,7 +5311,13 @@
       "plural": "die Söhne",
       "meaning_fa": "پسر",
       "emoji": "👦",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Sohn.",
+          "fa": "این پسر است."
+        }
+      ]
     },
     {
       "id": "n87",
@@ -4119,7 +5327,13 @@
       "plural": "die Töchter",
       "meaning_fa": "دختر",
       "emoji": "👧",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Tochter ist hier.",
+          "fa": "دختر اینجاست."
+        }
+      ]
     },
     {
       "id": "n88",
@@ -4129,7 +5343,13 @@
       "plural": "die Brüder",
       "meaning_fa": "برادر",
       "emoji": "🧑",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Bruder.",
+          "fa": "اینجا برادر است."
+        }
+      ]
     },
     {
       "id": "n89",
@@ -4139,7 +5359,13 @@
       "plural": "die Schwestern",
       "meaning_fa": "خواهر",
       "emoji": "👩",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Schwester.",
+          "fa": "این خواهر است."
+        }
+      ]
     },
     {
       "id": "n90",
@@ -4149,7 +5375,13 @@
       "plural": "",
       "meaning_fa": "خواهر و برادر",
       "emoji": "🧑‍🤝‍🧑",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das sind die Geschwister.",
+          "fa": "این‌ها خواهر و برادر هستند."
+        }
+      ]
     },
     {
       "id": "n91",
@@ -4159,7 +5391,13 @@
       "plural": "die Großväter",
       "meaning_fa": "پدربزرگ",
       "emoji": "👴",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Großvater.",
+          "fa": "اینجا پدربزرگ است."
+        }
+      ]
     },
     {
       "id": "n92",
@@ -4169,7 +5407,13 @@
       "plural": "die Großmütter",
       "meaning_fa": "مادربزرگ",
       "emoji": "👵",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Großmutter.",
+          "fa": "این مادربزرگ است."
+        }
+      ]
     },
     {
       "id": "n93",
@@ -4179,7 +5423,13 @@
       "plural": "die Opas",
       "meaning_fa": "پدربزرگ (محاوره‌ای)",
       "emoji": "👴",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Opa ist hier.",
+          "fa": "پدربزرگ (محاوره‌ای) اینجاست."
+        }
+      ]
     },
     {
       "id": "n94",
@@ -4189,7 +5439,13 @@
       "plural": "die Omas",
       "meaning_fa": "مادربزرگ (محاوره‌ای)",
       "emoji": "👵",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Oma.",
+          "fa": "اینجا مادربزرگ (محاوره‌ای) است."
+        }
+      ]
     },
     {
       "id": "n95",
@@ -4199,7 +5455,13 @@
       "plural": "die Papas",
       "meaning_fa": "بابا",
       "emoji": "👨",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Papa.",
+          "fa": "این بابا است."
+        }
+      ]
     },
     {
       "id": "n96",
@@ -4209,7 +5471,13 @@
       "plural": "die Mamas",
       "meaning_fa": "مامان",
       "emoji": "👩",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Mama ist hier.",
+          "fa": "مامان اینجاست."
+        }
+      ]
     },
     {
       "id": "n97",
@@ -4219,7 +5487,13 @@
       "plural": "die Enkel",
       "meaning_fa": "نوه پسر",
       "emoji": "👦",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Enkel.",
+          "fa": "اینجا نوه پسر است."
+        }
+      ]
     },
     {
       "id": "n98",
@@ -4229,7 +5503,13 @@
       "plural": "die Enkelinnen",
       "meaning_fa": "نوه دختر",
       "emoji": "👧",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Enkelin.",
+          "fa": "این نوه دختر است."
+        }
+      ]
     },
     {
       "id": "n99",
@@ -4239,7 +5519,13 @@
       "plural": "die Onkel",
       "meaning_fa": "عمو / دایی",
       "emoji": "👨",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Onkel ist hier.",
+          "fa": "عمو / دایی اینجاست."
+        }
+      ]
     },
     {
       "id": "n100",
@@ -4249,7 +5535,13 @@
       "plural": "die Tanten",
       "meaning_fa": "عمه / خاله",
       "emoji": "👩",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Tante.",
+          "fa": "اینجا عمه / خاله است."
+        }
+      ]
     },
     {
       "id": "n101",
@@ -4259,7 +5551,13 @@
       "plural": "die Ehemänner",
       "meaning_fa": "شوهر",
       "emoji": "🤵",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Ehemann.",
+          "fa": "این شوهر است."
+        }
+      ]
     },
     {
       "id": "n102",
@@ -4269,7 +5567,13 @@
       "plural": "die Ehefrauen",
       "meaning_fa": "همسر",
       "emoji": "👰",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Ehefrau ist hier.",
+          "fa": "همسر اینجاست."
+        }
+      ]
     },
     {
       "id": "n103",
@@ -4279,7 +5583,13 @@
       "plural": "die Paare",
       "meaning_fa": "زوج",
       "emoji": "💑",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Paar.",
+          "fa": "اینجا زوج است."
+        }
+      ]
     },
     {
       "id": "n104",
@@ -4289,7 +5599,13 @@
       "plural": "die Kinder",
       "meaning_fa": "کودک / فرزند",
       "emoji": "🧒",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist das Kind.",
+          "fa": "این کودک / فرزند است."
+        }
+      ]
     },
     {
       "id": "n105",
@@ -4299,7 +5615,13 @@
       "plural": "die Freunde",
       "meaning_fa": "دوست پسر / دوست مرد",
       "emoji": "🧑‍🤝‍🧑",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Freund ist hier.",
+          "fa": "دوست پسر / دوست مرد اینجاست."
+        }
+      ]
     },
     {
       "id": "n106",
@@ -4309,7 +5631,13 @@
       "plural": "die Freundinnen",
       "meaning_fa": "دوست دختر / دوست زن",
       "emoji": "👩‍❤️‍👩",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Freundin.",
+          "fa": "اینجا دوست دختر / دوست زن است."
+        }
+      ]
     },
     {
       "id": "n107",
@@ -4319,7 +5647,13 @@
       "plural": "die Menschen",
       "meaning_fa": "انسان",
       "emoji": "🧑",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Mensch.",
+          "fa": "این انسان است."
+        }
+      ]
     },
     {
       "id": "n108",
@@ -4329,7 +5663,13 @@
       "plural": "",
       "meaning_fa": "مردم / افراد",
       "emoji": "👥",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das sind die Leute.",
+          "fa": "این‌ها مردم / افراد هستند."
+        }
+      ]
     },
     {
       "id": "n109",
@@ -4339,7 +5679,13 @@
       "plural": "die Personen",
       "meaning_fa": "شخص",
       "emoji": "👤",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Person.",
+          "fa": "اینجا شخص است."
+        }
+      ]
     },
     {
       "id": "n110",
@@ -4349,7 +5695,13 @@
       "plural": "die Hunde",
       "meaning_fa": "سگ",
       "emoji": "🐶",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Hund.",
+          "fa": "این سگ است."
+        }
+      ]
     },
     {
       "id": "n111",
@@ -4359,7 +5711,13 @@
       "plural": "die Katzen",
       "meaning_fa": "گربه",
       "emoji": "🐱",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Katze ist hier.",
+          "fa": "گربه اینجاست."
+        }
+      ]
     },
     {
       "id": "n112",
@@ -4369,7 +5727,13 @@
       "plural": "die Tiere",
       "meaning_fa": "حیوان",
       "emoji": "🐾",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Tier.",
+          "fa": "اینجا حیوان است."
+        }
+      ]
     },
     {
       "id": "n113",
@@ -4379,7 +5743,13 @@
       "plural": "die Haustiere",
       "meaning_fa": "حیوان خانگی",
       "emoji": "🐕",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist das Haustier.",
+          "fa": "این حیوان خانگی است."
+        }
+      ]
     },
     {
       "id": "n114",
@@ -4389,7 +5759,13 @@
       "plural": "die Insekten",
       "meaning_fa": "حشره",
       "emoji": "🐞",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das Insekt ist hier.",
+          "fa": "حشره اینجاست."
+        }
+      ]
     },
     {
       "id": "n115",
@@ -4399,7 +5775,13 @@
       "plural": "die Stühle",
       "meaning_fa": "صندلی",
       "emoji": "🪑",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Stuhl.",
+          "fa": "اینجا صندلی است."
+        }
+      ]
     },
     {
       "id": "n116",
@@ -4409,7 +5791,13 @@
       "plural": "die Betten",
       "meaning_fa": "تخت",
       "emoji": "🛏️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist das Bett.",
+          "fa": "این تخت است."
+        }
+      ]
     },
     {
       "id": "n117",
@@ -4419,7 +5807,13 @@
       "plural": "die Lampen",
       "meaning_fa": "چراغ",
       "emoji": "💡",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Lampe ist hier.",
+          "fa": "چراغ اینجاست."
+        }
+      ]
     },
     {
       "id": "n118",
@@ -4429,7 +5823,13 @@
       "plural": "die Bilder",
       "meaning_fa": "تصویر / تابلو",
       "emoji": "🖼️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Bild.",
+          "fa": "اینجا تصویر / تابلو است."
+        }
+      ]
     },
     {
       "id": "n119",
@@ -4439,7 +5839,13 @@
       "plural": "die Sessel",
       "meaning_fa": "مبل تکنفره",
       "emoji": "🛋️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Sessel.",
+          "fa": "این مبل تکنفره است."
+        }
+      ]
     },
     {
       "id": "n120",
@@ -4449,7 +5855,13 @@
       "plural": "die Sofas",
       "meaning_fa": "مبل",
       "emoji": "🛋️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das Sofa ist hier.",
+          "fa": "مبل اینجاست."
+        }
+      ]
     },
     {
       "id": "n121",
@@ -4459,7 +5871,13 @@
       "plural": "die Tische",
       "meaning_fa": "میز",
       "emoji": "🪵",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Tisch.",
+          "fa": "اینجا میز است."
+        }
+      ]
     },
     {
       "id": "n122",
@@ -4469,7 +5887,13 @@
       "plural": "die Schränke",
       "meaning_fa": "کمد",
       "emoji": "🗄️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Schrank.",
+          "fa": "این کمد است."
+        }
+      ]
     },
     {
       "id": "n123",
@@ -4479,7 +5903,13 @@
       "plural": "die Teppiche",
       "meaning_fa": "فرش",
       "emoji": "🧶",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Teppich ist hier.",
+          "fa": "فرش اینجاست."
+        }
+      ]
     },
     {
       "id": "n124",
@@ -4489,7 +5919,13 @@
       "plural": "die Regale",
       "meaning_fa": "قفسه",
       "emoji": "📚",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Regal.",
+          "fa": "اینجا قفسه است."
+        }
+      ]
     },
     {
       "id": "n125",
@@ -4499,7 +5935,13 @@
       "plural": "die Uhren",
       "meaning_fa": "ساعت",
       "emoji": "⌚",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Uhr.",
+          "fa": "این ساعت است."
+        }
+      ]
     },
     {
       "id": "n126",
@@ -4509,7 +5951,13 @@
       "plural": "die Autos",
       "meaning_fa": "ماشین",
       "emoji": "🚗",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das Auto ist hier.",
+          "fa": "ماشین اینجاست."
+        }
+      ]
     },
     {
       "id": "n127",
@@ -4519,7 +5967,13 @@
       "plural": "die Handys",
       "meaning_fa": "موبایل",
       "emoji": "📱",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Handy.",
+          "fa": "اینجا موبایل است."
+        }
+      ]
     },
     {
       "id": "n128",
@@ -4529,7 +5983,13 @@
       "plural": "die Brillen",
       "meaning_fa": "عینک",
       "emoji": "👓",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Brille.",
+          "fa": "این عینک است."
+        }
+      ]
     },
     {
       "id": "n129",
@@ -4539,7 +5999,13 @@
       "plural": "die Sonnenbrillen",
       "meaning_fa": "عینک آفتابی",
       "emoji": "🕶️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Sonnenbrille ist hier.",
+          "fa": "عینک آفتابی اینجاست."
+        }
+      ]
     },
     {
       "id": "n130",
@@ -4549,7 +6015,13 @@
       "plural": "die Bleistifte",
       "meaning_fa": "مداد",
       "emoji": "✏️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Bleistift.",
+          "fa": "اینجا مداد است."
+        }
+      ]
     },
     {
       "id": "n131",
@@ -4559,7 +6031,13 @@
       "plural": "die Kugelschreiber",
       "meaning_fa": "خودکار",
       "emoji": "🖊️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Kugelschreiber.",
+          "fa": "این خودکار است."
+        }
+      ]
     },
     {
       "id": "n132",
@@ -4569,7 +6047,13 @@
       "plural": "die Bücher",
       "meaning_fa": "کتاب",
       "emoji": "📕",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das Buch ist hier.",
+          "fa": "کتاب اینجاست."
+        }
+      ]
     },
     {
       "id": "n133",
@@ -4579,7 +6063,13 @@
       "plural": "die Kameras",
       "meaning_fa": "دوربین",
       "emoji": "📷",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Kamera.",
+          "fa": "اینجا دوربین است."
+        }
+      ]
     },
     {
       "id": "n134",
@@ -4589,7 +6079,13 @@
       "plural": "die Flaschen",
       "meaning_fa": "بطری",
       "emoji": "🍾",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Flasche.",
+          "fa": "این بطری است."
+        }
+      ]
     },
     {
       "id": "n135",
@@ -4599,7 +6095,13 @@
       "plural": "die Ketten",
       "meaning_fa": "گردنبند / زنجیر",
       "emoji": "📿",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Kette ist hier.",
+          "fa": "گردنبند / زنجیر اینجاست."
+        }
+      ]
     },
     {
       "id": "n136",
@@ -4609,7 +6111,13 @@
       "plural": "die Schlüssel",
       "meaning_fa": "کلید",
       "emoji": "🔑",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Schlüssel.",
+          "fa": "اینجا کلید است."
+        }
+      ]
     },
     {
       "id": "n137",
@@ -4619,7 +6127,13 @@
       "plural": "die Taschen",
       "meaning_fa": "کیف",
       "emoji": "👜",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Tasche.",
+          "fa": "این کیف است."
+        }
+      ]
     },
     {
       "id": "n138",
@@ -4629,7 +6143,13 @@
       "plural": "die Feuerzeuge",
       "meaning_fa": "فندک",
       "emoji": "🔥",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das Feuerzeug ist hier.",
+          "fa": "فندک اینجاست."
+        }
+      ]
     },
     {
       "id": "n139",
@@ -4638,8 +6158,14 @@
       "word": "Streichholz",
       "plural": "die Streichhölzer",
       "meaning_fa": "چوب کبریت",
-      "emoji": "Matches",
-      "image_url": ""
+      "emoji": "🔥",
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Streichholz.",
+          "fa": "اینجا چوب کبریت است."
+        }
+      ]
     },
     {
       "id": "n140",
@@ -4649,7 +6175,13 @@
       "plural": "die Schirme",
       "meaning_fa": "چتر",
       "emoji": "☂️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Schirm.",
+          "fa": "این چتر است."
+        }
+      ]
     },
     {
       "id": "n141",
@@ -4659,7 +6191,13 @@
       "plural": "",
       "meaning_fa": "مبلمان",
       "emoji": "🛋️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das sind die Möbel.",
+          "fa": "این‌ها مبلمان هستند."
+        }
+      ]
     },
     {
       "id": "n142",
@@ -4669,7 +6207,13 @@
       "plural": "die Seifen",
       "meaning_fa": "صابون",
       "emoji": "🧼",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Seife.",
+          "fa": "اینجا صابون است."
+        }
+      ]
     },
     {
       "id": "n143",
@@ -4679,7 +6223,13 @@
       "plural": "die Bürsten",
       "meaning_fa": "برس",
       "emoji": "🪥",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Bürste.",
+          "fa": "این برس است."
+        }
+      ]
     },
     {
       "id": "n144",
@@ -4689,7 +6239,13 @@
       "plural": "die Handtücher",
       "meaning_fa": "حوله",
       "emoji": "🧻",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das Handtuch ist hier.",
+          "fa": "حوله اینجاست."
+        }
+      ]
     },
     {
       "id": "n145",
@@ -4699,7 +6255,13 @@
       "plural": "die Föne",
       "meaning_fa": "سشوار",
       "emoji": "💨",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Fön.",
+          "fa": "اینجا سشوار است."
+        }
+      ]
     },
     {
       "id": "n146",
@@ -4709,7 +6271,13 @@
       "plural": "die Materialien",
       "meaning_fa": "جنس / ماده",
       "emoji": "🧱",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist das Material.",
+          "fa": "این جنس / ماده است."
+        }
+      ]
     },
     {
       "id": "n147",
@@ -4719,7 +6287,13 @@
       "plural": "die Produkte",
       "meaning_fa": "محصول",
       "emoji": "📦",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das Produkt ist hier.",
+          "fa": "محصول اینجاست."
+        }
+      ]
     },
     {
       "id": "n148",
@@ -4729,7 +6303,13 @@
       "plural": "die Waren",
       "meaning_fa": "کالا",
       "emoji": "🛍️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Ware.",
+          "fa": "اینجا کالا است."
+        }
+      ]
     },
     {
       "id": "n149",
@@ -4739,7 +6319,13 @@
       "plural": "",
       "meaning_fa": "چوب",
       "emoji": "🪵",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist das Holz.",
+          "fa": "این چوب است."
+        }
+      ]
     },
     {
       "id": "n150",
@@ -4749,7 +6335,13 @@
       "plural": "",
       "meaning_fa": "پلاستیک",
       "emoji": "🥤",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das Plastik ist hier.",
+          "fa": "پلاستیک اینجاست."
+        }
+      ]
     },
     {
       "id": "n151",
@@ -4759,7 +6351,13 @@
       "plural": "die Papiere",
       "meaning_fa": "کاغذ",
       "emoji": "📄",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Papier.",
+          "fa": "اینجا کاغذ است."
+        }
+      ]
     },
     {
       "id": "n152",
@@ -4769,7 +6367,13 @@
       "plural": "die Gläser",
       "meaning_fa": "شیشه / لیوان",
       "emoji": "🥛",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist das Glas.",
+          "fa": "این شیشه / لیوان است."
+        }
+      ]
     },
     {
       "id": "n153",
@@ -4779,7 +6383,13 @@
       "plural": "",
       "meaning_fa": "فلز",
       "emoji": "🔩",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das Metall ist hier.",
+          "fa": "فلز اینجاست."
+        }
+      ]
     },
     {
       "id": "n154",
@@ -4789,7 +6399,13 @@
       "plural": "die Farben",
       "meaning_fa": "رنگ",
       "emoji": "🎨",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Farbe.",
+          "fa": "اینجا رنگ است."
+        }
+      ]
     },
     {
       "id": "n155",
@@ -4799,7 +6415,13 @@
       "plural": "die Größen",
       "meaning_fa": "اندازه",
       "emoji": "📏",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Größe.",
+          "fa": "این اندازه است."
+        }
+      ]
     },
     {
       "id": "n156",
@@ -4809,7 +6431,13 @@
       "plural": "die Preise",
       "meaning_fa": "قیمت",
       "emoji": "🏷️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Preis ist hier.",
+          "fa": "قیمت اینجاست."
+        }
+      ]
     },
     {
       "id": "n157",
@@ -4819,7 +6447,13 @@
       "plural": "die Aufzüge",
       "meaning_fa": "آسانسور",
       "emoji": "🛗",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Aufzug.",
+          "fa": "اینجا آسانسور است."
+        }
+      ]
     },
     {
       "id": "n158",
@@ -4829,7 +6463,13 @@
       "plural": "die Kühlschränke",
       "meaning_fa": "یخچال",
       "emoji": "🧊",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Kühlschrank.",
+          "fa": "این یخچال است."
+        }
+      ]
     },
     {
       "id": "n159",
@@ -4839,7 +6479,13 @@
       "plural": "die Fernseher",
       "meaning_fa": "تلویزیون",
       "emoji": "📺",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Fernseher ist hier.",
+          "fa": "تلویزیون اینجاست."
+        }
+      ]
     },
     {
       "id": "n160",
@@ -4849,7 +6495,13 @@
       "plural": "die Heizungen",
       "meaning_fa": "سیستم گرمایشی",
       "emoji": "🌡️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Heizung.",
+          "fa": "اینجا سیستم گرمایشی است."
+        }
+      ]
     },
     {
       "id": "n161",
@@ -4859,7 +6511,13 @@
       "plural": "die Lichter",
       "meaning_fa": "چراغ / نور",
       "emoji": "💡",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist das Licht.",
+          "fa": "این چراغ / نور است."
+        }
+      ]
     },
     {
       "id": "n162",
@@ -4869,7 +6527,13 @@
       "plural": "die Duschen",
       "meaning_fa": "دوش",
       "emoji": "🚿",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Dusche ist hier.",
+          "fa": "دوش اینجاست."
+        }
+      ]
     },
     {
       "id": "n163",
@@ -4879,7 +6543,13 @@
       "plural": "die Netze",
       "meaning_fa": "شبکه",
       "emoji": "🌐",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Netz.",
+          "fa": "اینجا شبکه است."
+        }
+      ]
     },
     {
       "id": "n164",
@@ -4889,7 +6559,13 @@
       "plural": "die Herde",
       "meaning_fa": "اجاق",
       "emoji": "🍳",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Herd.",
+          "fa": "این اجاق است."
+        }
+      ]
     },
     {
       "id": "n165",
@@ -4899,7 +6575,13 @@
       "plural": "die Klingeln",
       "meaning_fa": "زنگ",
       "emoji": "🔔",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Klingel ist hier.",
+          "fa": "زنگ اینجاست."
+        }
+      ]
     },
     {
       "id": "n166",
@@ -4909,7 +6591,13 @@
       "plural": "die Steckdosen",
       "meaning_fa": "پریز برق",
       "emoji": "🔌",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Steckdose.",
+          "fa": "اینجا پریز برق است."
+        }
+      ]
     },
     {
       "id": "n167",
@@ -4919,7 +6607,13 @@
       "plural": "die Waschmaschinen",
       "meaning_fa": "ماشین لباسشویی",
       "emoji": "🧺",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Waschmaschine.",
+          "fa": "این ماشین لباسشویی است."
+        }
+      ]
     },
     {
       "id": "n168",
@@ -4929,7 +6623,13 @@
       "plural": "die Spülmaschinen",
       "meaning_fa": "ماشین ظرفشویی",
       "emoji": "🍽️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Spülmaschine ist hier.",
+          "fa": "ماشین ظرفشویی اینجاست."
+        }
+      ]
     },
     {
       "id": "n169",
@@ -4939,7 +6639,13 @@
       "plural": "",
       "meaning_fa": "ظرف و ظروف",
       "emoji": "🍽️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Geschirr.",
+          "fa": "اینجا ظرف و ظروف است."
+        }
+      ]
     },
     {
       "id": "n170",
@@ -4949,7 +6655,13 @@
       "plural": "die Böden",
       "meaning_fa": "کف (زمین)",
       "emoji": "🧱",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Boden.",
+          "fa": "این کف (زمین) است."
+        }
+      ]
     },
     {
       "id": "n171",
@@ -4959,7 +6671,13 @@
       "plural": "",
       "meaning_fa": "زباله",
       "emoji": "🗑️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Müll ist hier.",
+          "fa": "زباله اینجاست."
+        }
+      ]
     },
     {
       "id": "n172",
@@ -4969,7 +6687,13 @@
       "plural": "die Abfälle",
       "meaning_fa": "زباله / پسماند",
       "emoji": "🗑️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Abfall.",
+          "fa": "اینجا زباله / پسماند است."
+        }
+      ]
     },
     {
       "id": "n173",
@@ -4979,7 +6703,13 @@
       "plural": "die Mülltüten",
       "meaning_fa": "کیسه زباله",
       "emoji": "🛍️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Mülltüte.",
+          "fa": "این کیسه زباله است."
+        }
+      ]
     },
     {
       "id": "n174",
@@ -4989,7 +6719,13 @@
       "plural": "",
       "meaning_fa": "لباس‌های شستنی",
       "emoji": "🧺",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Wäsche ist hier.",
+          "fa": "لباس‌های شستنی اینجاست."
+        }
+      ]
     },
     {
       "id": "n175",
@@ -4999,7 +6735,13 @@
       "plural": "die Haushalte",
       "meaning_fa": "کارهای خانه",
       "emoji": "🧹",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Haushalt.",
+          "fa": "اینجا کارهای خانه است."
+        }
+      ]
     },
     {
       "id": "n176",
@@ -5009,7 +6751,13 @@
       "plural": "die Wohnungen",
       "meaning_fa": "آپارتمان / واحد مسکونی",
       "emoji": "🏢",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Wohnung.",
+          "fa": "این آپارتمان / واحد مسکونی است."
+        }
+      ]
     },
     {
       "id": "n177",
@@ -5019,7 +6767,13 @@
       "plural": "die Häuser",
       "meaning_fa": "خانه",
       "emoji": "🏠",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das Haus ist hier.",
+          "fa": "خانه اینجاست."
+        }
+      ]
     },
     {
       "id": "n178",
@@ -5029,7 +6783,13 @@
       "plural": "die Zimmer",
       "meaning_fa": "اتاق",
       "emoji": "🚪",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Zimmer.",
+          "fa": "اینجا اتاق است."
+        }
+      ]
     },
     {
       "id": "n179",
@@ -5039,7 +6799,13 @@
       "plural": "die Küchen",
       "meaning_fa": "آشپزخانه",
       "emoji": "🍳",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Küche.",
+          "fa": "این آشپزخانه است."
+        }
+      ]
     },
     {
       "id": "n180",
@@ -5049,7 +6815,13 @@
       "plural": "die Bäder",
       "meaning_fa": "حمام / سرویس بهداشتی",
       "emoji": "🛁",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das Bad ist hier.",
+          "fa": "حمام / سرویس بهداشتی اینجاست."
+        }
+      ]
     },
     {
       "id": "n181",
@@ -5059,7 +6831,13 @@
       "plural": "die Schlafzimmer",
       "meaning_fa": "اتاق خواب",
       "emoji": "🛏️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Schlafzimmer.",
+          "fa": "اینجا اتاق خواب است."
+        }
+      ]
     },
     {
       "id": "n182",
@@ -5069,7 +6847,13 @@
       "plural": "die Wohnzimmer",
       "meaning_fa": "اتاق نشیمن",
       "emoji": "🛋️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist das Wohnzimmer.",
+          "fa": "این اتاق نشیمن است."
+        }
+      ]
     },
     {
       "id": "n183",
@@ -5079,7 +6863,13 @@
       "plural": "die Balkone",
       "meaning_fa": "بالکن",
       "emoji": "🌇",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Balkon ist hier.",
+          "fa": "بالکن اینجاست."
+        }
+      ]
     },
     {
       "id": "n184",
@@ -5089,7 +6879,13 @@
       "plural": "die Gärten",
       "meaning_fa": "حیاط / باغ",
       "emoji": "🌳",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Garten.",
+          "fa": "اینجا حیاط / باغ است."
+        }
+      ]
     },
     {
       "id": "n185",
@@ -5099,7 +6895,13 @@
       "plural": "die Flure",
       "meaning_fa": "راهرو / ورودی",
       "emoji": "🚶",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Flur.",
+          "fa": "این راهرو / ورودی است."
+        }
+      ]
     },
     {
       "id": "n186",
@@ -5109,7 +6911,13 @@
       "plural": "die Keller",
       "meaning_fa": "زیرزمین",
       "emoji": "🏚️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Keller ist hier.",
+          "fa": "زیرزمین اینجاست."
+        }
+      ]
     },
     {
       "id": "n187",
@@ -5119,7 +6927,13 @@
       "plural": "die Dächer",
       "meaning_fa": "سقف / بام",
       "emoji": "🏘️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Dach.",
+          "fa": "اینجا سقف / بام است."
+        }
+      ]
     },
     {
       "id": "n188",
@@ -5129,7 +6943,13 @@
       "plural": "die Türen",
       "meaning_fa": "در",
       "emoji": "🚪",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Tür.",
+          "fa": "این در است."
+        }
+      ]
     },
     {
       "id": "n189",
@@ -5139,7 +6959,13 @@
       "plural": "die Fenster",
       "meaning_fa": "پنجره",
       "emoji": "🪟",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das Fenster ist hier.",
+          "fa": "پنجره اینجاست."
+        }
+      ]
     },
     {
       "id": "n190",
@@ -5149,7 +6975,13 @@
       "plural": "die Wände",
       "meaning_fa": "دیوار",
       "emoji": "🧱",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Wand.",
+          "fa": "اینجا دیوار است."
+        }
+      ]
     },
     {
       "id": "n191",
@@ -5159,7 +6991,13 @@
       "plural": "die Treppen",
       "meaning_fa": "راه‌پله",
       "emoji": "🪜",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Treppe.",
+          "fa": "این راه‌پله است."
+        }
+      ]
     },
     {
       "id": "n192",
@@ -5169,7 +7007,13 @@
       "plural": "die Mieten",
       "meaning_fa": "اجاره",
       "emoji": "📄",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Miete ist hier.",
+          "fa": "اجاره اینجاست."
+        }
+      ]
     },
     {
       "id": "n193",
@@ -5179,7 +7023,13 @@
       "plural": "",
       "meaning_fa": "هزینه‌های جانبی مسکن",
       "emoji": "🧾",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Nebenkosten.",
+          "fa": "اینجا هزینه‌های جانبی مسکن است."
+        }
+      ]
     },
     {
       "id": "n194",
@@ -5189,7 +7039,13 @@
       "plural": "die Computer",
       "meaning_fa": "کامپیوتر",
       "emoji": "💻",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Computer.",
+          "fa": "این کامپیوتر است."
+        }
+      ]
     },
     {
       "id": "n195",
@@ -5199,7 +7055,13 @@
       "plural": "die Laptops",
       "meaning_fa": "لپ‌تاپ",
       "emoji": "💻",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Laptop ist hier.",
+          "fa": "لپ‌تاپ اینجاست."
+        }
+      ]
     },
     {
       "id": "n196",
@@ -5209,7 +7071,13 @@
       "plural": "die Tastaturen",
       "meaning_fa": "کیبورد",
       "emoji": "⌨️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Tastatur.",
+          "fa": "اینجا کیبورد است."
+        }
+      ]
     },
     {
       "id": "n197",
@@ -5219,7 +7087,13 @@
       "plural": "die Mäuse",
       "meaning_fa": "موس",
       "emoji": "🖱️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Maus.",
+          "fa": "این موس است."
+        }
+      ]
     },
     {
       "id": "n198",
@@ -5229,7 +7103,13 @@
       "plural": "die Drucker",
       "meaning_fa": "پرینتر",
       "emoji": "🖨️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Drucker ist hier.",
+          "fa": "پرینتر اینجاست."
+        }
+      ]
     },
     {
       "id": "n199",
@@ -5239,7 +7119,13 @@
       "plural": "die Schreibtische",
       "meaning_fa": "میز تحریر / کار",
       "emoji": "🪑",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Schreibtisch.",
+          "fa": "اینجا میز تحریر / کار است."
+        }
+      ]
     },
     {
       "id": "n200",
@@ -5249,7 +7135,13 @@
       "plural": "die Hefte",
       "meaning_fa": "دفترچه",
       "emoji": "📓",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist das Heft.",
+          "fa": "این دفترچه است."
+        }
+      ]
     },
     {
       "id": "n201",
@@ -5259,7 +7151,13 @@
       "plural": "die Seiten",
       "meaning_fa": "صفحه",
       "emoji": "📄",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Seite ist hier.",
+          "fa": "صفحه اینجاست."
+        }
+      ]
     },
     {
       "id": "n202",
@@ -5269,7 +7167,13 @@
       "plural": "die Wörterbücher",
       "meaning_fa": "دیکشنری",
       "emoji": "📖",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Wörterbuch.",
+          "fa": "اینجا دیکشنری است."
+        }
+      ]
     },
     {
       "id": "n203",
@@ -5279,7 +7183,13 @@
       "plural": "die Aufgaben",
       "meaning_fa": "تمرین / وظیفه",
       "emoji": "📝",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Aufgabe.",
+          "fa": "این تمرین / وظیفه است."
+        }
+      ]
     },
     {
       "id": "n204",
@@ -5289,7 +7199,13 @@
       "plural": "die Prüfungen",
       "meaning_fa": "امتحان",
       "emoji": "✍️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Prüfung ist hier.",
+          "fa": "امتحان اینجاست."
+        }
+      ]
     },
     {
       "id": "n205",
@@ -5299,7 +7215,13 @@
       "plural": "die Tests",
       "meaning_fa": "آزمون",
       "emoji": "📊",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Test.",
+          "fa": "اینجا آزمون است."
+        }
+      ]
     },
     {
       "id": "n206",
@@ -5309,7 +7231,13 @@
       "plural": "die Termine",
       "meaning_fa": "قرار ملاقات / وقت",
       "emoji": "📅",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Termin.",
+          "fa": "این قرار ملاقات / وقت است."
+        }
+      ]
     },
     {
       "id": "n207",
@@ -5319,7 +7247,13 @@
       "plural": "die Besprechungen",
       "meaning_fa": "جلسه",
       "emoji": "👥",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Besprechung ist hier.",
+          "fa": "جلسه اینجاست."
+        }
+      ]
     },
     {
       "id": "n208",
@@ -5329,7 +7263,13 @@
       "plural": "die Verträge",
       "meaning_fa": "قرارداد",
       "emoji": "📑",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Vertrag.",
+          "fa": "اینجا قرارداد است."
+        }
+      ]
     },
     {
       "id": "n209",
@@ -5339,7 +7279,13 @@
       "plural": "die Rechnungen",
       "meaning_fa": "فاکتور / صورتحساب",
       "emoji": "🧾",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Rechnung.",
+          "fa": "این فاکتور / صورتحساب است."
+        }
+      ]
     },
     {
       "id": "n210",
@@ -5349,7 +7295,13 @@
       "plural": "die Gehälter",
       "meaning_fa": "حقوق / دستمزد",
       "emoji": "💰",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das Gehalt ist hier.",
+          "fa": "حقوق / دستمزد اینجاست."
+        }
+      ]
     },
     {
       "id": "n211",
@@ -5359,7 +7311,13 @@
       "plural": "die Bahnhöfe",
       "meaning_fa": "ایستگاه قطار",
       "emoji": "🚉",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Bahnhof.",
+          "fa": "اینجا ایستگاه قطار است."
+        }
+      ]
     },
     {
       "id": "n212",
@@ -5369,7 +7327,13 @@
       "plural": "die Flughäfen",
       "meaning_fa": "فرودگاه",
       "emoji": "🛫",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Flughafen.",
+          "fa": "این فرودگاه است."
+        }
+      ]
     },
     {
       "id": "n213",
@@ -5379,7 +7343,13 @@
       "plural": "die Haltestellen",
       "meaning_fa": "ایستگاه اتوبوس/تراموا",
       "emoji": "🚏",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Haltestelle ist hier.",
+          "fa": "ایستگاه اتوبوس/تراموا اینجاست."
+        }
+      ]
     },
     {
       "id": "n214",
@@ -5389,7 +7359,13 @@
       "plural": "die Straßen",
       "meaning_fa": "خیابان",
       "emoji": "🛣️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Straße.",
+          "fa": "اینجا خیابان است."
+        }
+      ]
     },
     {
       "id": "n215",
@@ -5398,8 +7374,14 @@
       "word": "Platz",
       "plural": "die Plätze",
       "meaning_fa": "میدان / جا",
-      "emoji": "广场",
-      "image_url": ""
+      "emoji": "🏙️",
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Platz.",
+          "fa": "این میدان / جا است."
+        }
+      ]
     },
     {
       "id": "n216",
@@ -5409,7 +7391,13 @@
       "plural": "die Brücken",
       "meaning_fa": "پل",
       "emoji": "🌉",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Brücke ist hier.",
+          "fa": "پل اینجاست."
+        }
+      ]
     },
     {
       "id": "n217",
@@ -5419,7 +7407,13 @@
       "plural": "die Parks",
       "meaning_fa": "پارک",
       "emoji": "🏞️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Park.",
+          "fa": "اینجا پارک است."
+        }
+      ]
     },
     {
       "id": "n218",
@@ -5429,7 +7423,13 @@
       "plural": "die Banken",
       "meaning_fa": "بانک",
       "emoji": "🏦",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Bank.",
+          "fa": "این بانک است."
+        }
+      ]
     },
     {
       "id": "n219",
@@ -5439,7 +7439,13 @@
       "plural": "",
       "meaning_fa": "اداره پست",
       "emoji": "📮",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Post ist hier.",
+          "fa": "اداره پست اینجاست."
+        }
+      ]
     },
     {
       "id": "n220",
@@ -5449,7 +7455,13 @@
       "plural": "die Krankenhäuser",
       "meaning_fa": "بیمارستان",
       "emoji": "🏥",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Krankenhaus.",
+          "fa": "اینجا بیمارستان است."
+        }
+      ]
     },
     {
       "id": "n221",
@@ -5459,7 +7471,13 @@
       "plural": "die Apotheken",
       "meaning_fa": "داروخانه",
       "emoji": "💊",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Apotheke.",
+          "fa": "این داروخانه است."
+        }
+      ]
     },
     {
       "id": "n222",
@@ -5469,7 +7487,13 @@
       "plural": "die Supermärkte",
       "meaning_fa": "سوپرمارکت",
       "emoji": "🛒",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Supermarkt ist hier.",
+          "fa": "سوپرمارکت اینجاست."
+        }
+      ]
     },
     {
       "id": "n223",
@@ -5479,7 +7503,13 @@
       "plural": "die Geschäfte",
       "meaning_fa": "مغازه / فروشگاه",
       "emoji": "🏪",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Geschäft.",
+          "fa": "اینجا مغازه / فروشگاه است."
+        }
+      ]
     },
     {
       "id": "n224",
@@ -5489,7 +7519,13 @@
       "plural": "die Restaurants",
       "meaning_fa": "رستوران",
       "emoji": "🍽️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist das Restaurant.",
+          "fa": "این رستوران است."
+        }
+      ]
     },
     {
       "id": "n225",
@@ -5499,7 +7535,13 @@
       "plural": "die Cafés",
       "meaning_fa": "کافه",
       "emoji": "☕",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das Café ist hier.",
+          "fa": "کافه اینجاست."
+        }
+      ]
     },
     {
       "id": "n226",
@@ -5509,7 +7551,13 @@
       "plural": "die Hotels",
       "meaning_fa": "هتل",
       "emoji": "🏨",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Hotel.",
+          "fa": "اینجا هتل است."
+        }
+      ]
     },
     {
       "id": "n227",
@@ -5519,7 +7567,13 @@
       "plural": "die Museen",
       "meaning_fa": "موزه",
       "emoji": "🏛️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist das Museum.",
+          "fa": "این موزه است."
+        }
+      ]
     },
     {
       "id": "n228",
@@ -5529,7 +7583,13 @@
       "plural": "die Kinos",
       "meaning_fa": "سینما",
       "emoji": "🎬",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das Kino ist hier.",
+          "fa": "سینما اینجاست."
+        }
+      ]
     },
     {
       "id": "n229",
@@ -5539,7 +7599,13 @@
       "plural": "die Schulen",
       "meaning_fa": "مدرسه",
       "emoji": "🏫",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Schule.",
+          "fa": "اینجا مدرسه است."
+        }
+      ]
     },
     {
       "id": "n230",
@@ -5549,7 +7615,13 @@
       "plural": "die Universitäten",
       "meaning_fa": "دانشگاه",
       "emoji": "🎓",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Universität.",
+          "fa": "این دانشگاه است."
+        }
+      ]
     },
     {
       "id": "n231",
@@ -5559,7 +7631,13 @@
       "plural": "die Bibliotheken",
       "meaning_fa": "کتابخانه",
       "emoji": "📚",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Bibliothek ist hier.",
+          "fa": "کتابخانه اینجاست."
+        }
+      ]
     },
     {
       "id": "n232",
@@ -5569,7 +7647,13 @@
       "plural": "die Rathäuser",
       "meaning_fa": "شهرداری",
       "emoji": "🏛️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Rathaus.",
+          "fa": "اینجا شهرداری است."
+        }
+      ]
     },
     {
       "id": "n233",
@@ -5579,7 +7663,13 @@
       "plural": "",
       "meaning_fa": "پلیس",
       "emoji": "🚓",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Polizei.",
+          "fa": "این پلیس است."
+        }
+      ]
     },
     {
       "id": "n234",
@@ -5589,7 +7679,13 @@
       "plural": "die Busse",
       "meaning_fa": "اتوبوس",
       "emoji": "🚌",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Bus ist hier.",
+          "fa": "اتوبوس اینجاست."
+        }
+      ]
     },
     {
       "id": "n235",
@@ -5599,7 +7695,13 @@
       "plural": "die Züge",
       "meaning_fa": "قطار",
       "emoji": "🚆",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Zug.",
+          "fa": "اینجا قطار است."
+        }
+      ]
     },
     {
       "id": "n236",
@@ -5608,8 +7710,14 @@
       "word": "Straßenbahn",
       "plural": "die Straßenbahnen",
       "meaning_fa": "تراموا",
-      "emoji": " tram",
-      "image_url": ""
+      "emoji": "🚋",
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Straßenbahn.",
+          "fa": "این تراموا است."
+        }
+      ]
     },
     {
       "id": "n237",
@@ -5619,7 +7727,13 @@
       "plural": "die U-Bahnen",
       "meaning_fa": "مترو",
       "emoji": "🚇",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die U-Bahn ist hier.",
+          "fa": "مترو اینجاست."
+        }
+      ]
     },
     {
       "id": "n238",
@@ -5629,7 +7743,13 @@
       "plural": "die Flugzeuge",
       "meaning_fa": "هواپیما",
       "emoji": "✈️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Flugzeug.",
+          "fa": "اینجا هواپیما است."
+        }
+      ]
     },
     {
       "id": "n239",
@@ -5639,7 +7759,13 @@
       "plural": "die Fahrräder",
       "meaning_fa": "دوچرخه",
       "emoji": "🚲",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist das Fahrrad.",
+          "fa": "این دوچرخه است."
+        }
+      ]
     },
     {
       "id": "n240",
@@ -5649,7 +7775,13 @@
       "plural": "die Motorräder",
       "meaning_fa": "موتورسیکلت",
       "emoji": "🏍️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das Motorrad ist hier.",
+          "fa": "موتورسیکلت اینجاست."
+        }
+      ]
     },
     {
       "id": "n241",
@@ -5659,7 +7791,13 @@
       "plural": "die Taxis",
       "meaning_fa": "تاکسی",
       "emoji": "🚕",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Taxi.",
+          "fa": "اینجا تاکسی است."
+        }
+      ]
     },
     {
       "id": "n242",
@@ -5669,7 +7807,13 @@
       "plural": "die Schiffe",
       "meaning_fa": "کشتی",
       "emoji": "🚢",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist das Schiff.",
+          "fa": "این کشتی است."
+        }
+      ]
     },
     {
       "id": "n243",
@@ -5679,7 +7823,13 @@
       "plural": "die Fahrkarten",
       "meaning_fa": "بلیط سفر",
       "emoji": "🎟️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Fahrkarte ist hier.",
+          "fa": "بلیط سفر اینجاست."
+        }
+      ]
     },
     {
       "id": "n244",
@@ -5689,7 +7839,13 @@
       "plural": "die Führerscheine",
       "meaning_fa": "گواهینامه رانندگی",
       "emoji": "🪪",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Führerschein.",
+          "fa": "اینجا گواهینامه رانندگی است."
+        }
+      ]
     },
     {
       "id": "n245",
@@ -5699,7 +7855,13 @@
       "plural": "die Staus",
       "meaning_fa": "ترافیک / راهبندان",
       "emoji": "🚦",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Stau.",
+          "fa": "این ترافیک / راهبندان است."
+        }
+      ]
     },
     {
       "id": "n246",
@@ -5709,7 +7871,13 @@
       "plural": "die Unfälle",
       "meaning_fa": "تصادف",
       "emoji": "💥",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Unfall ist hier.",
+          "fa": "تصادف اینجاست."
+        }
+      ]
     },
     {
       "id": "n247",
@@ -5719,7 +7887,13 @@
       "plural": "die Brote",
       "meaning_fa": "نان",
       "emoji": "🍞",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Brot.",
+          "fa": "اینجا نان است."
+        }
+      ]
     },
     {
       "id": "n248",
@@ -5729,7 +7903,13 @@
       "plural": "die Brötchen",
       "meaning_fa": "نان کوچک / ساندویچی",
       "emoji": "🥖",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist das Brötchen.",
+          "fa": "این نان کوچک / ساندویچی است."
+        }
+      ]
     },
     {
       "id": "n249",
@@ -5739,7 +7919,13 @@
       "plural": "",
       "meaning_fa": "کره",
       "emoji": "🧈",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Butter ist hier.",
+          "fa": "کره اینجاست."
+        }
+      ]
     },
     {
       "id": "n250",
@@ -5749,7 +7935,13 @@
       "plural": "die Käse",
       "meaning_fa": "پنیر",
       "emoji": "🧀",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Käse.",
+          "fa": "اینجا پنیر است."
+        }
+      ]
     },
     {
       "id": "n251",
@@ -5759,7 +7951,13 @@
       "plural": "die Eier",
       "meaning_fa": "تخم‌مرغ",
       "emoji": "🥚",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist das Ei.",
+          "fa": "این تخم‌مرغ است."
+        }
+      ]
     },
     {
       "id": "n252",
@@ -5769,7 +7967,13 @@
       "plural": "",
       "meaning_fa": "شیر",
       "emoji": "🥛",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Milch ist hier.",
+          "fa": "شیر اینجاست."
+        }
+      ]
     },
     {
       "id": "n253",
@@ -5779,7 +7983,13 @@
       "plural": "die Kaffees",
       "meaning_fa": "قهوه",
       "emoji": "☕",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Kaffee.",
+          "fa": "اینجا قهوه است."
+        }
+      ]
     },
     {
       "id": "n254",
@@ -5789,7 +7999,13 @@
       "plural": "die Tees",
       "meaning_fa": "چای",
       "emoji": "🍵",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Tee.",
+          "fa": "این چای است."
+        }
+      ]
     },
     {
       "id": "n255",
@@ -5799,7 +8015,13 @@
       "plural": "",
       "meaning_fa": "آب",
       "emoji": "💧",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das Wasser ist hier.",
+          "fa": "آب اینجاست."
+        }
+      ]
     },
     {
       "id": "n256",
@@ -5809,7 +8031,13 @@
       "plural": "die Säfte",
       "meaning_fa": "آبمیوه",
       "emoji": "🧃",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Saft.",
+          "fa": "اینجا آبمیوه است."
+        }
+      ]
     },
     {
       "id": "n257",
@@ -5819,7 +8047,13 @@
       "plural": "",
       "meaning_fa": "گوشت",
       "emoji": "🥩",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist das Fleisch.",
+          "fa": "این گوشت است."
+        }
+      ]
     },
     {
       "id": "n258",
@@ -5829,7 +8063,13 @@
       "plural": "die Fische",
       "meaning_fa": "ماهی",
       "emoji": "🐟",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Fisch ist hier.",
+          "fa": "ماهی اینجاست."
+        }
+      ]
     },
     {
       "id": "n259",
@@ -5839,7 +8079,13 @@
       "plural": "die Hähnchen",
       "meaning_fa": "مرغ",
       "emoji": "🍗",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Hähnchen.",
+          "fa": "اینجا مرغ است."
+        }
+      ]
     },
     {
       "id": "n260",
@@ -5849,7 +8095,13 @@
       "plural": "",
       "meaning_fa": "برنج",
       "emoji": "🍚",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Reis.",
+          "fa": "این برنج است."
+        }
+      ]
     },
     {
       "id": "n261",
@@ -5859,7 +8111,13 @@
       "plural": "die Nudeln",
       "meaning_fa": "ماکارونی / رشته",
       "emoji": "🍝",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Nudel ist hier.",
+          "fa": "ماکارونی / رشته اینجاست."
+        }
+      ]
     },
     {
       "id": "n262",
@@ -5869,7 +8127,13 @@
       "plural": "die Suppen",
       "meaning_fa": "سوپ",
       "emoji": "🍲",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Suppe.",
+          "fa": "اینجا سوپ است."
+        }
+      ]
     },
     {
       "id": "n263",
@@ -5879,7 +8143,13 @@
       "plural": "die Salate",
       "meaning_fa": "سالاد",
       "emoji": "🥗",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Salat.",
+          "fa": "این سالاد است."
+        }
+      ]
     },
     {
       "id": "n264",
@@ -5889,7 +8159,13 @@
       "plural": "",
       "meaning_fa": "میوه",
       "emoji": "🍎",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das Obst ist hier.",
+          "fa": "میوه اینجاست."
+        }
+      ]
     },
     {
       "id": "n265",
@@ -5899,7 +8175,13 @@
       "plural": "",
       "meaning_fa": "سبزیجات",
       "emoji": "🥦",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Gemüse.",
+          "fa": "اینجا سبزیجات است."
+        }
+      ]
     },
     {
       "id": "n266",
@@ -5909,7 +8191,13 @@
       "plural": "die Äpfel",
       "meaning_fa": "سیب",
       "emoji": "🍏",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Apfel.",
+          "fa": "این سیب است."
+        }
+      ]
     },
     {
       "id": "n267",
@@ -5919,7 +8207,13 @@
       "plural": "die Bananen",
       "meaning_fa": "موز",
       "emoji": "🍌",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Banane ist hier.",
+          "fa": "موز اینجاست."
+        }
+      ]
     },
     {
       "id": "n268",
@@ -5929,7 +8223,13 @@
       "plural": "die Kartoffeln",
       "meaning_fa": "سیب‌زمینی",
       "emoji": "🥔",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Kartoffel.",
+          "fa": "اینجا سیب‌زمینی است."
+        }
+      ]
     },
     {
       "id": "n269",
@@ -5939,7 +8239,13 @@
       "plural": "die Tomaten",
       "meaning_fa": "گوجه‌فرنگی",
       "emoji": "🍅",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Tomate.",
+          "fa": "این گوجه‌فرنگی است."
+        }
+      ]
     },
     {
       "id": "n270",
@@ -5949,7 +8255,13 @@
       "plural": "die Kuchen",
       "meaning_fa": "کیک",
       "emoji": "🍰",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Kuchen ist hier.",
+          "fa": "کیک اینجاست."
+        }
+      ]
     },
     {
       "id": "n271",
@@ -5959,7 +8271,13 @@
       "plural": "die Frühstücke",
       "meaning_fa": "صبحانه",
       "emoji": "🥐",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Frühstück.",
+          "fa": "اینجا صبحانه است."
+        }
+      ]
     },
     {
       "id": "n272",
@@ -5969,7 +8287,13 @@
       "plural": "die Mittagessen",
       "meaning_fa": "ناهار",
       "emoji": "🍛",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist das Mittagessen.",
+          "fa": "این ناهار است."
+        }
+      ]
     },
     {
       "id": "n273",
@@ -5979,7 +8303,13 @@
       "plural": "die Abendessen",
       "meaning_fa": "شام",
       "emoji": "🍽️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das Abendessen ist hier.",
+          "fa": "شام اینجاست."
+        }
+      ]
     },
     {
       "id": "n274",
@@ -5989,7 +8319,13 @@
       "plural": "die Zeiten",
       "meaning_fa": "زمان / وقت",
       "emoji": "⏳",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Zeit.",
+          "fa": "اینجا زمان / وقت است."
+        }
+      ]
     },
     {
       "id": "n275",
@@ -5999,7 +8335,13 @@
       "plural": "die Stunden",
       "meaning_fa": "ساعت (مدت)",
       "emoji": "⏱️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Stunde.",
+          "fa": "این ساعت (مدت) است."
+        }
+      ]
     },
     {
       "id": "n276",
@@ -6009,7 +8351,13 @@
       "plural": "die Minuten",
       "meaning_fa": "دقیقه",
       "emoji": "⏲️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Minute ist hier.",
+          "fa": "دقیقه اینجاست."
+        }
+      ]
     },
     {
       "id": "n277",
@@ -6019,7 +8367,13 @@
       "plural": "die Sekunden",
       "meaning_fa": "ثانیه",
       "emoji": "⌛",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Sekunde.",
+          "fa": "اینجا ثانیه است."
+        }
+      ]
     },
     {
       "id": "n278",
@@ -6029,7 +8383,13 @@
       "plural": "die Tage",
       "meaning_fa": "روز",
       "emoji": "☀️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Tag.",
+          "fa": "این روز است."
+        }
+      ]
     },
     {
       "id": "n279",
@@ -6039,7 +8399,13 @@
       "plural": "die Wochen",
       "meaning_fa": "هفته",
       "emoji": "🗓️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Woche ist hier.",
+          "fa": "هفته اینجاست."
+        }
+      ]
     },
     {
       "id": "n280",
@@ -6049,7 +8415,13 @@
       "plural": "die Monate",
       "meaning_fa": "ماه",
       "emoji": "📆",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Monat.",
+          "fa": "اینجا ماه است."
+        }
+      ]
     },
     {
       "id": "n281",
@@ -6059,7 +8431,13 @@
       "plural": "die Jahre",
       "meaning_fa": "سال",
       "emoji": "📅",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist das Jahr.",
+          "fa": "این سال است."
+        }
+      ]
     },
     {
       "id": "n282",
@@ -6069,7 +8447,13 @@
       "plural": "die Morgen",
       "meaning_fa": "صبح",
       "emoji": "🌅",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Morgen ist hier.",
+          "fa": "صبح اینجاست."
+        }
+      ]
     },
     {
       "id": "n283",
@@ -6079,7 +8463,13 @@
       "plural": "die Mittage",
       "meaning_fa": "ظهر",
       "emoji": "🌞",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Mittag.",
+          "fa": "اینجا ظهر است."
+        }
+      ]
     },
     {
       "id": "n284",
@@ -6089,7 +8479,13 @@
       "plural": "die Abende",
       "meaning_fa": "عصر / شب",
       "emoji": "🌆",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Abend.",
+          "fa": "این عصر / شب است."
+        }
+      ]
     },
     {
       "id": "n285",
@@ -6099,7 +8495,13 @@
       "plural": "die Nächte",
       "meaning_fa": "شب",
       "emoji": "🌙",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Nacht ist hier.",
+          "fa": "شب اینجاست."
+        }
+      ]
     },
     {
       "id": "n286",
@@ -6109,7 +8511,13 @@
       "plural": "die Wochenenden",
       "meaning_fa": "آخر هفته",
       "emoji": "🎉",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Wochenende.",
+          "fa": "اینجا آخر هفته است."
+        }
+      ]
     },
     {
       "id": "n287",
@@ -6119,7 +8527,13 @@
       "plural": "die Urlaube",
       "meaning_fa": "مرخصی / تعطیلات",
       "emoji": "🏖️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Urlaub.",
+          "fa": "این مرخصی / تعطیلات است."
+        }
+      ]
     },
     {
       "id": "n288",
@@ -6129,7 +8543,13 @@
       "plural": "die Körper",
       "meaning_fa": "بدن",
       "emoji": "🧍",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Körper ist hier.",
+          "fa": "بدن اینجاست."
+        }
+      ]
     },
     {
       "id": "n289",
@@ -6139,7 +8559,13 @@
       "plural": "die Köpfe",
       "meaning_fa": "سر",
       "emoji": "🗣️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Kopf.",
+          "fa": "اینجا سر است."
+        }
+      ]
     },
     {
       "id": "n290",
@@ -6149,7 +8575,13 @@
       "plural": "die Augen",
       "meaning_fa": "چشم",
       "emoji": "👁️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist das Auge.",
+          "fa": "این چشم است."
+        }
+      ]
     },
     {
       "id": "n291",
@@ -6159,7 +8591,13 @@
       "plural": "die Ohren",
       "meaning_fa": "گوش",
       "emoji": "👂",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das Ohr ist hier.",
+          "fa": "گوش اینجاست."
+        }
+      ]
     },
     {
       "id": "n292",
@@ -6169,7 +8607,13 @@
       "plural": "die Nasen",
       "meaning_fa": "بینی",
       "emoji": "👃",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Nase.",
+          "fa": "اینجا بینی است."
+        }
+      ]
     },
     {
       "id": "n293",
@@ -6179,7 +8623,13 @@
       "plural": "die Münder",
       "meaning_fa": "دهان",
       "emoji": "👄",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Mund.",
+          "fa": "این دهان است."
+        }
+      ]
     },
     {
       "id": "n294",
@@ -6189,7 +8639,13 @@
       "plural": "die Zähne",
       "meaning_fa": "دندان",
       "emoji": "🦷",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Zahn ist hier.",
+          "fa": "دندان اینجاست."
+        }
+      ]
     },
     {
       "id": "n295",
@@ -6199,7 +8655,13 @@
       "plural": "die Hände",
       "meaning_fa": "دست",
       "emoji": "✋",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Hand.",
+          "fa": "اینجا دست است."
+        }
+      ]
     },
     {
       "id": "n296",
@@ -6209,7 +8671,13 @@
       "plural": "die Arme",
       "meaning_fa": "بازو",
       "emoji": "💪",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Arm.",
+          "fa": "این بازو است."
+        }
+      ]
     },
     {
       "id": "n297",
@@ -6219,7 +8687,13 @@
       "plural": "die Beine",
       "meaning_fa": "پا",
       "emoji": "🦵",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das Bein ist hier.",
+          "fa": "پا اینجاست."
+        }
+      ]
     },
     {
       "id": "n298",
@@ -6229,7 +8703,13 @@
       "plural": "die Füße",
       "meaning_fa": "کف پا / پا",
       "emoji": "🦶",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Fuß.",
+          "fa": "اینجا کف پا / پا است."
+        }
+      ]
     },
     {
       "id": "n299",
@@ -6239,7 +8719,13 @@
       "plural": "die Rücken",
       "meaning_fa": "کمر / پشت",
       "emoji": "🦴",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Rücken.",
+          "fa": "این کمر / پشت است."
+        }
+      ]
     },
     {
       "id": "n300",
@@ -6249,7 +8735,13 @@
       "plural": "die Herzen",
       "meaning_fa": "قلب",
       "emoji": "❤️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das Herz ist hier.",
+          "fa": "قلب اینجاست."
+        }
+      ]
     },
     {
       "id": "n301",
@@ -6259,7 +8751,13 @@
       "plural": "die Krankheiten",
       "meaning_fa": "بیماری",
       "emoji": "🤒",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Krankheit.",
+          "fa": "اینجا بیماری است."
+        }
+      ]
     },
     {
       "id": "n302",
@@ -6269,7 +8767,13 @@
       "plural": "",
       "meaning_fa": "درد",
       "emoji": "😣",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das sind die Schmerzen.",
+          "fa": "این‌ها درد هستند."
+        }
+      ]
     },
     {
       "id": "n303",
@@ -6279,7 +8783,13 @@
       "plural": "",
       "meaning_fa": "تب",
       "emoji": "🌡️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das Fieber ist hier.",
+          "fa": "تب اینجاست."
+        }
+      ]
     },
     {
       "id": "n304",
@@ -6289,7 +8799,13 @@
       "plural": "die Medikamente",
       "meaning_fa": "دارو",
       "emoji": "💊",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Medikament.",
+          "fa": "اینجا دارو است."
+        }
+      ]
     },
     {
       "id": "n305",
@@ -6299,7 +8815,13 @@
       "plural": "",
       "meaning_fa": "لباس",
       "emoji": "👗",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Kleidung.",
+          "fa": "این لباس است."
+        }
+      ]
     },
     {
       "id": "n306",
@@ -6309,7 +8831,13 @@
       "plural": "die Jacken",
       "meaning_fa": "کاپشن / ژاکت",
       "emoji": "🧥",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Jacke ist hier.",
+          "fa": "کاپشن / ژاکت اینجاست."
+        }
+      ]
     },
     {
       "id": "n307",
@@ -6319,7 +8847,13 @@
       "plural": "die Mäntel",
       "meaning_fa": "پالتو",
       "emoji": "🧥",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Mantel.",
+          "fa": "اینجا پالتو است."
+        }
+      ]
     },
     {
       "id": "n308",
@@ -6329,7 +8863,13 @@
       "plural": "die Pullover",
       "meaning_fa": "پلیور",
       "emoji": "🧶",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Pullover.",
+          "fa": "این پلیور است."
+        }
+      ]
     },
     {
       "id": "n309",
@@ -6339,7 +8879,13 @@
       "plural": "die Hemden",
       "meaning_fa": "پیراهن",
       "emoji": "👔",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das Hemd ist hier.",
+          "fa": "پیراهن اینجاست."
+        }
+      ]
     },
     {
       "id": "n310",
@@ -6349,7 +8895,13 @@
       "plural": "die Hosen",
       "meaning_fa": "شلوار",
       "emoji": "👖",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Hose.",
+          "fa": "اینجا شلوار است."
+        }
+      ]
     },
     {
       "id": "n311",
@@ -6359,7 +8911,13 @@
       "plural": "die Kleider",
       "meaning_fa": "پیراهن زنانه",
       "emoji": "👗",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist das Kleid.",
+          "fa": "این پیراهن زنانه است."
+        }
+      ]
     },
     {
       "id": "n312",
@@ -6369,7 +8927,13 @@
       "plural": "die Röcke",
       "meaning_fa": "دامن",
       "emoji": "💃",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Rock ist hier.",
+          "fa": "دامن اینجاست."
+        }
+      ]
     },
     {
       "id": "n313",
@@ -6379,7 +8943,13 @@
       "plural": "die Schuhe",
       "meaning_fa": "کفش",
       "emoji": "👞",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Schuh.",
+          "fa": "اینجا کفش است."
+        }
+      ]
     },
     {
       "id": "n314",
@@ -6389,7 +8959,13 @@
       "plural": "die Socken",
       "meaning_fa": "جوراب",
       "emoji": "🧦",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist die Socke.",
+          "fa": "این جوراب است."
+        }
+      ]
     },
     {
       "id": "n315",
@@ -6399,7 +8975,13 @@
       "plural": "die Mützen",
       "meaning_fa": "کلاه بافتنی",
       "emoji": "🧢",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Mütze ist hier.",
+          "fa": "کلاه بافتنی اینجاست."
+        }
+      ]
     },
     {
       "id": "n316",
@@ -6409,7 +8991,13 @@
       "plural": "die Schals",
       "meaning_fa": "شال‌گردن",
       "emoji": "🧣",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Schal.",
+          "fa": "اینجا شال‌گردن است."
+        }
+      ]
     },
     {
       "id": "n317",
@@ -6419,7 +9007,13 @@
       "plural": "",
       "meaning_fa": "آب‌وهوا",
       "emoji": "🌤️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist das Wetter.",
+          "fa": "این آب‌وهوا است."
+        }
+      ]
     },
     {
       "id": "n318",
@@ -6429,7 +9023,13 @@
       "plural": "die Sonnen",
       "meaning_fa": "خورشید",
       "emoji": "☀️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Die Sonne ist hier.",
+          "fa": "خورشید اینجاست."
+        }
+      ]
     },
     {
       "id": "n319",
@@ -6439,7 +9039,13 @@
       "plural": "",
       "meaning_fa": "باران",
       "emoji": "🌧️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist der Regen.",
+          "fa": "اینجا باران است."
+        }
+      ]
     },
     {
       "id": "n320",
@@ -6449,7 +9055,13 @@
       "plural": "",
       "meaning_fa": "برف",
       "emoji": "❄️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Schnee.",
+          "fa": "این برف است."
+        }
+      ]
     },
     {
       "id": "n321",
@@ -6459,7 +9071,13 @@
       "plural": "die Winde",
       "meaning_fa": "باد",
       "emoji": "💨",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Wind ist hier.",
+          "fa": "باد اینجاست."
+        }
+      ]
     },
     {
       "id": "n322",
@@ -6469,7 +9087,13 @@
       "plural": "die Wolken",
       "meaning_fa": "ابر",
       "emoji": "☁️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Wolke.",
+          "fa": "اینجا ابر است."
+        }
+      ]
     },
     {
       "id": "n323",
@@ -6479,7 +9103,13 @@
       "plural": "die Himmel",
       "meaning_fa": "آسمان",
       "emoji": "🌌",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Himmel.",
+          "fa": "این آسمان است."
+        }
+      ]
     },
     {
       "id": "n324",
@@ -6489,7 +9119,13 @@
       "plural": "die Bäume",
       "meaning_fa": "درخت",
       "emoji": "🌳",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Baum ist hier.",
+          "fa": "درخت اینجاست."
+        }
+      ]
     },
     {
       "id": "n325",
@@ -6499,7 +9135,13 @@
       "plural": "die Blumen",
       "meaning_fa": "گل",
       "emoji": "🌸",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist die Blume.",
+          "fa": "اینجا گل است."
+        }
+      ]
     },
     {
       "id": "n326",
@@ -6509,7 +9151,13 @@
       "plural": "die Berge",
       "meaning_fa": "کوه",
       "emoji": "⛰️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Das ist der Berg.",
+          "fa": "این کوه است."
+        }
+      ]
     },
     {
       "id": "n327",
@@ -6519,7 +9167,13 @@
       "plural": "die Flüsse",
       "meaning_fa": "رودخانه",
       "emoji": "🏞️",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Der Fluss ist hier.",
+          "fa": "رودخانه اینجاست."
+        }
+      ]
     },
     {
       "id": "n328",
@@ -6529,7 +9183,13 @@
       "plural": "die Meere",
       "meaning_fa": "دریا",
       "emoji": "🌊",
-      "image_url": ""
+      "image_url": "",
+      "examples": [
+        {
+          "de": "Hier ist das Meer.",
+          "fa": "اینجا دریا است."
+        }
+      ]
     }
   ]
 }
