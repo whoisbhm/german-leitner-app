@@ -74,7 +74,7 @@ class GermanLeitnerApp extends StatelessWidget {
             textStyle: const TextStyle(fontWeight: FontWeight.w700),
           ),
         ),
-        chipTheme: scheme.chipTheme.copyWith(
+        chipTheme: ChipThemeData(
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14),
           ),
