@@ -468,7 +468,6 @@ class _HomeScreenState extends State<HomeScreen> {
     final currentCount = lessonPassCounts[day] ?? 0;
     if (!passed) return currentCount;
     final today = DateTime.now().toIso8601String().substring(0, 10);
-    if (lessonLastPassDates[day] == today) return currentCount;
     final nextCounts = Map<int, int>.from(lessonPassCounts);
     final nextDates = Map<int, String>.from(lessonLastPassDates);
     nextCounts[day] = currentCount + 1;
@@ -624,7 +623,7 @@ class _HomeScreenState extends State<HomeScreen> {
             const SizedBox(height: 24),
             const _SectionHeading(
               title: 'مسیر یادگیری روزانه',
-              subtitle: 'اول آموزش واژه‌ها، بعد تمرین‌های مرحله‌ای؛ برای باز شدن روز بعد سه جلسه موفق در سه روز جداگانه لازم است.',
+              subtitle: 'مسیر مرحله‌ای: آموزش واژه‌ها و سپس سه آزمون ترکیبی؛ برای باز شدن روز بعد باید هر سه آزمون را با حداقل ۸۰٪ بگذرانی.',
             ),
             const SizedBox(height: 12),
             for (final plan in _lessonPlans)
@@ -773,6 +772,13 @@ class _LessonDayTile extends StatelessWidget {
                 Text('روز ${plan.day} · ${plan.title}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
                 const SizedBox(height: 4),
                 Text('${plan.nouns.length} اسم  ·  ${plan.verbs.length} فعل', style: const TextStyle(fontSize: 11, color: Colors.black54)),
+                const SizedBox(height: 8),
+                Row(children: [
+                  for (var step = 0; step < 3; step++) ...[
+                    Container(width: 17, height: 17, decoration: BoxDecoration(shape: BoxShape.circle, color: step < successfulSessions ? kGreen : step == successfulSessions && unlocked ? kBlue : Colors.blueGrey.withOpacity(.16)), child: step < successfulSessions ? const Icon(Icons.check, size: 11, color: Colors.white) : Center(child: Text('${step + 1}', style: TextStyle(fontSize: 9, fontWeight: FontWeight.w800, color: step == successfulSessions && unlocked ? Colors.white : Colors.blueGrey)))),
+                    if (step < 2) Container(width: 25, height: 3, color: step < successfulSessions ? kGreen : Colors.blueGrey.withOpacity(.16)),
+                  ],
+                ]),
               ])),
               if (unlocked) Text(done ? 'تکمیل' : '$successfulSessions/3', style: TextStyle(color: color, fontWeight: FontWeight.w800, fontSize: 12)) else const Text('قفل', style: TextStyle(color: Colors.black38, fontSize: 11)),
             ]),
@@ -810,7 +816,7 @@ class VocabularyListScreen extends StatelessWidget {
   }
 }
 
-enum LessonQuestionType { article, plural, nounMeaning, verbMeaning, verbToGerman }
+enum LessonQuestionType { article, plural, nounMeaning, verbMeaning, verbToGerman, sentenceMeaning }
 
 class LessonQuestion {
   final String prompt;
@@ -822,29 +828,60 @@ class LessonQuestion {
 }
 
 List<String> _distinctOptions(String answer, Iterable<String> candidates, Random random) {
-  final wrong = candidates.where((e) => e.trim().isNotEmpty && e != answer).toSet().toList()..shuffle(random);
+  final unique = candidates.where((e) => e.trim().isNotEmpty && e != answer).toSet().toList();
+  // Candidate lists are topic-first; sample from that nearby pool before falling back globally.
+  final near = unique.take(min(12, unique.length).toInt()).toList()..shuffle(random);
+  final far = unique.skip(min(12, unique.length).toInt()).toList()..shuffle(random);
+  final wrong = [...near, ...far];
   final result = <String>[answer, ...wrong.take(3)];
   result.shuffle(random);
   return result;
 }
 
-List<String> _pluralOptions(dynamic item, List<dynamic> allNouns, Random random) {
-  final answer = item['plural']?.toString() ?? '';
-  final word = item['word']?.toString() ?? '';
-  final pool = <String>[];
-  for (final other in allNouns) {
-    if (other['category'] == item['category'] && other['id'] != item['id']) {
-      final value = other['plural']?.toString() ?? '';
-      if (value.isNotEmpty) pool.add(value);
-    }
+String _addUmlaut(String value) {
+  for (final pair in const {'a': 'ä', 'o': 'ö', 'u': 'ü'}.entries) {
+    final index = value.indexOf(pair.key);
+    if (index >= 0) return value.replaceRange(index, index + 1, pair.value);
   }
-  pool.addAll([
-    'die $word', 'die ${word}e', 'die ${word}er', 'die ${word}r',
-    'die ${word}s', 'die ${word}en', 'die ${word}n',
-  ]);
-  return _distinctOptions(answer, pool, random);
+  return value;
 }
 
+List<String> _pluralOptions(dynamic item, List<dynamic> allNouns, Random random) {
+  final answer = (item['plural']?.toString() ?? '').trim();
+  final word = (item['word']?.toString() ?? '').trim();
+  final candidates = <String>{};
+  // Real patterns from B-amooz: -e, -en, -er, -s, umlaut + ending,
+  // umlaut alone, and no change. For nouns ending in -e, remove that -e
+  // before adding endings such as -n (Kette -> Ketten, Tomate -> Tomaten).
+  final base = word.endsWith('e') && word.length > 2 ? word.substring(0, word.length - 1) : word;
+  final umlautBase = _addUmlaut(base);
+  candidates.add('die $word'); // unchanged plural
+  for (final stem in <String>{base, umlautBase}) {
+    candidates.addAll([
+      'die ${stem}e', 'die ${stem}en', 'die ${stem}er',
+      'die ${stem}s', 'die ${stem}n',
+    ]);
+  }
+  if (umlautBase != base) candidates.add('die $umlautBase'); // umlaut only
+  // Add attested plural forms from the same semantic topic as realistic distractors.
+  for (final other in allNouns) {
+    if (other['id'] != item['id'] && other['category'] == item['category']) {
+      final value = other['plural']?.toString().trim() ?? '';
+      if (value.isNotEmpty) candidates.add(value);
+    }
+  }
+  candidates.remove(answer);
+  final wrong = candidates.where((v) => v.isNotEmpty).toList()..shuffle(random);
+  final result = <String>[answer, ...wrong.take(3)];
+  // Fallback to real plural forms from the full vocabulary if a topic is small.
+  if (result.length < 4) {
+    final global = allNouns.map((e) => e['plural']?.toString().trim() ?? '')
+        .where((v) => v.isNotEmpty && v != answer && !result.contains(v)).toList()..shuffle(random);
+    result.addAll(global.take(4 - result.length));
+  }
+  result.shuffle(random);
+  return result;
+}
 LessonQuestion _makeLessonQuestion(dynamic item, LessonQuestionType type, List<dynamic> allNouns, List<dynamic> allVerbs, Random random) {
   final isVerb = item is Map && item.containsKey('infinitive');
   String answer = '';
@@ -867,6 +904,16 @@ LessonQuestion _makeLessonQuestion(dynamic item, LessonQuestionType type, List<d
     final source = isVerb ? allVerbs : allNouns;
     final sameTopic = source.where((e) => e['category'] == item['category']).map((e) => e['meaning_fa']?.toString() ?? '');
     candidates = [...sameTopic, ...source.map((e) => e['meaning_fa']?.toString() ?? '')];
+  } else if (type == LessonQuestionType.sentenceMeaning) {
+    final examples = (item['examples'] as List?) ?? const [];
+    final example = examples.isNotEmpty && examples.first is Map ? examples.first : null;
+    prompt = example?['de']?.toString() ?? '';
+    answer = example?['fa']?.toString() ?? '';
+    instruction = 'معنی درست این جمله چیست؟';
+    final source = isVerb ? allVerbs : allNouns;
+    final sameTopic = source.expand((e) => ((e['examples'] as List?) ?? const []).whereType<Map>().map((x) => x['fa']?.toString() ?? '')).where((v) => v.isNotEmpty);
+    final allSentences = [...allNouns, ...allVerbs].expand((e) => ((e['examples'] as List?) ?? const []).whereType<Map>().map((x) => x['fa']?.toString() ?? '')).where((v) => v.isNotEmpty);
+    candidates = [...sameTopic, ...allSentences];
   } else {
     answer = item['infinitive']?.toString() ?? '';
     prompt = item['meaning_fa']?.toString() ?? '';
@@ -902,92 +949,163 @@ class _LearningLessonScreenState extends State<LearningLessonScreen> {
   List<LessonQuestion> questions = [];
   bool savingResult = false;
   bool successfulToday = false;
+  bool restoringProgress = true;
+  bool reviewOnly = false;
   late int completedPasses;
+  int currentStage = 1;
 
-  List<dynamic> get _lessonItems {
-    final result = <dynamic>[];
-    final count = max(widget.plan.nouns.length, widget.plan.verbs.length).toInt();
-    for (var i = 0; i < count; i++) {
-      if (i < widget.plan.nouns.length) result.add(widget.plan.nouns[i]);
-      if (i < widget.plan.verbs.length) result.add(widget.plan.verbs[i]);
-    }
-    return result;
+  String get _progressKey => 'lesson_progress_v2_${widget.plan.day}';
+
+  Future<void> _persistProgress() async {
+    if (widget.masteryMode) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(_progressKey, jsonEncode({
+        'phase': phase, 'learnIndex': learnIndex, 'questionIndex': questionIndex,
+        'score': score, 'currentStage': currentStage, 'selected': selected, 'reviewOnly': reviewOnly,
+        'questions': questions.map((q) => {
+          'prompt': q.prompt, 'instruction': q.instruction, 'answer': q.answer,
+          'options': q.options, 'type': q.type.name,
+        }).toList(),
+      }));
+    } catch (_) {}
   }
+
+  Future<void> _restoreProgress() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final raw = prefs.getString(_progressKey);
+      if (raw != null && raw.isNotEmpty) {
+        final data = jsonDecode(raw);
+        if (data is Map) {
+          final restoredQuestions = <LessonQuestion>[];
+          for (final item in (data['questions'] as List? ?? const [])) {
+            if (item is! Map) continue;
+            final typeName = item['type']?.toString() ?? 'nounMeaning';
+            final type = LessonQuestionType.values.firstWhere((e) => e.name == typeName, orElse: () => LessonQuestionType.nounMeaning);
+            restoredQuestions.add(LessonQuestion(
+              prompt: item['prompt']?.toString() ?? '',
+              instruction: item['instruction']?.toString() ?? '',
+              answer: item['answer']?.toString() ?? '',
+              options: (item['options'] as List? ?? const []).map((e) => e.toString()).toList(),
+              type: type,
+            ));
+          }
+          if (mounted) setState(() {
+            phase = data['phase']?.toString() ?? 'learn';
+            learnIndex = (data['learnIndex'] as num?)?.toInt() ?? 0;
+            questionIndex = (data['questionIndex'] as num?)?.toInt() ?? 0;
+            score = (data['score'] as num?)?.toInt() ?? 0;
+            currentStage = (data['currentStage'] as num?)?.toInt() ?? (completedPasses + 1);
+            selected = data['selected']?.toString();
+            reviewOnly = data['reviewOnly'] == true || completedPasses >= 3;
+            questions = restoredQuestions;
+            if (phase == 'quiz' && questions.isEmpty) phase = 'learn';
+            if (learnIndex >= _lessonItems.length) learnIndex = max(0, _lessonItems.length - 1);
+            if (questionIndex >= questions.length) questionIndex = max(0, questions.length - 1);
+          });
+        }
+      }
+    } catch (_) {}
+    if (mounted) setState(() => restoringProgress = false);
+  }
+
+  // Keep the lesson visually grouped: all nouns first, then all verbs.
+  List<dynamic> get _lessonItems => [...widget.plan.nouns, ...widget.plan.verbs];
 
   @override
   void initState() {
     super.initState();
     completedPasses = widget.successfulSessions;
+    reviewOnly = !widget.masteryMode && completedPasses >= 3;
+    currentStage = reviewOnly ? 1 : min(3, completedPasses + 1).toInt();
     if (widget.masteryMode) {
       phase = 'quiz';
+      restoringProgress = false;
       _prepareQuestions();
+    } else {
+      _restoreProgress();
     }
   }
 
   void _prepareQuestions() {
     final built = <LessonQuestion>[];
-    if (widget.masteryMode) {
-      final pool = <LessonQuestion>[];
-      for (final noun in widget.plan.nouns) {
-        pool.add(_makeLessonQuestion(noun, LessonQuestionType.nounMeaning, widget.allNouns, widget.allVerbs, random));
-        if ((noun['artikel']?.toString() ?? '').isNotEmpty) pool.add(_makeLessonQuestion(noun, LessonQuestionType.article, widget.allNouns, widget.allVerbs, random));
-        if ((noun['plural']?.toString() ?? '').isNotEmpty) pool.add(_makeLessonQuestion(noun, LessonQuestionType.plural, widget.allNouns, widget.allVerbs, random));
+    final nounMeaning = <LessonQuestion>[];
+    final articles = <LessonQuestion>[];
+    final plurals = <LessonQuestion>[];
+    final verbMeaning = <LessonQuestion>[];
+    final verbGerman = <LessonQuestion>[];
+    final sentences = <LessonQuestion>[];
+    for (final noun in widget.plan.nouns) {
+      nounMeaning.add(_makeLessonQuestion(noun, LessonQuestionType.nounMeaning, widget.allNouns, widget.allVerbs, random));
+      if ((noun['artikel']?.toString() ?? '').isNotEmpty) articles.add(_makeLessonQuestion(noun, LessonQuestionType.article, widget.allNouns, widget.allVerbs, random));
+      if ((noun['plural']?.toString() ?? '').isNotEmpty) plurals.add(_makeLessonQuestion(noun, LessonQuestionType.plural, widget.allNouns, widget.allVerbs, random));
+      final examples = (noun['examples'] as List?) ?? const [];
+      if (examples.isNotEmpty && examples.first is Map && (examples.first['de']?.toString() ?? '').isNotEmpty && (examples.first['fa']?.toString() ?? '').isNotEmpty) {
+        sentences.add(_makeLessonQuestion(noun, LessonQuestionType.sentenceMeaning, widget.allNouns, widget.allVerbs, random));
       }
-      for (final verb in widget.plan.verbs) {
-        pool.add(_makeLessonQuestion(verb, LessonQuestionType.verbMeaning, widget.allNouns, widget.allVerbs, random));
-        pool.add(_makeLessonQuestion(verb, LessonQuestionType.verbToGerman, widget.allNouns, widget.allVerbs, random));
-      }
-      pool.shuffle(random);
-      built.addAll(pool.take(min(30, pool.length).toInt()));
-    } else {
-      final easy = <LessonQuestion>[];
-      final medium = <LessonQuestion>[];
-      final hard = <LessonQuestion>[];
-      for (var i = 0; i < widget.plan.nouns.length; i++) {
-        final noun = widget.plan.nouns[i];
-        easy.add(_makeLessonQuestion(noun, LessonQuestionType.nounMeaning, widget.allNouns, widget.allVerbs, random));
-        final usePlural = widget.successfulSessions == 1 || (widget.successfulSessions >= 2 && i.isOdd);
-        final type = usePlural ? LessonQuestionType.plural : LessonQuestionType.article;
-        if (type == LessonQuestionType.article || (noun['plural']?.toString() ?? '').isNotEmpty) {
-          medium.add(_makeLessonQuestion(noun, type, widget.allNouns, widget.allVerbs, random));
-        }
-      }
-      for (final verb in widget.plan.verbs) {
-        easy.add(_makeLessonQuestion(verb, LessonQuestionType.verbMeaning, widget.allNouns, widget.allVerbs, random));
-        hard.add(_makeLessonQuestion(verb, LessonQuestionType.verbToGerman, widget.allNouns, widget.allVerbs, random));
-      }
-      easy.shuffle(random);
-      medium.shuffle(random);
-      hard.shuffle(random);
-      built.addAll(easy);
-      built.addAll(medium);
-      built.addAll(hard);
     }
+    for (final verb in widget.plan.verbs) {
+      verbMeaning.add(_makeLessonQuestion(verb, LessonQuestionType.verbMeaning, widget.allNouns, widget.allVerbs, random));
+      verbGerman.add(_makeLessonQuestion(verb, LessonQuestionType.verbToGerman, widget.allNouns, widget.allVerbs, random));
+      final examples = (verb['examples'] as List?) ?? const [];
+      if (examples.isNotEmpty && examples.first is Map && (examples.first['de']?.toString() ?? '').isNotEmpty && (examples.first['fa']?.toString() ?? '').isNotEmpty) {
+        sentences.add(_makeLessonQuestion(verb, LessonQuestionType.sentenceMeaning, widget.allNouns, widget.allVerbs, random));
+      }
+    }
+    // Every stage mixes every skill. Rotate/randomize items while preserving at least
+    // one question of each type whenever that type exists in the day's vocabulary.
+    final groups = [nounMeaning, articles, plurals, verbMeaning, verbGerman, sentences];
+    for (final group in groups) { group.shuffle(random); if (group.isNotEmpty) built.add(group.first); }
+    final remaining = groups.expand((g) => g.skip(g.isEmpty ? 0 : 1)).toList()..shuffle(random);
+    built.addAll(remaining.take(18));
+    built.shuffle(random);
     questions = built;
   }
 
-  void _startPractice() {
-    setState(() { phase = 'quiz'; _prepareQuestions(); questionIndex = 0; score = 0; selected = null; });
+  Future<void> _startPractice() async {
+    setState(() { phase = 'quiz'; currentStage = reviewOnly ? 1 : min(3, completedPasses + 1).toInt(); _prepareQuestions(); questionIndex = 0; score = 0; selected = null; });
+    await _persistProgress();
   }
 
-  void _nextQuestion() {
+  Future<void> _continueAfterResult() async {
+    if (reviewOnly || completedPasses >= 3) {
+      Navigator.pop(context);
+      return;
+    }
+    setState(() { phase = 'quiz'; currentStage = completedPasses + 1; questionIndex = 0; score = 0; selected = null; _prepareQuestions(); });
+    await _persistProgress();
+  }
+
+  Future<void> _reviewDayAgain() async {
+    setState(() {
+      reviewOnly = true; phase = 'learn'; learnIndex = 0; currentStage = 1;
+      questionIndex = 0; score = 0; selected = null; questions = [];
+    });
+    await _persistProgress();
+  }
+
+  Future<void> _nextQuestion() async {
     if (questionIndex + 1 >= questions.length) {
-      _finishSession();
+      await _finishSession();
       return;
     }
     setState(() { questionIndex++; selected = null; });
+    await _persistProgress();
   }
 
   Future<void> _finishSession() async {
     final passed = questions.isNotEmpty && score / questions.length >= .80;
     if (!widget.masteryMode) {
       setState(() { phase = 'result'; savingResult = true; });
-      final updatedCount = await widget.onSessionComplete(passed);
+      final updatedCount = reviewOnly ? completedPasses : await widget.onSessionComplete(passed);
       if (!mounted) return;
       setState(() { completedPasses = updatedCount; successfulToday = successfulToday || passed; savingResult = false; });
+      await _persistProgress();
     } else {
       setState(() { phase = 'result'; savingResult = false; });
     }
+    await _persistProgress();
   }
 
   Color _optionColor(String option, int index, LessonQuestion q) {
@@ -1003,6 +1121,7 @@ class _LearningLessonScreenState extends State<LearningLessonScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (restoringProgress) return const Scaffold(body: Center(child: CircularProgressIndicator()));
     if (phase == 'learn') {
       final items = _lessonItems;
       final item = items[learnIndex];
@@ -1027,7 +1146,7 @@ class _LearningLessonScreenState extends State<LearningLessonScreen> {
             const SizedBox(height: 10), Text('موضوع: ${item['category'] ?? ''}', style: const TextStyle(fontSize: 11, color: Colors.black38)),
           ]))),
           const Spacer(),
-          FilledButton(onPressed: () { if (learnIndex + 1 < items.length) { setState(() => learnIndex++); } else { _startPractice(); } }, child: Text(learnIndex + 1 < items.length ? 'واژه بعدی' : 'یادگیری تمام شد؛ شروع تمرین')),
+          FilledButton(onPressed: () async { if (learnIndex + 1 < items.length) { setState(() => learnIndex++); await _persistProgress(); } else { await _startPractice(); } }, child: Text(learnIndex + 1 < items.length ? 'واژه بعدی' : 'یادگیری تمام شد؛ شروع تمرین')),
         ])),
       ));
     }
@@ -1041,9 +1160,12 @@ class _LearningLessonScreenState extends State<LearningLessonScreen> {
           Icon(passed ? Icons.emoji_events_rounded : Icons.replay_circle_filled_rounded, size: 78, color: passed ? const Color(0xFFE5A52E) : kOrange),
           const SizedBox(height: 14), Text(passed ? 'آفرین! خیلی خوب بود 👏' : 'نیاز به تمرین بیشتر داری', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w900)),
           const SizedBox(height: 9), Text('امتیاز: $score از ${questions.length}', style: const TextStyle(fontSize: 18, color: kBlue, fontWeight: FontWeight.w800)),
-          if (!widget.masteryMode) ...[const SizedBox(height: 10), Text('جلسه‌های موفق این روز: ${min(nextCount, 3)} از ۳', style: const TextStyle(fontWeight: FontWeight.w800)), const SizedBox(height: 5), Text(nextCount >= 3 ? 'روز بعد باز شد؛ هر وقت خواستی می‌توانی این روز را تکرار کنی.' : successfulToday && nextCount < 3 ? 'امروز یک جلسه موفق ثبت شده؛ برای ثبت پیشرفت بعدی، فردا هم همین درس را تمرین کن.' : 'برای باز شدن روز بعد، ${3 - min(nextCount, 3)} جلسه موفق دیگر در روزهای جداگانه لازم است.', textAlign: TextAlign.center, style: const TextStyle(color: Colors.black54))],
+          if (!widget.masteryMode) ...[const SizedBox(height: 10), Text('مرحله‌های موفق: ${min(nextCount, 3)} از ۳', style: const TextStyle(fontWeight: FontWeight.w800)), const SizedBox(height: 5), Text(nextCount >= 3 ? 'هر سه آزمون را با موفقیت گذراندی؛ روز بعد باز شد.' : passed ? 'مرحله ${nextCount} از ۳ با موفقیت تمام شد. برای ادامه، مرحله بعد را شروع کن.' : 'برای عبور از این مرحله باید حداقل ۸۰٪ بگیری؛ می‌توانی همین مرحله را دوباره انجام بدهی.', textAlign: TextAlign.center, style: const TextStyle(color: Colors.black54))],
           const SizedBox(height: 24),
-          if (!widget.masteryMode) FilledButton(onPressed: () { setState(() { phase = 'learn'; learnIndex = 0; questionIndex = 0; score = 0; selected = null; }); }, child: const Text('تکرار همین روز')),
+          if (!widget.masteryMode) FilledButton(onPressed: () async { if (passed) { await _continueAfterResult(); } else { await _startPractice(); } }, child: Text(passed ? (reviewOnly || nextCount >= 3 ? 'پایان روز' : 'شروع مرحله ${nextCount + 1} از ۳') : 'تکرار همین مرحله')),
+          if (!widget.masteryMode && nextCount >= 3) ...[
+            const SizedBox(height: 8), OutlinedButton(onPressed: _reviewDayAgain, child: const Text('مرور دوباره این روز')),
+          ],
           const SizedBox(height: 8), OutlinedButton(onPressed: () => Navigator.pop(context), child: const Text('بازگشت')),
         ]))),
       ));
@@ -1054,19 +1176,21 @@ class _LearningLessonScreenState extends State<LearningLessonScreen> {
     final answered = selected != null;
     final articleQuestion = q.type == LessonQuestionType.article;
     return Directionality(textDirection: TextDirection.rtl, child: Scaffold(
-      appBar: AppBar(title: Text(widget.masteryMode ? 'چقدر بلدی؟' : 'تمرین روز ${widget.plan.day}')),
+      appBar: AppBar(title: Text(widget.masteryMode ? 'چقدر بلدی؟' : 'روز ${widget.plan.day} · مرحله $currentStage از ۳')),
       body: Padding(padding: const EdgeInsets.fromLTRB(18, 12, 18, 18), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        if (!widget.masteryMode) Row(children: [for (var i = 0; i < 3; i++) Expanded(child: Container(height: 6, margin: const EdgeInsets.symmetric(horizontal: 3), decoration: BoxDecoration(color: i < completedPasses ? kGreen : i == currentStage - 1 ? kBlue : Colors.black12, borderRadius: BorderRadius.circular(8))))]),
+        const SizedBox(height: 8),
         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Text('سؤال ${questionIndex + 1} از ${questions.length}', style: const TextStyle(fontWeight: FontWeight.w700)), Text('$score درست', style: const TextStyle(color: kGreen, fontWeight: FontWeight.w800))]),
         const SizedBox(height: 8), LinearProgressIndicator(value: (questionIndex + (answered ? 1 : 0)) / questions.length, minHeight: 7, borderRadius: BorderRadius.circular(9)),
         const Spacer(),
         Card(child: Padding(padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 26), child: Column(children: [
           Text(q.instruction, textAlign: TextAlign.center, style: const TextStyle(color: Colors.black54, fontWeight: FontWeight.w700)),
-          const SizedBox(height: 17), Text(q.prompt, textDirection: q.type == LessonQuestionType.verbToGerman ? TextDirection.rtl : TextDirection.ltr, textAlign: TextAlign.center, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: kNavy)),
+          const SizedBox(height: 17), Text(q.prompt, textDirection: TextDirection.ltr, textAlign: TextAlign.center, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w900, color: kNavy)),
         ]))),
         const SizedBox(height: 16),
         for (var i = 0; i < q.options.length; i++)
           Padding(padding: const EdgeInsets.only(bottom: 9), child: InkWell(
-            onTap: answered ? null : () => setState(() { selected = q.options[i]; if (selected == q.answer) score++; }),
+            onTap: answered ? null : () async { setState(() { selected = q.options[i]; if (selected == q.answer) score++; }); await _persistProgress(); },
             borderRadius: BorderRadius.circular(15),
             child: Container(padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14), constraints: const BoxConstraints(minHeight: 54), decoration: BoxDecoration(
               color: answered && q.options[i] == q.answer ? kGreen.withOpacity(.12) : answered && q.options[i] == selected ? kRed.withOpacity(.10) : _optionColor(q.options[i], i, q).withOpacity(articleQuestion ? .13 : .07),
@@ -1076,7 +1200,7 @@ class _LearningLessonScreenState extends State<LearningLessonScreen> {
           )),
         if (answered) ...[
           const SizedBox(height: 5), Text(selected == q.answer ? 'درست بود! 👏' : 'پاسخ درست: ${q.answer}', textAlign: TextAlign.center, style: TextStyle(fontWeight: FontWeight.w900, color: selected == q.answer ? kGreen : kRed)),
-          const SizedBox(height: 10), FilledButton(onPressed: _nextQuestion, child: Text(questionIndex + 1 == questions.length ? 'دیدن نتیجه' : 'سؤال بعدی')),
+          const SizedBox(height: 10), FilledButton(onPressed: () async { await _nextQuestion(); }, child: Text(questionIndex + 1 == questions.length ? 'دیدن نتیجه' : 'سؤال بعدی')),
         ],
         const Spacer(),
       ])),
