@@ -1104,8 +1104,9 @@ class LearningLessonScreen extends StatefulWidget {
   final List<dynamic> allVerbs;
   final int successfulSessions;
   final bool masteryMode;
+  final bool startInReview;
   final Future<int> Function(bool passed) onSessionComplete;
-  const LearningLessonScreen({super.key, required this.plan, required this.allNouns, required this.allVerbs, required this.successfulSessions, required this.onSessionComplete, this.masteryMode = false});
+  const LearningLessonScreen({super.key, required this.plan, required this.allNouns, required this.allVerbs, required this.successfulSessions, required this.onSessionComplete, this.masteryMode = false, this.startInReview = false});
   @override
   State<LearningLessonScreen> createState() => _LearningLessonScreenState();
 }
@@ -1131,7 +1132,9 @@ class _LearningLessonScreenState extends State<LearningLessonScreen> {
   String get _progressKey => 'lesson_progress_v2_${widget.plan.day}';
 
   Future<void> _persistProgress() async {
-    if (widget.masteryMode) return;
+    // Reviewing flashcards is a temporary view. Never overwrite the saved exam
+    // stage/result with review navigation or reset the learner's exam progress.
+    if (widget.masteryMode || reviewOnly) return;
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_progressKey, jsonEncode({
@@ -1172,8 +1175,18 @@ class _LearningLessonScreenState extends State<LearningLessonScreen> {
             score = (data['score'] as num?)?.toInt() ?? 0;
             currentStage = (data['currentStage'] as num?)?.toInt() ?? (completedPasses + 1);
             selected = data['selected']?.toString();
-            reviewOnly = data['reviewOnly'] == true || completedPasses >= 2;
-            questions = restoredQuestions;
+            // Older builds saved reviewOnly=true and overwrote the exam state.
+            // Ignore that stale flag for unfinished days so the learner can proceed
+            // to the next exam rather than being trapped in review mode.
+            final wasLegacyReview = data['reviewOnly'] == true;
+            reviewOnly = completedPasses >= 2;
+            if (wasLegacyReview && !reviewOnly) {
+              phase = 'learn';
+              learnIndex = 0;
+              questions = [];
+            } else {
+              questions = restoredQuestions;
+            }
             if (phase == 'quiz' && questions.isEmpty) phase = 'learn';
             lessonCardRevealed = false;
             if (learnIndex >= _lessonItems.length) learnIndex = max(0, _lessonItems.length - 1);
@@ -1194,7 +1207,13 @@ class _LearningLessonScreenState extends State<LearningLessonScreen> {
     completedPasses = widget.successfulSessions;
     reviewOnly = !widget.masteryMode && completedPasses >= 2;
     currentStage = reviewOnly ? 1 : min(2, completedPasses + 1).toInt();
-    if (widget.masteryMode) {
+    if (widget.startInReview) {
+      // Open a separate, temporary lesson route above the quiz route.
+      // Popping it restores the exact in-progress exam state underneath.
+      phase = 'learn';
+      reviewOnly = true;
+      restoringProgress = false;
+    } else if (widget.masteryMode) {
       phase = 'quiz';
       restoringProgress = false;
       _prepareQuestions();
@@ -1259,7 +1278,11 @@ class _LearningLessonScreenState extends State<LearningLessonScreen> {
   }
 
   Future<void> _startPractice() async {
-    setState(() { phase = 'quiz'; currentStage = reviewOnly ? 1 : min(2, completedPasses + 1).toInt(); _prepareQuestions(); questionIndex = 0; score = 0; selected = null; });
+    if (reviewOnly) {
+      Navigator.pop(context);
+      return;
+    }
+    setState(() { phase = 'quiz'; currentStage = min(2, completedPasses + 1).toInt(); _prepareQuestions(); questionIndex = 0; score = 0; selected = null; });
     await _persistProgress();
   }
 
@@ -1274,10 +1297,37 @@ class _LearningLessonScreenState extends State<LearningLessonScreen> {
 
   Future<void> _reviewDayAgain() async {
     setState(() {
-      reviewOnly = true; phase = 'learn'; learnIndex = 0; currentStage = 1; lessonCardRevealed = false;
-      questionIndex = 0; score = 0; selected = null; questions = [];
+      reviewOnly = true;
+      phase = 'learn';
+      learnIndex = 0;
+      lessonCardRevealed = false;
     });
-    await _persistProgress();
+  }
+
+  Future<void> _openLessonDuringQuiz() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => LearningLessonScreen(
+          plan: widget.plan,
+          allNouns: widget.allNouns,
+          allVerbs: widget.allVerbs,
+          successfulSessions: completedPasses,
+          onSessionComplete: widget.onSessionComplete,
+          startInReview: true,
+        ),
+      ),
+    );
+    // This screen's quiz state was never changed; redraw it when the lesson closes.
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _finishLessonAndContinue() async {
+    if (reviewOnly) {
+      Navigator.pop(context);
+      return;
+    }
+    await _startPractice();
   }
 
   String _normalizeLessonAnswer(String value) => value.trim().toLowerCase()
@@ -1386,7 +1436,13 @@ class _LearningLessonScreenState extends State<LearningLessonScreen> {
             } else {
               await _startPractice();
             }
-          }, child: Text(!lessonCardRevealed ? 'نمایش پاسخ' : (learnIndex + 1 < items.length ? 'فلش‌کارت بعدی' : 'پایان درس؛ شروع آزمون'))),
+          }, child: Text(!lessonCardRevealed ? 'نمایش پاسخ' : (learnIndex + 1 < items.length ? 'فلش‌کارت بعدی' : (reviewOnly ? 'پایان مرور' : 'پایان درس؛ شروع آزمون')))),
+          const SizedBox(height: 10),
+          OutlinedButton.icon(
+            onPressed: _finishLessonAndContinue,
+            icon: Icon(reviewOnly ? Icons.check_circle_outline : Icons.skip_next_rounded),
+            label: Text(reviewOnly ? 'اتمام مرور و بازگشت' : 'اتمام آموزش و رفتن به آزمون'),
+          ),
         ])),
       ));
     }
@@ -1422,7 +1478,17 @@ class _LearningLessonScreenState extends State<LearningLessonScreen> {
     final articleQuestion = q.type == LessonQuestionType.article;
     final typedQuestion = q.type == LessonQuestionType.nounPluralTyped;
     return Directionality(textDirection: TextDirection.rtl, child: Scaffold(
-      appBar: AppBar(title: Text(widget.masteryMode ? 'چقدر بلدی؟' : 'روز ${widget.plan.day} · آزمون $currentStage از ۲')),
+      appBar: AppBar(
+        title: Text(widget.masteryMode ? 'چقدر بلدی؟' : 'روز ${widget.plan.day} · آزمون $currentStage از ۲'),
+        actions: [
+          if (!widget.masteryMode)
+            IconButton(
+              tooltip: 'مرور فلش‌کارت‌های درس',
+              onPressed: _openLessonDuringQuiz,
+              icon: const Icon(Icons.menu_book_rounded),
+            ),
+        ],
+      ),
       body: Padding(padding: const EdgeInsets.fromLTRB(18, 12, 18, 18), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         if (!widget.masteryMode) Row(children: [for (var i = 0; i < 2; i++) Expanded(child: Container(height: 6, margin: const EdgeInsets.symmetric(horizontal: 3), decoration: BoxDecoration(color: i < completedPasses ? kGreen : i == currentStage - 1 ? kBlue : Colors.black12, borderRadius: BorderRadius.circular(8))))]),
         const SizedBox(height: 8),
