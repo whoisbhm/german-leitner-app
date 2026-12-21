@@ -1,30 +1,83 @@
 import 'dart:convert';
 import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const GermanLeitnerApp());
 }
+
+const Color kBlue = Color(0xFF2457C5);
+const Color kNavy = Color(0xFF172B4D);
+const Color kGreen = Color(0xFF23845B);
+const Color kOrange = Color(0xFFE58A27);
+const Color kRed = Color(0xFFC94B55);
+const Color kBackground = Color(0xFFF5F7FB);
 
 class GermanLeitnerApp extends StatelessWidget {
   const GermanLeitnerApp({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final scheme = ColorScheme.fromSeed(
+      seedColor: kBlue,
+      brightness: Brightness.light,
+    );
+
     return MaterialApp(
       title: 'لایتنر آلمانی A1–A2',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF1565C0),
-          brightness: Brightness.light,
-        ),
         useMaterial3: true,
+        colorScheme: scheme,
+        scaffoldBackgroundColor: kBackground,
+        fontFamily: null,
+        appBarTheme: const AppBarTheme(
+          backgroundColor: kBackground,
+          foregroundColor: kNavy,
+          elevation: 0,
+          centerTitle: true,
+          titleTextStyle: TextStyle(
+            color: kNavy,
+            fontSize: 19,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
         cardTheme: CardThemeData(
-          elevation: 2,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+          color: Colors.white,
+          elevation: 0,
+          margin: EdgeInsets.zero,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(22),
+            side: BorderSide(color: Colors.black.withOpacity(0.045)),
+          ),
+        ),
+        filledButtonTheme: FilledButtonThemeData(
+          style: FilledButton.styleFrom(
+            minimumSize: const Size(0, 48),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(15),
+            ),
+            textStyle: const TextStyle(fontWeight: FontWeight.w700),
+          ),
+        ),
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            elevation: 0,
+            minimumSize: const Size(0, 48),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(15),
+            ),
+            textStyle: const TextStyle(fontWeight: FontWeight.w700),
+          ),
+        ),
+        chipTheme: scheme.chipTheme.copyWith(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
         ),
       ),
       home: const HomeScreen(),
@@ -35,14 +88,116 @@ class GermanLeitnerApp extends StatelessWidget {
 Color artikelColor(String artikel) {
   switch (artikel.toLowerCase()) {
     case 'der':
-      return const Color(0xFF1565C0); // آبی
+      return const Color(0xFF2875D0);
     case 'die':
-      return const Color(0xFFC62828); // قرمز
+      return const Color(0xFFD64C59);
     case 'das':
-      return const Color(0xFF2E7D32); // سبز
+      return const Color(0xFF26966A);
     default:
-      return const Color(0xFF455A64);
+      return const Color(0xFF64748B);
   }
+}
+
+/// Adaptive vocabulary schedule: review on approximately day 0, 1, 2, 4,
+/// 7, 10, 14, 18 and 20 when the learner recalls successfully.
+/// The intervals are a practical starting schedule, not a universal optimum.
+const List<int> kLearningGapsDays = [0, 1, 1, 2, 3, 3, 4, 4, 2];
+const List<int> kMaintenanceGapsDays = [30, 60, 120, 180];
+const int kAgainDelayMinutes = 10;
+const int kDailyNewVerbLimit = 10;
+const int kDailyNewNounLimit = 15;
+
+class SrsCard {
+  int stage;
+  int dueAtMs;
+  int firstSeenAtMs;
+  int lastReviewedAtMs;
+  int repetitions;
+  int lapses;
+  int hardCount;
+  bool graduated;
+  int maintenanceStep;
+
+  SrsCard({
+    this.stage = 0,
+    this.dueAtMs = 0,
+    this.firstSeenAtMs = 0,
+    this.lastReviewedAtMs = 0,
+    this.repetitions = 0,
+    this.lapses = 0,
+    this.hardCount = 0,
+    this.graduated = false,
+    this.maintenanceStep = 0,
+  });
+
+  factory SrsCard.fromJson(dynamic value) {
+    final map = value is Map ? value : const <String, dynamic>{};
+    int number(String key, [int fallback = 0]) {
+      final raw = map[key];
+      return raw is num ? raw.toInt() : fallback;
+    }
+
+    return SrsCard(
+      stage: number('stage').clamp(0, 8).toInt(),
+      dueAtMs: number('dueAtMs'),
+      firstSeenAtMs: number('firstSeenAtMs'),
+      lastReviewedAtMs: number('lastReviewedAtMs'),
+      repetitions: number('repetitions'),
+      lapses: number('lapses'),
+      hardCount: number('hardCount'),
+      graduated: map['graduated'] == true,
+      maintenanceStep: number('maintenanceStep').clamp(0, 3).toInt(),
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        'stage': stage,
+        'dueAtMs': dueAtMs,
+        'firstSeenAtMs': firstSeenAtMs,
+        'lastReviewedAtMs': lastReviewedAtMs,
+        'repetitions': repetitions,
+        'lapses': lapses,
+        'hardCount': hardCount,
+        'graduated': graduated,
+        'maintenanceStep': maintenanceStep,
+      };
+}
+
+enum ReviewRating { again, hard, good }
+
+bool _isItemDue(String id, Map<String, SrsCard> cards) {
+  final card = cards[id];
+  if (card == null || card.dueAtMs <= 0) return true;
+  return card.dueAtMs <= DateTime.now().millisecondsSinceEpoch;
+}
+
+String _itemId(dynamic item) => (item as Map<String, dynamic>)['id'].toString();
+
+int _localDayStartMs([DateTime? value]) {
+  final date = value ?? DateTime.now();
+  return DateTime(date.year, date.month, date.day).millisecondsSinceEpoch;
+}
+
+int _newWordsStartedToday(Map<String, SrsCard> cards, {required bool verbs}) {
+  final dayStart = _localDayStartMs();
+  final nextDay = dayStart + const Duration(days: 1).inMilliseconds;
+  return cards.entries.where((entry) {
+    final isVerb = entry.key.startsWith('v');
+    final isToday = entry.value.firstSeenAtMs >= dayStart &&
+        entry.value.firstSeenAtMs < nextDay;
+    return isToday && isVerb == verbs;
+  }).length;
+}
+
+int _remainingNewSlots(Map<String, SrsCard> cards, {required bool verbs}) {
+  final limit = verbs ? kDailyNewVerbLimit : kDailyNewNounLimit;
+  return max(0, limit - _newWordsStartedToday(cards, verbs: verbs)).toInt();
+}
+
+String _stageLabel(SrsCard? card) {
+  if (card == null || card.firstSeenAtMs == 0) return 'واژه جدید';
+  if (card.graduated) return 'تثبیت‌شده';
+  return 'مرحله ${card.stage + 1} از ۹';
 }
 
 class HomeScreen extends StatefulWidget {
@@ -55,9 +210,9 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   List<dynamic> verbs = [];
   List<dynamic> nouns = [];
-  Map<String, int> boxes = {};
-  Map<String, int> lastReviewedMs = {};
+  Map<String, SrsCard> srsCards = {};
   bool loading = true;
+  String? loadError;
 
   @override
   void initState() {
@@ -66,237 +221,445 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _loadData() async {
-    final jsonStr = await rootBundle.loadString('assets/data/vocab.json');
-    final data = jsonDecode(jsonStr);
-    final prefs = await SharedPreferences.getInstance();
+    try {
+      final jsonStr = await rootBundle.loadString('assets/data/vocab.json');
+      final decoded = jsonDecode(jsonStr);
+      if (decoded is! Map<String, dynamic>) {
+        throw const FormatException('ریشه فایل واژگان باید یک آبجکت JSON باشد.');
+      }
 
-    final savedBoxes = prefs.getString('leitner_boxes');
-    final savedTimes = prefs.getString('leitner_times');
+      final loadedVerbs = (decoded['verbs'] as List?) ?? [];
+      final loadedNouns = (decoded['nouns'] as List?) ?? [];
+      final allItems = [...loadedVerbs, ...loadedNouns];
+      final prefs = await SharedPreferences.getInstance();
+      final savedSrs = prefs.getString('srs_cards_v2');
+      final Map<String, SrsCard> parsedCards = {};
 
-    Map<String, int> parsedBoxes = {};
-    Map<String, int> parsedTimes = {};
+      if (savedSrs != null && savedSrs.isNotEmpty) {
+        try {
+          final raw = jsonDecode(savedSrs);
+          if (raw is Map) {
+            raw.forEach((key, value) {
+              parsedCards[key.toString()] = SrsCard.fromJson(value);
+            });
+          }
+        } catch (_) {
+          // A damaged saved progress blob should not prevent the app opening.
+        }
+      } else {
+        // One-time migration from the previous Leitner progress format.
+        // Existing reviews and their due dates are retained as closely as possible.
+        Map<String, int> parseLegacy(String? value) {
+          if (value == null || value.isEmpty) return {};
+          try {
+            final raw = jsonDecode(value);
+            if (raw is! Map) return {};
+            return raw.map((key, val) => MapEntry(
+                  key.toString(),
+                  val is num ? val.toInt() : 0,
+                ));
+          } catch (_) {
+            return {};
+          }
+        }
 
-    if (savedBoxes != null) {
-      final raw = jsonDecode(savedBoxes) as Map<String, dynamic>;
-      raw.forEach((k, v) => parsedBoxes[k] = (v as num).toInt());
+        final oldBoxes = parseLegacy(prefs.getString('leitner_boxes'));
+        final oldTimes = parseLegacy(prefs.getString('leitner_times'));
+        const oldIntervalsHours = <int, int>{
+          1: 0,
+          2: 24,
+          3: 72,
+          4: 168,
+          5: 336,
+        };
+        const oldToNewStage = <int, int>{
+          1: 0,
+          2: 1,
+          3: 3,
+          4: 5,
+          5: 7,
+        };
+
+        for (final item in allItems) {
+          final id = item['id']?.toString() ?? '';
+          final oldBox = oldBoxes[id];
+          final last = oldTimes[id];
+          if (id.isEmpty || oldBox == null || last == null) continue;
+          final validBox = oldBox.clamp(1, 5).toInt();
+          final oldDelay =
+              (oldIntervalsHours[validBox] ?? 0) * Duration(hours: 1).inMilliseconds;
+          parsedCards[id] = SrsCard(
+            stage: oldToNewStage[validBox] ?? 0,
+            dueAtMs: last + oldDelay,
+            firstSeenAtMs: last,
+            lastReviewedAtMs: last,
+            repetitions: validBox - 1,
+          );
+        }
+        if (parsedCards.isNotEmpty) {
+          await prefs.setString(
+            'srs_cards_v2',
+            jsonEncode(parsedCards.map((key, value) =>
+                MapEntry(key, value.toJson()))),
+          );
+        }
+      }
+
+      if (!mounted) return;
+      setState(() {
+        verbs = loadedVerbs;
+        nouns = loadedNouns;
+        srsCards = parsedCards;
+        loading = false;
+        loadError = null;
+      });
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        loading = false;
+        loadError = error.toString();
+      });
     }
-    if (savedTimes != null) {
-      final raw = jsonDecode(savedTimes) as Map<String, dynamic>;
-      raw.forEach((k, v) => parsedTimes[k] = (v as num).toInt());
-    }
-
-    setState(() {
-      verbs = data['verbs'] ?? [];
-      nouns = data['nouns'] ?? [];
-      boxes = parsedBoxes;
-      lastReviewedMs = parsedTimes;
-      loading = false;
-    });
   }
 
-  Future<void> _updateBox(String id, bool knewIt) async {
-    final current = boxes[id] ?? 1;
-    final next = knewIt ? (current < 5 ? current + 1 : 5) : 1;
+  Future<void> _reviewCard(String id, ReviewRating rating) async {
     final now = DateTime.now().millisecondsSinceEpoch;
+    final card = srsCards[id] ?? SrsCard();
+    card.firstSeenAtMs = card.firstSeenAtMs == 0 ? now : card.firstSeenAtMs;
+    card.lastReviewedAtMs = now;
 
-    setState(() {
-      boxes[id] = next;
-      lastReviewedMs[id] = now;
-    });
+    switch (rating) {
+      case ReviewRating.again:
+        card.lapses++;
+        card.stage = max(0, card.stage - 1).toInt();
+        card.graduated = false;
+        card.maintenanceStep = 0;
+        card.dueAtMs = now +
+            const Duration(minutes: kAgainDelayMinutes).inMilliseconds;
+        break;
+      case ReviewRating.hard:
+        card.hardCount++;
+        if (card.graduated) {
+          card.dueAtMs = now + const Duration(days: 7).inMilliseconds;
+        } else {
+          final nextStage = min(card.stage + 1, kLearningGapsDays.length - 1).toInt();
+          final normalGap = kLearningGapsDays[nextStage];
+          final shorterGap = max(1, (normalGap / 2).ceil()).toInt();
+          card.dueAtMs = now +
+              Duration(days: shorterGap).inMilliseconds;
+        }
+        break;
+      case ReviewRating.good:
+        card.repetitions++;
+        if (card.graduated) {
+          card.maintenanceStep =
+              min(card.maintenanceStep + 1, kMaintenanceGapsDays.length - 1).toInt();
+          card.dueAtMs = now +
+              Duration(days: kMaintenanceGapsDays[card.maintenanceStep])
+                  .inMilliseconds;
+        } else if (card.stage < kLearningGapsDays.length - 1) {
+          card.stage++;
+          final gap = kLearningGapsDays[card.stage];
+          card.dueAtMs = now + Duration(days: gap).inMilliseconds;
+        } else {
+          card.graduated = true;
+          card.maintenanceStep = 0;
+          card.dueAtMs =
+              now + Duration(days: kMaintenanceGapsDays[0]).inMilliseconds;
+        }
+        break;
+    }
 
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('leitner_boxes', jsonEncode(boxes));
-    await prefs.setString('leitner_times', jsonEncode(lastReviewedMs));
+    if (!mounted) return;
+    setState(() => srsCards[id] = card);
+
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString(
+        'srs_cards_v2',
+        jsonEncode(srsCards.map((key, value) =>
+            MapEntry(key, value.toJson()))),
+      );
+    } catch (_) {
+      // Keep the active session usable if the device cannot save preferences.
+    }
   }
 
-  bool _isDue(String id) {
-    final box = boxes[id] ?? 1;
-    final last = lastReviewedMs[id];
-    if (last == null) return true;
-    const intervalsHours = {1: 0, 2: 24, 3: 72, 4: 168, 5: 336};
-    final neededMs = (intervalsHours[box] ?? 0) * 3600 * 1000;
-    return (DateTime.now().millisecondsSinceEpoch - last) >= neededMs;
+  int _dueCount(List<dynamic> items) {
+    final reviewedDue = items.where((item) {
+      final id = item['id']?.toString() ?? '';
+      return id.isNotEmpty &&
+          srsCards.containsKey(id) &&
+          _isItemDue(id, srsCards);
+    }).length;
+    final unseen = items.where((item) {
+      final id = item['id']?.toString() ?? '';
+      return id.isNotEmpty && !srsCards.containsKey(id);
+    }).length;
+    final isVerbList = items.isNotEmpty &&
+        items.first is Map &&
+        (items.first as Map).containsKey('infinitive');
+    final newSlots = _remainingNewSlots(srsCards, verbs: isVerbList);
+    return reviewedDue + min(unseen, newSlots).toInt();
+  }
+
+  void _openCategory(String title, List<dynamic> items, bool isVerb) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => CategoryScreen(
+          title: title,
+          items: items,
+          isVerb: isVerb,
+          srsCards: srsCards,
+          onReview: _reviewCard,
+        ),
+      ),
+    ).then((_) {
+      if (mounted) setState(() {});
+    });
+  }
+
+  void _openQuiz(String title, List<dynamic> items, QuizMode mode) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => QuizScreen(title: title, items: items, mode: mode),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     if (loading) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      return const Scaffold(
+        body: Center(child: CircularProgressIndicator()),
+      );
     }
 
-    final dueVerbs = verbs.where((e) => _isDue(e['id'] as String)).length;
-    final dueNouns = nouns.where((e) => _isDue(e['id'] as String)).length;
+    if (loadError != null) {
+      return Directionality(
+        textDirection: TextDirection.rtl,
+        child: Scaffold(
+          appBar: AppBar(title: const Text('لایتنر آلمانی')),
+          body: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.error_outline_rounded,
+                      color: kRed, size: 54),
+                  const SizedBox(height: 12),
+                  const Text(
+                    'بارگذاری واژگان انجام نشد',
+                    style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(loadError!, textAlign: TextAlign.center),
+                  const SizedBox(height: 18),
+                  FilledButton.icon(
+                    onPressed: () {
+                      setState(() {
+                        loading = true;
+                        loadError = null;
+                      });
+                      _loadData();
+                    },
+                    icon: const Icon(Icons.refresh_rounded),
+                    label: const Text('تلاش دوباره'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
+    final dueVerbs = _dueCount(verbs);
+    final dueNouns = _dueCount(nouns);
+    final totalDue = dueVerbs + dueNouns;
+    final total = verbs.length + nouns.length;
 
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('لایتنر آلمانی A1–A2', style: TextStyle(fontWeight: FontWeight.bold)),
-          centerTitle: true,
+          title: const Text('لایتنر آلمانی A1–A2'),
+          actions: [
+            IconButton(
+              tooltip: 'بازخوانی اطلاعات',
+              onPressed: _loadData,
+              icon: const Icon(Icons.refresh_rounded),
+            ),
+            const SizedBox(width: 4),
+          ],
         ),
         body: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 28),
           children: [
-            // هدر خوش‌آمد و آمار سریع
-            Container(
-              padding: const EdgeInsets.all(20),
-              decoration: BoxDecoration(
-                gradient: const LinearGradient(
-                  colors: [Color(0xFF1565C0), Color(0xFF42A5F5)],
-                  begin: Alignment.topRight,
-                  end: Alignment.bottomLeft,
-                ),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'مرور روزانه جعبه لایتنر',
-                    style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'آماده مرور: $dueVerbs فعل  •  $dueNouns کلمه',
-                    style: const TextStyle(color: Colors.white70, fontSize: 15),
-                  ),
-                ],
+            _WelcomePanel(
+              dueCount: totalDue,
+              totalCount: total,
+              masteredCount: srsCards.values.where((card) => card.graduated).length,
+              onTap: () => _openCategory(
+                'مرور همه واژگان',
+                [...verbs, ...nouns],
+                false,
               ),
             ),
-            const SizedBox(height: 20),
-
-            _SectionCard(
-              title: 'افعال (Verben)',
-              subtitle: '${verbs.length} فعل • Partizip II + ۲ مثال + کوییز',
-              badge: '$dueVerbs آماده مرور',
-              icon: Icons.bolt_rounded,
-              color: const Color(0xFF1565C0),
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => CategoryScreen(
-                    title: 'دسته‌بندی افعال',
-                    items: verbs,
-                    isVerb: true,
-                    boxes: boxes,
-                    lastReviewedMs: lastReviewedMs,
-                    onUpdateBox: _updateBox,
+            const SizedBox(height: 18),
+            Row(
+              children: [
+                Expanded(
+                  child: _MiniStat(
+                    icon: Icons.bolt_rounded,
+                    label: 'افعال',
+                    value: '${verbs.length}',
+                    color: kBlue,
                   ),
                 ),
-              ),
-            ),
-            const SizedBox(height: 14),
-
-            _SectionCard(
-              title: 'کلمات و اسامی (Nomen)',
-              subtitle: '${nouns.length} کلمه • آرتیکل، جمع، کوییز و تصویر',
-              badge: '$dueNouns آماده مرور',
-              icon: Icons.menu_book_rounded,
-              color: const Color(0xFF2E7D32),
-              onTap: () => Navigator.push(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => CategoryScreen(
-                    title: 'دسته‌بندی کلمات',
-                    items: nouns,
-                    isVerb: false,
-                    boxes: boxes,
-                    lastReviewedMs: lastReviewedMs,
-                    onUpdateBox: _updateBox,
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _MiniStat(
+                    icon: Icons.menu_book_rounded,
+                    label: 'اسامی و کلمات',
+                    value: '${nouns.length}',
+                    color: kGreen,
                   ),
                 ),
-              ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _MiniStat(
+                    icon: Icons.pending_actions_rounded,
+                    label: 'مرور امروز',
+                    value: '$totalDue',
+                    color: kOrange,
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 24),
-
-            const Text(
-              'بخش تمرین و آزمون (Quiz)',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            const _SectionHeading(
+              title: 'یادگیری واژگان',
+              subtitle: 'مرور فاصله‌دار؛ روزانه ۵ فعل و ۵ اسم جدید',
             ),
             const SizedBox(height: 12),
-
-            Row(
+            _MainCategoryCard(
+              title: 'افعال آلمانی',
+              subtitle: 'صرف، Partizip II و مثال‌های کاربردی',
+              count: '${verbs.length} فعل',
+              due: dueVerbs,
+              icon: Icons.bolt_rounded,
+              color: kBlue,
+              onTap: () => _openCategory('دسته‌بندی افعال', verbs, true),
+            ),
+            const SizedBox(height: 12),
+            _MainCategoryCard(
+              title: 'اسامی و کلمات',
+              subtitle: 'آرتیکل، جمع و معنی فارسی',
+              count: '${nouns.length} کلمه',
+              due: dueNouns,
+              icon: Icons.auto_stories_rounded,
+              color: kGreen,
+              onTap: () => _openCategory('دسته‌بندی کلمات', nouns, false),
+            ),
+            const SizedBox(height: 24),
+            const _SectionHeading(
+              title: 'تمرین و آزمون',
+              subtitle: 'دانسته‌هایت را با آزمون‌های کوتاه بسنج',
+            ),
+            const SizedBox(height: 12),
+            GridView.count(
+              crossAxisCount: 2,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              crossAxisSpacing: 12,
+              mainAxisSpacing: 12,
+              childAspectRatio: 1.18,
               children: [
-                Expanded(
-                  child: _QuizShortcutCard(
-                    title: 'آزمون آرتیکل',
-                    subtitle: 'der / die / das',
-                    icon: Icons.palette_outlined,
-                    color: const Color(0xFFC62828),
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => QuizScreen(
-                          title: 'آزمون انتخاب آرتیکل',
-                          items: nouns,
-                          mode: QuizMode.nounArtikel,
-                        ),
-                      ),
-                    ),
+                _QuizTile(
+                  title: 'آزمون آرتیکل',
+                  subtitle: 'der / die / das',
+                  icon: Icons.palette_outlined,
+                  color: kRed,
+                  onTap: () => _openQuiz(
+                    'آزمون انتخاب آرتیکل',
+                    nouns.where((e) =>
+                        (e['artikel'] as String? ?? '').isNotEmpty).toList(),
+                    QuizMode.nounArtikel,
                   ),
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: _QuizShortcutCard(
-                    title: 'آزمون جمع',
-                    subtitle: 'Plural Form',
-                    icon: Icons.format_list_numbered_rounded,
-                    color: const Color(0xFF6A1B9A),
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => QuizScreen(
-                          title: 'آزمون شکل جمع اسامی',
-                          items: nouns.where((e) => (e['plural'] as String? ?? '').isNotEmpty).toList(),
-                          mode: QuizMode.nounPlural,
-                        ),
-                      ),
-                    ),
+                _QuizTile(
+                  title: 'آزمون جمع',
+                  subtitle: 'Plural Form',
+                  icon: Icons.format_list_numbered_rounded,
+                  color: const Color(0xFF8255B5),
+                  onTap: () => _openQuiz(
+                    'آزمون شکل جمع اسامی',
+                    nouns.where((e) =>
+                        (e['plural'] as String? ?? '').isNotEmpty).toList(),
+                    QuizMode.nounPlural,
+                  ),
+                ),
+                _QuizTile(
+                  title: 'معنی اسم',
+                  subtitle: 'آلمانی به فارسی',
+                  icon: Icons.translate_rounded,
+                  color: const Color(0xFF6D7FB8),
+                  onTap: () => _openQuiz(
+                    'آزمون معنی اسامی',
+                    nouns.where((e) =>
+                        (e['meaning_fa'] as String? ?? '').isNotEmpty).toList(),
+                    QuizMode.nounDeToFa,
+                  ),
+                ),
+                _QuizTile(
+                  title: 'معنی فعل',
+                  subtitle: 'آلمانی به فارسی',
+                  icon: Icons.translate_rounded,
+                  color: const Color(0xFF078A96),
+                  onTap: () => _openQuiz(
+                    'آزمون ترجمه افعال',
+                    verbs,
+                    QuizMode.verbDeToFa,
+                  ),
+                ),
+                _QuizTile(
+                  title: 'انتخاب فعل',
+                  subtitle: 'فارسی به آلمانی',
+                  icon: Icons.psychology_alt_outlined,
+                  color: kOrange,
+                  onTap: () => _openQuiz(
+                    'پیدا کردن فعل درست',
+                    verbs,
+                    QuizMode.verbFaToDe,
+                  ),
+                ),
+                _QuizTile(
+                  title: 'آزمون Partizip II',
+                  subtitle: 'شکل سوم فعل',
+                  icon: Icons.history_edu_rounded,
+                  color: const Color(0xFF5968A8),
+                  onTap: () => _openQuiz(
+                    'آزمون Partizip II',
+                    verbs.where((e) =>
+                        (e['partizip2'] as String? ?? '').isNotEmpty).toList(),
+                    QuizMode.verbPartizip,
                   ),
                 ),
               ],
             ),
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                Expanded(
-                  child: _QuizShortcutCard(
-                    title: 'معنی فعل',
-                    subtitle: 'آلمانی ← فارسی',
-                    icon: Icons.translate_rounded,
-                    color: const Color(0xFF00838F),
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => QuizScreen(
-                          title: 'آزمون ترجمه افعال',
-                          items: verbs,
-                          mode: QuizMode.verbDeToFa,
-                        ),
-                      ),
-                    ),
-                  ),
+            const SizedBox(height: 18),
+            const Center(
+              child: Text(
+                'قدم‌های کوچک، پیشرفت بزرگ 🇩🇪',
+                style: TextStyle(
+                  color: Color(0xFF8993A4),
+                  fontWeight: FontWeight.w600,
                 ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: _QuizShortcutCard(
-                    title: 'انتخاب فعل',
-                    subtitle: 'فارسی ← آلمانی',
-                    icon: Icons.quiz_outlined,
-                    color: const Color(0xFFEF6C00),
-                    onTap: () => Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => QuizScreen(
-                          title: 'پیدا کردن فعل درست',
-                          items: verbs,
-                          mode: QuizMode.verbFaToDe,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+              ),
             ),
           ],
         ),
@@ -305,18 +668,193 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
-class _SectionCard extends StatelessWidget {
+class _WelcomePanel extends StatelessWidget {
+  final int dueCount;
+  final int totalCount;
+  final int masteredCount;
+  final VoidCallback onTap;
+
+  const _WelcomePanel({
+    required this.dueCount,
+    required this.totalCount,
+    required this.masteredCount,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [Color(0xFF173B83), Color(0xFF3479D7), Color(0xFF5B9BE8)],
+          begin: Alignment.topRight,
+          end: Alignment.bottomLeft,
+        ),
+        borderRadius: BorderRadius.circular(26),
+        boxShadow: [
+          BoxShadow(
+            color: kBlue.withOpacity(0.18),
+            blurRadius: 22,
+            offset: const Offset(0, 10),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'وقتشه آلمانیت رو قوی‌تر کنی!',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 19,
+                    height: 1.5,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+              ),
+              Icon(Icons.auto_awesome_rounded,
+                  color: Color(0xFFFFD66B), size: 30),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            '$dueCount واژه برای مرور امروز آماده است',
+            style: const TextStyle(color: Colors.white70, fontSize: 14),
+          ),
+          const SizedBox(height: 18),
+          Row(
+            children: [
+              Expanded(
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(20),
+                  child: LinearProgressIndicator(
+                    value: totalCount == 0
+                        ? 0
+                        : masteredCount.clamp(0, totalCount) / totalCount,
+                    minHeight: 7,
+                    backgroundColor: Colors.white24,
+                    valueColor:
+                        const AlwaysStoppedAnimation<Color>(Color(0xFFFFD66B)),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              Text(
+                '$masteredCount از $totalCount تثبیت‌شده',
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                  fontSize: 12,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              onPressed: onTap,
+              style: TextButton.styleFrom(
+                foregroundColor: Colors.white,
+                backgroundColor: Colors.white.withOpacity(0.16),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              ),
+              icon: const Icon(Icons.play_arrow_rounded),
+              label: const Text('شروع یادگیری'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MiniStat extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final String value;
+  final Color color;
+
+  const _MiniStat({
+    required this.icon,
+    required this.label,
+    required this.value,
+    required this.color,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 8),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(18),
+        border: Border.all(color: Colors.black.withOpacity(0.045)),
+      ),
+      child: Column(
+        children: [
+          Icon(icon, color: color, size: 21),
+          const SizedBox(height: 6),
+          Text(
+            value,
+            style: const TextStyle(
+                fontSize: 19, fontWeight: FontWeight.w800, color: kNavy),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 10, color: Colors.black54),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _SectionHeading extends StatelessWidget {
   final String title;
   final String subtitle;
-  final String badge;
+
+  const _SectionHeading({required this.title, required this.subtitle});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title,
+            style: const TextStyle(
+                fontSize: 18, fontWeight: FontWeight.w800, color: kNavy)),
+        const SizedBox(height: 3),
+        Text(subtitle,
+            style: const TextStyle(fontSize: 12, color: Colors.black54)),
+      ],
+    );
+  }
+}
+
+class _MainCategoryCard extends StatelessWidget {
+  final String title;
+  final String subtitle;
+  final String count;
+  final int due;
   final IconData icon;
   final Color color;
   final VoidCallback onTap;
 
-  const _SectionCard({
+  const _MainCategoryCard({
     required this.title,
     required this.subtitle,
-    required this.badge,
+    required this.count,
+    required this.due,
     required this.icon,
     required this.color,
     required this.onTap,
@@ -326,38 +864,51 @@ class _SectionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       child: InkWell(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(22),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(18),
+          padding: const EdgeInsets.all(16),
           child: Row(
             children: [
-              CircleAvatar(
-                radius: 28,
-                backgroundColor: color.withOpacity(0.12),
-                child: Icon(icon, color: color, size: 30),
+              Container(
+                width: 52,
+                height: 52,
+                decoration: BoxDecoration(
+                  color: color.withOpacity(0.11),
+                  borderRadius: BorderRadius.circular(17),
+                ),
+                child: Icon(icon, color: color, size: 27),
               ),
-              const SizedBox(width: 16),
+              const SizedBox(width: 13),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(title, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                    Text(title,
+                        style: const TextStyle(
+                            fontSize: 16, fontWeight: FontWeight.w800)),
                     const SizedBox(height: 4),
-                    Text(subtitle, style: TextStyle(fontSize: 13, color: Colors.grey.shade700)),
+                    Text(
+                      subtitle,
+                      style:
+                          const TextStyle(fontSize: 11, color: Colors.black54),
+                    ),
                     const SizedBox(height: 8),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: color.withOpacity(0.1),
-                        borderRadius: BorderRadius.circular(20),
-                      ),
-                      child: Text(badge, style: TextStyle(fontSize: 12, color: color, fontWeight: FontWeight.w600)),
+                    Wrap(
+                      spacing: 7,
+                      children: [
+                        _SmallTag(text: count, color: color),
+                        _SmallTag(
+                          text: '$due آماده مرور',
+                          color: due == 0 ? kGreen : kOrange,
+                        ),
+                      ],
                     ),
                   ],
                 ),
               ),
-              const Icon(Icons.arrow_forward_ios_rounded, size: 18, color: Colors.grey),
+              const Icon(Icons.chevron_left_rounded,
+                  color: Colors.black38, size: 26),
             ],
           ),
         ),
@@ -366,14 +917,37 @@ class _SectionCard extends StatelessWidget {
   }
 }
 
-class _QuizShortcutCard extends StatelessWidget {
+class _SmallTag extends StatelessWidget {
+  final String text;
+  final Color color;
+
+  const _SmallTag({required this.text, required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        color: color.withOpacity(0.09),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(
+        text,
+        style: TextStyle(
+            color: color, fontSize: 10, fontWeight: FontWeight.w700),
+      ),
+    );
+  }
+}
+
+class _QuizTile extends StatelessWidget {
   final String title;
   final String subtitle;
   final IconData icon;
   final Color color;
   final VoidCallback onTap;
 
-  const _QuizShortcutCard({
+  const _QuizTile({
     required this.title,
     required this.subtitle,
     required this.icon,
@@ -385,20 +959,32 @@ class _QuizShortcutCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Card(
       child: InkWell(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(22),
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(13),
           child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              CircleAvatar(
-                backgroundColor: color.withOpacity(0.12),
-                child: Icon(icon, color: color),
+              Container(
+                width: 43,
+                height: 43,
+                decoration: BoxDecoration(
+                  color: color.withOpacity(0.11),
+                  borderRadius: BorderRadius.circular(15),
+                ),
+                child: Icon(icon, color: color, size: 23),
               ),
-              const SizedBox(height: 10),
-              Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
-              const SizedBox(height: 4),
-              Text(subtitle, style: TextStyle(fontSize: 12, color: Colors.grey.shade600)),
+              const SizedBox(height: 9),
+              Text(title,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(
+                      fontSize: 14, fontWeight: FontWeight.w800)),
+              const SizedBox(height: 3),
+              Text(subtitle,
+                  textAlign: TextAlign.center,
+                  style:
+                      const TextStyle(fontSize: 11, color: Colors.black54)),
             ],
           ),
         ),
@@ -411,97 +997,134 @@ class CategoryScreen extends StatelessWidget {
   final String title;
   final List<dynamic> items;
   final bool isVerb;
-  final Map<String, int> boxes;
-  final Map<String, int> lastReviewedMs;
-  final Future<void> Function(String id, bool knewIt) onUpdateBox;
+  final Map<String, SrsCard> srsCards;
+  final Future<void> Function(String id, ReviewRating rating) onReview;
 
   const CategoryScreen({
     super.key,
     required this.title,
     required this.items,
     required this.isVerb,
-    required this.boxes,
-    required this.lastReviewedMs,
-    required this.onUpdateBox,
+    required this.srsCards,
+    required this.onReview,
   });
-
-  bool _isDue(String id) {
-    final box = boxes[id] ?? 1;
-    final last = lastReviewedMs[id];
-    if (last == null) return true;
-    const intervalsHours = {1: 0, 2: 24, 3: 72, 4: 168, 5: 336};
-    final neededMs = (intervalsHours[box] ?? 0) * 3600 * 1000;
-    return (DateTime.now().millisecondsSinceEpoch - last) >= neededMs;
-  }
 
   @override
   Widget build(BuildContext context) {
-    final categories = items.map((e) => e['category'] as String).toSet().toList();
+    final categories = items
+        .where((e) => e is Map && e['category'] != null)
+        .map((e) => e['category'].toString())
+        .toSet()
+        .toList()
+      ..sort();
+
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
         appBar: AppBar(title: Text(title)),
-        body: GridView.builder(
-          padding: const EdgeInsets.all(16),
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-            crossAxisSpacing: 12,
-            mainAxisSpacing: 12,
-            childAspectRatio: 1.08,
-          ),
-          itemCount: categories.length,
-          itemBuilder: (context, index) {
-            final cat = categories[index];
-            final catItems = items.where((e) => e['category'] == cat).toList();
-            final dueCount = catItems.where((e) => _isDue(e['id'] as String)).length;
-
-            return Card(
-              child: InkWell(
-                borderRadius: BorderRadius.circular(18),
-                onTap: () => Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (_) => FlashcardScreen(
-                      category: cat,
-                      items: catItems,
-                      isVerb: isVerb,
-                      boxes: boxes,
-                      lastReviewedMs: lastReviewedMs,
-                      onUpdateBox: onUpdateBox,
-                    ),
-                  ),
+        body: categories.isEmpty
+            ? const _EmptyState(
+                icon: Icons.folder_open_rounded,
+                title: 'دسته‌ای برای نمایش وجود ندارد',
+                subtitle: 'اطلاعات فایل واژگان را بررسی کن.',
+              )
+            : GridView.builder(
+                padding: const EdgeInsets.all(16),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 12,
+                  mainAxisSpacing: 12,
+                  childAspectRatio: 1.08,
                 ),
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(cat, textAlign: TextAlign.center, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
-                      const SizedBox(height: 8),
-                      Text('${catItems.length} کارت', style: const TextStyle(color: Colors.grey)),
-                      const SizedBox(height: 6),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                        decoration: BoxDecoration(
-                          color: (dueCount == 0 ? Colors.green : Colors.orange).withOpacity(0.14),
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Text(
-                          dueCount == 0 ? 'همه مرور شده‌اند' : '$dueCount آماده مرور',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: dueCount == 0 ? Colors.green.shade800 : Colors.orange.shade900,
-                            fontWeight: FontWeight.w600,
+                itemCount: categories.length,
+                itemBuilder: (context, index) {
+                  final category = categories[index];
+                  final categoryItems = items
+                      .where((e) => e['category'].toString() == category)
+                      .toList();
+                  final reviewedDue = categoryItems.where((e) {
+                    final id = e['id']?.toString() ?? '';
+                    return id.isNotEmpty && srsCards.containsKey(id) &&
+                        _isItemDue(id, srsCards);
+                  }).length;
+                  final unseen = categoryItems.where((e) {
+                    final id = e['id']?.toString() ?? '';
+                    return id.isNotEmpty && !srsCards.containsKey(id);
+                  }).length;
+                  final categoryIsVerb = categoryItems.isNotEmpty &&
+                      categoryItems.first is Map &&
+                      (categoryItems.first as Map).containsKey('infinitive');
+                  final due = reviewedDue + min(
+                    unseen,
+                    _remainingNewSlots(srsCards, verbs: categoryIsVerb),
+                  );
+                  final mastered = categoryItems.where((e) {
+                    final id = e['id']?.toString() ?? '';
+                    return srsCards[id]?.graduated == true;
+                  }).length;
+
+                  return Card(
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(22),
+                      onTap: () => Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => FlashcardScreen(
+                            category: category,
+                            items: categoryItems,
+                            isVerb: isVerb,
+                            srsCards: srsCards,
+                            onReview: onReview,
                           ),
                         ),
                       ),
-                    ],
-                  ),
-                ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              isVerb ? Icons.bolt_rounded : Icons.menu_book_rounded,
+                              color: isVerb ? kBlue : kGreen,
+                              size: 27,
+                            ),
+                            const SizedBox(height: 9),
+                            Text(
+                              category,
+                              textAlign: TextAlign.center,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                  fontSize: 14, fontWeight: FontWeight.w800),
+                            ),
+                            const SizedBox(height: 7),
+                            Text('${categoryItems.length} کارت',
+                                style: const TextStyle(
+                                    color: Colors.black54, fontSize: 11)),
+                            const SizedBox(height: 8),
+                            Wrap(
+                              alignment: WrapAlignment.center,
+                              spacing: 5,
+                              runSpacing: 5,
+                              children: [
+                                _SmallTag(
+                                  text: due == 0 ? 'فعلاً موعدی نیست' : '$due نوبت مرور',
+                                  color: due == 0 ? kGreen : kOrange,
+                                ),
+                                if (mastered > 0)
+                                  _SmallTag(
+                                    text: '$mastered تثبیت‌شده',
+                                    color: kBlue,
+                                  ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                },
               ),
-            );
-          },
-        ),
       ),
     );
   }
@@ -511,18 +1134,16 @@ class FlashcardScreen extends StatefulWidget {
   final String category;
   final List<dynamic> items;
   final bool isVerb;
-  final Map<String, int> boxes;
-  final Map<String, int> lastReviewedMs;
-  final Future<void> Function(String id, bool knewIt) onUpdateBox;
+  final Map<String, SrsCard> srsCards;
+  final Future<void> Function(String id, ReviewRating rating) onReview;
 
   const FlashcardScreen({
     super.key,
     required this.category,
     required this.items,
     required this.isVerb,
-    required this.boxes,
-    required this.lastReviewedMs,
-    required this.onUpdateBox,
+    required this.srsCards,
+    required this.onReview,
   });
 
   @override
@@ -530,47 +1151,135 @@ class FlashcardScreen extends StatefulWidget {
 }
 
 class _FlashcardScreenState extends State<FlashcardScreen> {
-  int? selectedBoxFilter;
-  int index = 0;
   bool showBack = false;
+  bool saving = false;
   bool reviewAllMode = false;
+  bool graduatedOnly = false;
+  late List<dynamic> queue;
+  int knownCount = 0;
+  int hardCount = 0;
+  int againCount = 0;
+  int sessionTotal = 0;
 
-  bool _isDue(String id) {
-    final box = widget.boxes[id] ?? 1;
-    final last = widget.lastReviewedMs[id];
-    if (last == null) return true;
-    const intervalsHours = {1: 0, 2: 24, 3: 72, 4: 168, 5: 336};
-    final neededMs = (intervalsHours[box] ?? 0) * 3600 * 1000;
-    return (DateTime.now().millisecondsSinceEpoch - last) >= neededMs;
+  @override
+  void initState() {
+    super.initState();
+    _resetQueue();
   }
 
-  List<dynamic> get _activeQueue {
-    if (selectedBoxFilter != null) {
-      return widget.items.where((e) => (widget.boxes[e['id']] ?? 1) == selectedBoxFilter).toList();
+  List<dynamic> _makeQueue() {
+    if (graduatedOnly) {
+      return widget.items.where((item) {
+        final id = item['id']?.toString() ?? '';
+        return widget.srsCards[id]?.graduated == true;
+      }).toList();
     }
-    if (reviewAllMode) return widget.items;
-    return widget.items.where((e) => _isDue(e['id'] as String)).toList();
+    if (reviewAllMode) return List<dynamic>.from(widget.items);
+    final due = widget.items.where((item) {
+      final id = item['id']?.toString() ?? '';
+      return id.isNotEmpty &&
+          widget.srsCards.containsKey(id) &&
+          _isItemDue(id, widget.srsCards);
+    }).toList();
+    final unseen = widget.items.where((item) {
+      final id = item['id']?.toString() ?? '';
+      return id.isNotEmpty && !widget.srsCards.containsKey(id);
+    }).toList();
+    final newVerbs = unseen.where((item) =>
+        item is Map && item.containsKey('infinitive')).toList();
+    final newNouns = unseen.where((item) =>
+        item is Map && !item.containsKey('infinitive')).toList();
+    final newToday = <dynamic>[
+      ...newVerbs.take(_remainingNewSlots(widget.srsCards, verbs: true)),
+      ...newNouns.take(_remainingNewSlots(widget.srsCards, verbs: false)),
+    ];
+    // Previously learned, due cards are reviewed before today's new cards.
+    due.sort((a, b) {
+      final aDue = widget.srsCards[a['id']?.toString()]?.dueAtMs ?? 0;
+      final bDue = widget.srsCards[b['id']?.toString()]?.dueAtMs ?? 0;
+      return aDue.compareTo(bDue);
+    });
+    return [...due, ...newToday];
   }
 
-  void _answer(bool knewIt, List<dynamic> queue) async {
-    final item = queue[index % queue.length];
-    await widget.onUpdateBox(item['id'] as String, knewIt);
+  void _resetQueue() {
+    queue = _makeQueue();
+    sessionTotal = queue.length;
+    showBack = false;
+    knownCount = 0;
+    hardCount = 0;
+    againCount = 0;
+  }
+
+  void _changeFilter({bool all = false, bool mastered = false}) {
     setState(() {
-      showBack = false;
-      index = 0;
+      reviewAllMode = all;
+      graduatedOnly = mastered;
+      _resetQueue();
     });
+  }
+
+  Future<void> _answer(ReviewRating rating) async {
+    if (saving || queue.isEmpty) return;
+    setState(() => saving = true);
+    final item = queue.first;
+    final id = item['id'].toString();
+
+    try {
+      final shouldUpdateSchedule = !reviewAllMode &&
+          _isItemDue(id, widget.srsCards);
+      if (shouldUpdateSchedule) {
+        await widget.onReview(id, rating);
+      }
+    } finally {
+      if (!mounted) return;
+      setState(() {
+        switch (rating) {
+          case ReviewRating.again:
+            againCount++;
+            break;
+          case ReviewRating.hard:
+            hardCount++;
+            break;
+          case ReviewRating.good:
+            knownCount++;
+            break;
+        }
+        // A card is shown once per session. "Again" schedules a short retry
+        // for later instead of looping immediately in the same queue.
+        queue.removeAt(0);
+        showBack = false;
+        saving = false;
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    final queue = _activeQueue;
+    final finished = queue.isEmpty;
+    final currentItem = finished ? null : queue.first;
+    final completed = knownCount + hardCount + againCount;
+    final progress = sessionTotal == 0 ? 0.0 : completed / sessionTotal;
 
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        appBar: AppBar(title: Text(widget.category)),
+        appBar: AppBar(
+          title: Text(widget.category),
+          actions: [
+            if (!finished)
+              Padding(
+                padding: const EdgeInsets.only(left: 14),
+                child: Center(
+                  child: Text('$completed/$sessionTotal',
+                      style: const TextStyle(
+                          fontSize: 13, fontWeight: FontWeight.w700)),
+                ),
+              ),
+          ],
+        ),
         body: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 18),
           child: Column(
             children: [
               SingleChildScrollView(
@@ -578,116 +1287,141 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
                 child: Row(
                   children: [
                     ChoiceChip(
-                      label: const Text('آماده مرور'),
-                      selected: selectedBoxFilter == null && !reviewAllMode,
-                      onSelected: (_) => setState(() {
-                        selectedBoxFilter = null;
-                        reviewAllMode = false;
-                        index = 0;
-                        showBack = false;
-                      }),
+                      label: const Text('موعد مرور'),
+                      selected: !reviewAllMode && !graduatedOnly,
+                      onSelected: (_) => _changeFilter(),
                     ),
-                    const SizedBox(width: 8),
-                    for (int b = 1; b <= 5; b++)
-                      if (widget.items.any((e) => (widget.boxes[e['id']] ?? 1) == b))
-                        Padding(
-                          padding: const EdgeInsets.only(left: 8),
-                          child: ChoiceChip(
-                            label: Text('جعبه $b (${widget.items.where((e) => (widget.boxes[e['id']] ?? 1) == b).length})'),
-                            selected: selectedBoxFilter == b,
-                            onSelected: (_) => setState(() {
-                              selectedBoxFilter = b;
-                              reviewAllMode = false;
-                              index = 0;
-                              showBack = false;
-                            }),
-                          ),
-                        ),
+                    const SizedBox(width: 7),
+                    ChoiceChip(
+                      label: const Text('همه کارت‌ها'),
+                      selected: reviewAllMode,
+                      onSelected: (_) => _changeFilter(all: true),
+                    ),
+                    const SizedBox(width: 7),
+                    ChoiceChip(
+                      label: const Text('تثبیت‌شده‌ها'),
+                      selected: graduatedOnly,
+                      onSelected: (_) => _changeFilter(mastered: true),
+                    ),
                   ],
                 ),
               ),
               const SizedBox(height: 14),
-              if (queue.isEmpty)
+              if (finished)
                 Expanded(
-                  child: Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const Icon(Icons.check_circle_outline, size: 64, color: Colors.green),
-                        const SizedBox(height: 12),
-                        const Text('همه کارت‌های این بخش مرور شده‌اند!', style: TextStyle(fontSize: 16)),
-                        const SizedBox(height: 14),
-                        ElevatedButton(
-                          onPressed: () => setState(() {
-                            selectedBoxFilter = null;
-                            reviewAllMode = true;
-                            index = 0;
-                            showBack = false;
-                          }),
-                          child: const Text('مرور اجباری همه کارت‌ها'),
-                        ),
-                      ],
-                    ),
+                  child: _SrsSessionComplete(
+                    known: knownCount,
+                    hard: hardCount,
+                    again: againCount,
+                    onRestart: () => setState(_resetQueue),
                   ),
                 )
               else ...[
-                Text(
-                  'کارت ${(index % queue.length) + 1} از ${queue.length}  •  جعبه ${widget.boxes[queue[index % queue.length]['id']] ?? 1}',
-                  style: const TextStyle(color: Colors.grey, fontWeight: FontWeight.w600),
+                Row(
+                  children: [
+                    Expanded(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(20),
+                        child: LinearProgressIndicator(
+                          value: progress,
+                          minHeight: 6,
+                          backgroundColor: const Color(0xFFE6EAF1),
+                          color: kBlue,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    _SmallTag(
+                      text: _stageLabel(widget.srsCards[currentItem['id']?.toString()]),
+                      color: kBlue,
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: 12),
                 Expanded(
                   child: GestureDetector(
-                    onTap: () => setState(() => showBack = !showBack),
-                    child: Card(
-                      elevation: 4,
-                      child: Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.all(24),
-                        child: showBack
-                            ? _buildBack(queue[index % queue.length])
-                            : _buildFront(queue[index % queue.length]),
+                    onTap: () {
+                      if (!saving) setState(() => showBack = !showBack);
+                    },
+                    child: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 220),
+                      child: Card(
+                        key: ValueKey('${_itemId(currentItem)}-$showBack'),
+                        child: Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(22),
+                          child: showBack
+                              ? _buildBack(currentItem)
+                              : _buildFront(currentItem),
+                        ),
                       ),
                     ),
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 10),
                 if (!showBack)
                   SizedBox(
                     width: double.infinity,
-                    height: 50,
-                    child: ElevatedButton(
+                    child: FilledButton.icon(
                       onPressed: () => setState(() => showBack = true),
-                      child: const Text('نمایش ترجمه و پاسخ', style: TextStyle(fontSize: 16)),
+                      icon: const Icon(Icons.visibility_rounded),
+                      label: const Text('اول جواب را از حافظه به یاد بیاور، بعد نمایش بده'),
                     ),
                   )
-                else
+                else ...[
+                  const Text(
+                    'چقدر راحت جواب را به یاد آوردی؟',
+                    style: TextStyle(
+                        fontSize: 12,
+                        color: Colors.black54,
+                        fontWeight: FontWeight.w700),
+                  ),
+                  const SizedBox(height: 8),
                   Row(
                     children: [
                       Expanded(
                         child: OutlinedButton(
-                          onPressed: () => _answer(false, queue),
+                          onPressed: saving ? null : () => _answer(ReviewRating.again),
                           style: OutlinedButton.styleFrom(
-                            foregroundColor: Colors.red,
-                            minimumSize: const Size.fromHeight(50),
+                            foregroundColor: kRed,
+                            minimumSize: const Size(0, 52),
+                            side: BorderSide(color: kRed.withOpacity(0.45)),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(15),
+                            ),
                           ),
-                          child: const Text('بلد نبودم (جعبه ۱)'),
+                          child: const Text('یادم نیامد'),
                         ),
                       ),
-                      const SizedBox(width: 12),
+                      const SizedBox(width: 7),
                       Expanded(
-                        child: ElevatedButton(
-                          onPressed: () => _answer(true, queue),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.green,
-                            foregroundColor: Colors.white,
-                            minimumSize: const Size.fromHeight(50),
+                        child: OutlinedButton(
+                          onPressed: saving ? null : () => _answer(ReviewRating.hard),
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: kOrange,
+                            minimumSize: const Size(0, 52),
+                            side: BorderSide(color: kOrange.withOpacity(0.55)),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(15),
+                            ),
                           ),
-                          child: const Text('بلد بودم (جعبه بعد)'),
+                          child: const Text('با سختی یادم آمد'),
+                        ),
+                      ),
+                      const SizedBox(width: 7),
+                      Expanded(
+                        child: FilledButton(
+                          onPressed: saving ? null : () => _answer(ReviewRating.good),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: kGreen,
+                            minimumSize: const Size(0, 52),
+                          ),
+                          child: const Text('راحت یادم آمد'),
                         ),
                       ),
                     ],
                   ),
+                ],
               ],
             ],
           ),
@@ -697,16 +1431,16 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
   }
 
   Widget _buildVisual(dynamic item) {
-    final imgUrl = (item['image_url'] as String? ?? '').trim();
+    final imageUrl = (item['image_url'] as String? ?? '').trim();
     final emoji = (item['emoji'] as String? ?? '').trim();
-    if (imgUrl.isNotEmpty) {
+    if (imageUrl.isNotEmpty) {
       return Padding(
-        padding: const EdgeInsets.only(bottom: 16),
+        padding: const EdgeInsets.only(bottom: 15),
         child: ClipRRect(
-          borderRadius: BorderRadius.circular(14),
+          borderRadius: BorderRadius.circular(16),
           child: Image.network(
-            imgUrl,
-            height: 125,
+            imageUrl,
+            height: 118,
             fit: BoxFit.contain,
             errorBuilder: (_, __, ___) => _emojiBox(emoji),
           ),
@@ -718,98 +1452,125 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
 
   Widget _emojiBox(String emoji) {
     return Container(
-      height: 105,
-      width: 130,
-      margin: const EdgeInsets.only(bottom: 16),
+      height: 100,
+      width: 125,
+      margin: const EdgeInsets.only(bottom: 15),
       decoration: BoxDecoration(
-        color: Colors.blueGrey.withOpacity(0.08),
-        borderRadius: BorderRadius.circular(20),
+        color: kBlue.withOpacity(0.07),
+        borderRadius: BorderRadius.circular(22),
       ),
-      child: Center(
-        child: Text(
-          emoji.isNotEmpty ? emoji : (widget.isVerb ? '⚡' : '📘'),
-          style: const TextStyle(fontSize: 52),
-        ),
+      alignment: Alignment.center,
+      child: Text(
+        emoji.isNotEmpty ? emoji : '📘',
+        style: const TextStyle(fontSize: 49),
       ),
     );
   }
 
   Widget _buildFront(dynamic item) {
-    final artikel = widget.isVerb ? '' : (item['artikel'] as String? ?? '');
-    final color = widget.isVerb ? const Color(0xFF1565C0) : artikelColor(artikel);
+    final isVerb = item is Map && item.containsKey('infinitive');
+    final color = isVerb ? kBlue : kNavy;
+    final word = isVerb ? item['infinitive'] : item['word'];
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         _buildVisual(item),
-        if (!widget.isVerb && artikel.isNotEmpty)
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-            margin: const EdgeInsets.only(bottom: 10),
-            decoration: BoxDecoration(
-              color: color.withOpacity(0.12),
-              borderRadius: BorderRadius.circular(20),
-            ),
-            child: Text(
-              artikel,
-              style: TextStyle(color: color, fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-          ),
         Text(
-          widget.isVerb ? item['infinitive'] : item['word'],
+          word?.toString() ?? '—',
           textDirection: TextDirection.ltr,
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, color: color),
+          style: TextStyle(
+              fontSize: 32, fontWeight: FontWeight.w800, color: color),
         ),
-        if (!widget.isVerb && (item['plural'] as String? ?? '').isNotEmpty) ...[
-          const SizedBox(height: 10),
-          Text('Pl: ${item['plural']}', textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 18, color: Colors.grey)),
-        ],
-        const SizedBox(height: 22),
-        const Text('برای دیدن پاسخ روی کارت بزنید', style: TextStyle(color: Colors.grey)),
+        const SizedBox(height: 20),
+        Text(
+          isVerb
+              ? 'معنی فارسی و Partizip II را در ذهنت بازیابی کن'
+              : 'معنی فارسی، آرتیکل و شکل جمع را در ذهنت بازیابی کن',
+          textAlign: TextAlign.center,
+          style: TextStyle(color: Colors.black45, fontSize: 12),
+        ),
       ],
     );
   }
 
   Widget _buildBack(dynamic item) {
-    final examples = (item['examples'] as List<dynamic>? ?? []);
+    final isVerb = item is Map && item.containsKey('infinitive');
+    final examples = (item['examples'] as List<dynamic>?) ?? [];
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
-            item['meaning_fa'],
+            item['meaning_fa']?.toString() ?? 'ترجمه ثبت نشده',
             textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 26, fontWeight: FontWeight.bold, color: Color(0xFF1565C0)),
+            style: const TextStyle(
+                fontSize: 25, fontWeight: FontWeight.w800, color: kBlue),
           ),
-          if (widget.isVerb) ...[
-            const SizedBox(height: 16),
-            Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(color: Colors.blue.withOpacity(0.08), borderRadius: BorderRadius.circular(12)),
-              child: Text(
-                'Partizip II: ${item['partizip2']}',
+          if (!isVerb && (item['artikel'] as String? ?? '').isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Text('آرتیکل: ${item['artikel']}',
                 textDirection: TextDirection.ltr,
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w800,
+                  color: artikelColor(item['artikel'].toString()),
+                )),
+          ],
+          if (!isVerb && (item['plural'] as String? ?? '').isNotEmpty) ...[
+            const SizedBox(height: 10),
+            Text('جمع: ${item['plural']}',
+                textDirection: TextDirection.ltr,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 16, color: Colors.black54)),
+          ],
+          if (isVerb) ...[
+            const SizedBox(height: 16),
+            Container(
+              padding: const EdgeInsets.all(13),
+              decoration: BoxDecoration(
+                color: kBlue.withOpacity(0.07),
+                borderRadius: BorderRadius.circular(15),
+              ),
+              child: Text(
+                'Partizip II: ${item['partizip2'] ?? '—'}',
+                textDirection: TextDirection.ltr,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                    fontSize: 17, fontWeight: FontWeight.w700),
               ),
             ),
             if (examples.isNotEmpty) ...[
               const SizedBox(height: 18),
-              const Text('مثال‌ها:', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-              const SizedBox(height: 8),
-              for (final ex in examples)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(ex['de'], textDirection: TextDirection.ltr, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500)),
-                      const SizedBox(height: 4),
-                      Text(ex['fa'], style: const TextStyle(fontSize: 14, color: Colors.black87)),
-                    ],
+              const Text('مثال‌ها',
+                  style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+              const SizedBox(height: 9),
+              for (final example in examples)
+                if (example is Map)
+                  Container(
+                    margin: const EdgeInsets.only(bottom: 10),
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF5F7FA),
+                      borderRadius: BorderRadius.circular(13),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(example['de']?.toString() ?? '',
+                            textDirection: TextDirection.ltr,
+                            style: const TextStyle(
+                                fontSize: 15, fontWeight: FontWeight.w700)),
+                        const SizedBox(height: 5),
+                        Text(example['fa']?.toString() ?? '',
+                            style: const TextStyle(
+                                fontSize: 13, color: Colors.black87)),
+                      ],
+                    ),
                   ),
-                ),
             ],
           ],
         ],
@@ -818,7 +1579,100 @@ class _FlashcardScreenState extends State<FlashcardScreen> {
   }
 }
 
-enum QuizMode { nounArtikel, nounPlural, verbDeToFa, verbFaToDe }
+class _SrsSessionComplete extends StatelessWidget {
+  final int known;
+  final int hard;
+  final int again;
+  final VoidCallback onRestart;
+
+  const _SrsSessionComplete({
+    required this.known,
+    required this.hard,
+    required this.again,
+    required this.onRestart,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final total = known + hard + again;
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              width: 88,
+              height: 88,
+              decoration: BoxDecoration(
+                  color: kGreen.withOpacity(0.1), shape: BoxShape.circle),
+              child: const Icon(Icons.emoji_events_rounded,
+                  color: kGreen, size: 48),
+            ),
+            const SizedBox(height: 16),
+            const Text('مرور امروز تمام شد',
+                style: TextStyle(fontSize: 21, fontWeight: FontWeight.w800)),
+            const SizedBox(height: 8),
+            Text(
+              '$total کارت بررسی شد؛ $known پاسخ آسان، $hard پاسخ سخت و $again واژه نیازمند تکرار داشت.',
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.black54, height: 1.7),
+            ),
+            const SizedBox(height: 10),
+            const Text(
+              'واژه‌هایی که «یادم نیامد» زدی، حدود ۱۰ دقیقه دیگر دوباره موعد مرور می‌گیرند.',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: Colors.black45, fontSize: 12, height: 1.6),
+            ),
+            const SizedBox(height: 20),
+            FilledButton.icon(
+              onPressed: onRestart,
+              icon: const Icon(Icons.replay_rounded),
+              label: const Text('تازه‌سازی فهرست مرور'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _EmptyState extends StatelessWidget {
+  final IconData icon;
+  final String title;
+  final String subtitle;
+
+  const _EmptyState({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 54, color: Colors.black26),
+            const SizedBox(height: 12),
+            Text(title,
+                style:
+                    const TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
+            const SizedBox(height: 6),
+            Text(subtitle,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.black54)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+enum QuizMode { nounArtikel, nounPlural, nounDeToFa, verbDeToFa, verbFaToDe, verbPartizip }
 
 class QuizScreen extends StatefulWidget {
   final String title;
@@ -837,18 +1691,18 @@ class QuizScreen extends StatefulWidget {
 }
 
 class _QuizScreenState extends State<QuizScreen> {
-  final _random = Random();
+  final Random random = Random();
   late List<dynamic> questions;
   int current = 0;
   int score = 0;
   String? selectedOption;
-  late List<String> options;
-  late String correctAnswer;
+  List<String> options = [];
+  String correctAnswer = '';
 
   @override
   void initState() {
     super.initState();
-    questions = List<dynamic>.from(widget.items)..shuffle(_random);
+    questions = List<dynamic>.from(widget.items)..shuffle(random);
     if (questions.length > 15) {
       questions = questions.take(15).toList();
     }
@@ -859,44 +1713,56 @@ class _QuizScreenState extends State<QuizScreen> {
     if (questions.isEmpty || current >= questions.length) return;
     final item = questions[current];
 
-    if (widget.mode == QuizMode.nounArtikel) {
-      correctAnswer = item['artikel'] as String;
-      options = ['der', 'die', 'das'];
-    } else if (widget.mode == QuizMode.nounPlural) {
-      correctAnswer = item['plural'] as String;
-      final pool = widget.items
-          .map((e) => e['plural'] as String)
-          .where((p) => p.isNotEmpty && p != correctAnswer)
-          .toSet()
-          .toList()
-        ..shuffle(_random);
-      options = [correctAnswer, ...pool.take(3)]..shuffle(_random);
-    } else if (widget.mode == QuizMode.verbDeToFa) {
-      correctAnswer = item['meaning_fa'] as String;
-      final pool = widget.items
-          .map((e) => e['meaning_fa'] as String)
-          .where((m) => m != correctAnswer)
-          .toSet()
-          .toList()
-        ..shuffle(_random);
-      options = [correctAnswer, ...pool.take(3)]..shuffle(_random);
-    } else {
-      correctAnswer = item['infinitive'] as String;
-      final pool = widget.items
-          .map((e) => e['infinitive'] as String)
-          .where((v) => v != correctAnswer)
-          .toSet()
-          .toList()
-        ..shuffle(_random);
-      options = [correctAnswer, ...pool.take(3)]..shuffle(_random);
+    String answer;
+    Iterable<String> candidates;
+
+    switch (widget.mode) {
+      case QuizMode.nounArtikel:
+        answer = item['artikel']?.toString() ?? '';
+        candidates = const ['der', 'die', 'das'];
+        break;
+      case QuizMode.nounPlural:
+        answer = item['plural']?.toString() ?? '';
+        candidates = widget.items
+            .map((e) => e['plural']?.toString() ?? '')
+            .where((value) => value.isNotEmpty && value != answer);
+        break;
+      case QuizMode.nounDeToFa:
+        answer = item['meaning_fa']?.toString() ?? '';
+        candidates = widget.items
+            .map((e) => e['meaning_fa']?.toString() ?? '')
+            .where((value) => value.isNotEmpty && value != answer);
+        break;
+      case QuizMode.verbDeToFa:
+        answer = item['meaning_fa']?.toString() ?? '';
+        candidates = widget.items
+            .map((e) => e['meaning_fa']?.toString() ?? '')
+            .where((value) => value.isNotEmpty && value != answer);
+        break;
+      case QuizMode.verbFaToDe:
+        answer = item['infinitive']?.toString() ?? '';
+        candidates = widget.items
+            .map((e) => e['infinitive']?.toString() ?? '')
+            .where((value) => value.isNotEmpty && value != answer);
+        break;
+      case QuizMode.verbPartizip:
+        answer = item['partizip2']?.toString() ?? '';
+        candidates = widget.items
+            .map((e) => e['partizip2']?.toString() ?? '')
+            .where((value) => value.isNotEmpty && value != answer);
+        break;
     }
+
+    correctAnswer = answer;
+    final wrongOptions = candidates.toSet().toList()..shuffle(random);
+    options = <String>[answer, ...wrongOptions.take(3)]..shuffle(random);
   }
 
-  void _pick(String opt) {
+  void _pick(String option) {
     if (selectedOption != null) return;
     setState(() {
-      selectedOption = opt;
-      if (opt == correctAnswer) score++;
+      selectedOption = option;
+      if (option == correctAnswer) score++;
     });
   }
 
@@ -915,7 +1781,11 @@ class _QuizScreenState extends State<QuizScreen> {
         textDirection: TextDirection.rtl,
         child: Scaffold(
           appBar: AppBar(title: Text(widget.title)),
-          body: const Center(child: Text('داده کافی برای این آزمون وجود ندارد.')),
+          body: const _EmptyState(
+            icon: Icons.quiz_outlined,
+            title: 'سوالی برای این آزمون وجود ندارد',
+            subtitle: 'اطلاعات این بخش را در فایل واژگان بررسی کن.',
+          ),
         ),
       );
     }
@@ -929,11 +1799,20 @@ class _QuizScreenState extends State<QuizScreen> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(Icons.emoji_events_rounded, size: 72, color: Colors.amber),
-                const SizedBox(height: 16),
-                Text('امتیاز شما: $score از ${questions.length}', style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+                const Icon(Icons.emoji_events_rounded,
+                    size: 76, color: Color(0xFFE5A52E)),
+                const SizedBox(height: 15),
+                const Text('آزمون به پایان رسید',
+                    style:
+                        TextStyle(fontSize: 21, fontWeight: FontWeight.w800)),
+                const SizedBox(height: 8),
+                Text(
+                  'امتیاز شما: $score از ${questions.length}',
+                  style: const TextStyle(
+                      fontSize: 19, color: kBlue, fontWeight: FontWeight.bold),
+                ),
                 const SizedBox(height: 20),
-                ElevatedButton(
+                FilledButton(
                   onPressed: () => Navigator.pop(context),
                   child: const Text('بازگشت به صفحه اصلی'),
                 ),
@@ -945,76 +1824,182 @@ class _QuizScreenState extends State<QuizScreen> {
     }
 
     final item = questions[current];
-    final questionText = (widget.mode == QuizMode.nounArtikel || widget.mode == QuizMode.nounPlural)
-        ? (item['word'] as String)
-        : (widget.mode == QuizMode.verbDeToFa ? item['infinitive'] as String : item['meaning_fa'] as String);
-    final isGermanPrompt = widget.mode != QuizMode.verbFaToDe;
+    final questionText = switch (widget.mode) {
+      QuizMode.nounArtikel || QuizMode.nounPlural || QuizMode.nounDeToFa =>
+        item['word']?.toString() ?? '',
+      QuizMode.verbDeToFa || QuizMode.verbPartizip =>
+        item['infinitive']?.toString() ?? '',
+      QuizMode.verbFaToDe => item['meaning_fa']?.toString() ?? '',
+    };
+    final germanPrompt = widget.mode != QuizMode.verbFaToDe;
 
     return Directionality(
       textDirection: TextDirection.rtl,
       child: Scaffold(
-        appBar: AppBar(title: Text('${widget.title} (${current + 1}/${questions.length})')),
+        appBar: AppBar(title: Text(widget.title)),
         body: Padding(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.fromLTRB(18, 10, 18, 20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              LinearProgressIndicator(value: (current + 1) / questions.length),
-              const SizedBox(height: 24),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text('سؤال ${current + 1} از ${questions.length}',
+                      style: const TextStyle(
+                          color: Colors.black54,
+                          fontWeight: FontWeight.w700)),
+                  Text('$score پاسخ صحیح',
+                      style: const TextStyle(
+                          color: kGreen, fontWeight: FontWeight.w700)),
+                ],
+              ),
+              const SizedBox(height: 9),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(20),
+                child: LinearProgressIndicator(
+                  value: (current + 1) / questions.length,
+                  minHeight: 7,
+                  backgroundColor: const Color(0xFFE5EAF2),
+                  color: kBlue,
+                ),
+              ),
+              const SizedBox(height: 22),
               Card(
-                elevation: 3,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 16),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 30, horizontal: 16),
                   child: Column(
                     children: [
                       Text(
-                        item['emoji'] as String? ?? (widget.mode == QuizMode.verbDeToFa || widget.mode == QuizMode.verbFaToDe ? '⚡' : '📘'),
-                        style: const TextStyle(fontSize: 44),
+                        item['emoji']?.toString() ??
+                            (widget.mode == QuizMode.verbDeToFa ||
+                                    widget.mode == QuizMode.verbFaToDe ||
+                                    widget.mode == QuizMode.verbPartizip
+                                ? '⚡'
+                                : '📘'),
+                        style: const TextStyle(fontSize: 43),
                       ),
                       const SizedBox(height: 12),
                       Text(
                         questionText,
-                        textDirection: isGermanPrompt ? TextDirection.ltr : TextDirection.rtl,
+                        textDirection: germanPrompt
+                            ? TextDirection.ltr
+                            : TextDirection.rtl,
                         textAlign: TextAlign.center,
-                        style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+                        style: const TextStyle(
+                            fontSize: 27, fontWeight: FontWeight.w800),
                       ),
                     ],
                   ),
                 ),
               ),
-              const SizedBox(height: 24),
-              for (final opt in options)
+              const SizedBox(height: 20),
+              for (int i = 0; i < options.length; i++)
                 Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: ElevatedButton(
-                    onPressed: () => _pick(opt),
-                    style: ElevatedButton.styleFrom(
-                      minimumSize: const Size.fromHeight(52),
-                      backgroundColor: selectedOption == null
-                          ? null
-                          : (opt == correctAnswer
-                              ? Colors.green
-                              : (opt == selectedOption ? Colors.red : null)),
-                      foregroundColor: selectedOption != null && (opt == correctAnswer || opt == selectedOption)
-                          ? Colors.white
-                          : null,
-                    ),
-                    child: Text(
-                      opt,
-                      textDirection: widget.mode == QuizMode.verbDeToFa ? TextDirection.rtl : TextDirection.ltr,
-                      style: const TextStyle(fontSize: 18),
-                    ),
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: _QuizOption(
+                    text: options[i],
+                    number: i + 1,
+                    selected: selectedOption == options[i],
+                    correct: options[i] == correctAnswer,
+                    answered: selectedOption != null,
+                    textDirection: widget.mode == QuizMode.verbDeToFa ||
+                            widget.mode == QuizMode.nounDeToFa
+                        ? TextDirection.rtl
+                        : TextDirection.ltr,
+                    onTap: () => _pick(options[i]),
                   ),
                 ),
               const Spacer(),
               if (selectedOption != null)
-                ElevatedButton(
+                FilledButton(
                   onPressed: _next,
-                  style: ElevatedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
-                  child: const Text('سوال بعدی'),
+                  child: Text(current == questions.length - 1
+                      ? 'مشاهده نتیجه'
+                      : 'سؤال بعدی'),
                 ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _QuizOption extends StatelessWidget {
+  final String text;
+  final int number;
+  final bool selected;
+  final bool correct;
+  final bool answered;
+  final TextDirection textDirection;
+  final VoidCallback onTap;
+
+  const _QuizOption({
+    required this.text,
+    required this.number,
+    required this.selected,
+    required this.correct,
+    required this.answered,
+    required this.textDirection,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    Color? background;
+    Color foreground = kNavy;
+    Color border = const Color(0xFFE2E7EF);
+
+    if (answered && correct) {
+      background = kGreen.withOpacity(0.10);
+      foreground = kGreen;
+      border = kGreen.withOpacity(0.55);
+    } else if (answered && selected) {
+      background = kRed.withOpacity(0.09);
+      foreground = kRed;
+      border = kRed.withOpacity(0.55);
+    }
+
+    return InkWell(
+      onTap: answered ? null : onTap,
+      borderRadius: BorderRadius.circular(15),
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 52),
+        padding: const EdgeInsets.symmetric(horizontal: 13, vertical: 10),
+        decoration: BoxDecoration(
+          color: background ?? Colors.white,
+          borderRadius: BorderRadius.circular(15),
+          border: Border.all(color: border),
+        ),
+        child: Row(
+          children: [
+            CircleAvatar(
+              radius: 14,
+              backgroundColor: foreground.withOpacity(0.09),
+              child: Text('$number',
+                  style: TextStyle(
+                      color: foreground,
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold)),
+            ),
+            const SizedBox(width: 11),
+            Expanded(
+              child: Text(
+                text,
+                textDirection: textDirection,
+                style: TextStyle(
+                    color: foreground,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w700),
+              ),
+            ),
+            if (answered && correct)
+              const Icon(Icons.check_circle_rounded, color: kGreen)
+            else if (answered && selected)
+              const Icon(Icons.cancel_rounded, color: kRed),
+          ],
         ),
       ),
     );
